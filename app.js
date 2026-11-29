@@ -371,6 +371,44 @@ class BintangSayurApp {
       const isHigh = document.body.classList.contains('high-contrast');
       this.showToast(isHigh ? 'Mode Kontras Pasar Terang Diaktifkan' : 'Mode Normal Diaktifkan', 'info');
     });
+
+    // Public Link Copy Buttons (untuk dibagikan ke orang lain / pelanggan)
+    const handleCopyPublicLink = () => {
+      const url = this.getPublicAppUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          this.showToast('Tautan web publik berhasil disalin! Siap dibagikan ke pelanggan/orang lain.', 'success');
+        }).catch(() => {
+          prompt('Salin tautan web publik resmi berikut untuk dibagikan:', url);
+        });
+      } else {
+        prompt('Salin tautan web publik resmi berikut untuk dibagikan:', url);
+      }
+    };
+
+    document.getElementById('btn-copy-public-link')?.addEventListener('click', handleCopyPublicLink);
+    document.getElementById('btn-copy-hero-link')?.addEventListener('click', handleCopyPublicLink);
+    document.getElementById('btn-copy-modal-web-link')?.addEventListener('click', handleCopyPublicLink);
+  }
+
+  // Generate URL aplikasi publik resmi agar dapat dibuka oleh siapa pun di HP / Laptop lain
+  getPublicAppUrl(searchQuery = '') {
+    const defaultPublicUrl = 'https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/';
+    let base = defaultPublicUrl;
+
+    // Jika sedang dibuka di domain web publik (bukan localhost / 127.0.0.1)
+    if (typeof window !== 'undefined' && window.location) {
+      const host = window.location.hostname;
+      if (host.includes('github.io') || (!host.includes('localhost') && !host.includes('127.0.0.1') && window.location.protocol.startsWith('http'))) {
+        base = `${window.location.origin}${window.location.pathname}`;
+      }
+    }
+
+    if (searchQuery) {
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}search=${encodeURIComponent(searchQuery)}`;
+    }
+    return base;
   }
 
   // Switch between views
@@ -998,17 +1036,21 @@ class BintangSayurApp {
       });
     });
 
-    // Share link for each vegetable
+    // Share link for each vegetable (selalu gunakan public URL agar dapat dibuka orang lain)
     grid.querySelectorAll('[data-share-prod-id]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const name = e.currentTarget.getAttribute('data-share-prod-name');
-        const shareUrl = `${window.location.origin}${window.location.pathname}?search=${encodeURIComponent(name)}`;
-        navigator.clipboard.writeText(shareUrl).then(() => {
-          this.showToast(`Tautan sayur ${name} berhasil disalin! Siap dibagikan.`, 'success');
-        }).catch(() => {
-          prompt('Salin tautan sayur berikut:', shareUrl);
-        });
+        const shareUrl = this.getPublicAppUrl(name);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            this.showToast(`Tautan sayur ${name} berhasil disalin! Siap dibagikan ke orang lain.`, 'success');
+          }).catch(() => {
+            prompt('Salin tautan sayur publik berikut:', shareUrl);
+          });
+        } else {
+          prompt('Salin tautan sayur publik berikut:', shareUrl);
+        }
       });
     });
   }
@@ -1933,12 +1975,16 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     tbody.querySelectorAll('[data-share-product-name]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const name = e.currentTarget.getAttribute('data-share-product-name');
-        const shareUrl = `${window.location.origin}${window.location.pathname}?search=${encodeURIComponent(name)}`;
-        navigator.clipboard.writeText(shareUrl).then(() => {
-          this.showToast(`Tautan sayur ${name} berhasil disalin! Siap dibagikan.`, 'success');
-        }).catch(() => {
-          prompt('Salin tautan sayur berikut:', shareUrl);
-        });
+        const shareUrl = this.getPublicAppUrl(name);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            this.showToast(`Tautan sayur ${name} berhasil disalin! Siap dibagikan ke orang lain.`, 'success');
+          }).catch(() => {
+            prompt('Salin tautan sayur publik berikut:', shareUrl);
+          });
+        } else {
+          prompt('Salin tautan sayur publik berikut:', shareUrl);
+        }
       });
     });
 

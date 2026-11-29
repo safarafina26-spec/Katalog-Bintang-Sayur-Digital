@@ -96,7 +96,12 @@
             <!-- Rendered by app.js: Login button or User Profile Chip -->
           </div>
 
-          <button id="btn-open-qr-modal" class="px-3 py-1.5 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-xs font-medium flex items-center gap-1.5 border border-brand-600">
+          <button id="btn-copy-public-link" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm border border-emerald-400 touch-target" title="Salin Link Web Publik untuk Dibagikan ke Pelanggan">
+            <span>🌐</span>
+            <span>Bagikan Link Web</span>
+          </button>
+
+          <button id="btn-open-qr-modal" class="px-3 py-1.5 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-xs font-medium flex items-center gap-1.5 border border-brand-600 touch-target">
             <span>📱</span>
             <span>QR Lapak</span>
           </button>
@@ -155,6 +160,23 @@
             <span class="bg-brand-800/80 px-2.5 py-1 rounded-lg">⏰ Subuh 04.30 - 11.00 WIB</span>
             <span class="bg-brand-800/80 px-2.5 py-1 rounded-lg">🏷️ Potongan Grosir Mitra & MBG</span>
             <span class="bg-brand-800/80 px-2.5 py-1 rounded-lg">⚡ Jalur Cepat Fast Pickup</span>
+          </div>
+
+          <!-- Public Link Share Box -->
+          <div class="mt-4 pt-3.5 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-black/20 p-3 rounded-2xl">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-base">🌐</span>
+              <div>
+                <span class="font-bold text-white block">Tautan Web Publik (Bisa Diakses Semua Orang):</span>
+                <a href="https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/" target="_blank" class="text-emerald-200 hover:text-white underline font-mono text-[11px] break-all">
+                  https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/
+                </a>
+              </div>
+            </div>
+            <button id="btn-copy-hero-link" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 active:scale-95 text-emerald-800 font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5 self-start sm:self-auto touch-target">
+              <span>📋</span>
+              <span>Salin Link untuk Pelanggan</span>
+            </button>
           </div>
         </div>
       </div>
@@ -618,17 +640,36 @@
         <button id="close-qr-modal" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
       </div>
 
-      <div class="space-y-3">
-        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 inline-block w-full">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
-            <span>🥕</span> Bintang Sayur
+      <div class="space-y-4 text-left">
+        <!-- 1. QR Web Katalog Online -->
+        <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-200 text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold mb-2">
+            <span>🌐</span> Link Akses Web Online Publik
           </div>
-          <p class="text-xs font-bold text-slate-800 mb-2">QR-Code WhatsApp Bintang Sayur</p>
-          <div class="p-3 bg-white rounded-2xl shadow-sm inline-block border border-slate-200">
-            <img src="assets/wa_qr_bintang_sayur.png" alt="Barcode WhatsApp Bintang Sayur" class="w-56 h-56 object-contain mx-auto rounded-xl">
+          <p class="text-xs font-bold text-slate-800 mb-2">Pindai dengan Kamera HP untuk Buka Katalog Langsung:</p>
+          <div class="p-2 bg-white rounded-xl shadow-sm inline-block border border-emerald-300">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fsafarafina26-spec.github.io%2FKatalog-Bintang-Sayur-Digital%2F" alt="QR Web Katalog Bintang Sayur" class="w-48 h-48 mx-auto">
           </div>
-          <span class="text-sm font-bold text-emerald-700 block mt-2.5">Bintang Sayur</span>
-          <span class="text-[11px] text-slate-500 block">Pasar Aengnyonok, Palengaan, Pamekasan</span>
+          <div class="mt-2.5 space-y-1">
+            <a href="https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/" target="_blank" class="text-emerald-700 hover:underline font-mono text-[11px] font-bold block break-all">
+              https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/
+            </a>
+            <button id="btn-copy-modal-web-link" type="button" class="w-full py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-sm touch-target">
+              <span>📋</span> Salin Link Web Online
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. QR WhatsApp Lapak -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold mb-2">
+            <span>📲</span> WhatsApp Kontak Lapak
+          </div>
+          <p class="text-xs font-bold text-slate-800 mb-2">Barcode WhatsApp Bintang Sayur:</p>
+          <div class="p-2 bg-white rounded-xl shadow-sm inline-block border border-slate-200">
+            <img src="assets/wa_qr_bintang_sayur.png" alt="Barcode WhatsApp Bintang Sayur" class="w-48 h-48 object-contain mx-auto">
+          </div>
+          <span class="text-xs font-bold text-slate-700 block mt-2">Bintang Sayur — Pasar Aengnyonok</span>
         </div>
       </div>
 
