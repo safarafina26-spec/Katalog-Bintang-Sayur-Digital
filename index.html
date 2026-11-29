@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Bintang Sayur Digital - Pasar Aengnyonok</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col pb-24">
+
+  <!-- TOP APP BAR -->
+  <header class="bg-brand-700 text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      
+      <!-- Brand & Info -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-xl shadow-inner">
+            🥕
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="header-store-name" class="font-bold text-lg leading-tight tracking-tight">Bintang Sayur Digital</h1>
+              <span id="store-status-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">
+                Lapak Buka
+              </span>
+            </div>
+            <p id="header-store-location" class="text-xs text-brand-100 flex items-center gap-1">
+              Pasar Aengnyonok, Palengaan, Pamekasan
+            </p>
+          </div>
+        </div>
+
+        <!-- Mobile Quick Actions -->
+        <div class="flex items-center gap-2 md:hidden">
+          <button id="mobile-auth-btn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 touch-target">
+            <span id="mobile-auth-icon">🔑</span>
+            <span id="mobile-auth-label">Masuk</span>
+          </button>
+          <button id="toggle-contrast-btn" title="Mode Kontras Terang Pasar" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs touch-target">
+            ☀️
+          </button>
+          <button id="open-cart-btn" class="relative p-2 rounded-lg bg-brand-800 hover:bg-brand-900 text-white touch-target">
+            🛒
+            <span id="header-cart-badge" class="hidden absolute -top-1 -right-1 bg-amber-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs & Actions -->
+      <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 border-t border-brand-600/60 md:border-0 pt-2 md:pt-0">
+        <nav class="flex items-center bg-brand-800/80 p-1 rounded-xl gap-1 text-xs font-semibold">
+          <button id="nav-catalog-btn" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white shadow-sm transition-all flex items-center gap-1.5 touch-target">
+            <span>🛍️</span>
+            <span>Katalog</span>
+          </button>
+          <button id="nav-orders-btn" class="px-3 py-1.5 rounded-lg text-brand-100 hover:bg-brand-700/50 transition-all flex items-center gap-1.5 touch-target">
+            <span>📦</span>
+            <span>Antrean Pekerja</span>
+          </button>
+          <button id="nav-admin-btn" class="px-3 py-1.5 rounded-lg text-brand-100 hover:bg-brand-700/50 transition-all flex items-center gap-1.5 touch-target">
+            <span>⚙️</span>
+            <span>Panel Owner</span>
+          </button>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2">
+          <!-- Auth Badge / Button Container (Desktop) -->
+          <div id="desktop-auth-container" class="flex items-center gap-1.5">
+            <!-- Rendered by app.js: Login button or User Profile Chip -->
+          </div>
+
+          <button id="btn-open-qr-modal" class="px-3 py-1.5 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-xs font-medium flex items-center gap-1.5 border border-brand-600">
+            <span>📱</span>
+            <span>QR Lapak</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="max-w-6xl mx-auto px-4 py-5 flex-1 w-full">
+
+    <!-- ======================================================== -->
+    <!-- VIEW 1: KATALOG BELANJA PELANGGAN -->
+    <!-- ======================================================== -->
+    <section id="view-catalog" class="space-y-6">
+      
+      <!-- LOGGED IN USER STATUS STRIP -->
+      <div id="user-status-strip" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-inner" id="user-status-avatar">
+            👤
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="user-status-name" class="font-bold text-slate-800 text-sm">Nama Pengguna</span>
+              <span id="user-status-role-badge" class="bg-emerald-200 text-emerald-900 text-[10px] font-bold px-2 py-0.5 rounded-full">Pelanggan</span>
+            </div>
+            <p id="user-status-desc" class="text-xs text-slate-500">Mode pemesanan otomatis aktif</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-auto">
+          <button id="btn-view-my-orders" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 touch-target">
+            <span>📋</span>
+            <span>Riwayat Belanja</span>
+          </button>
+          <button id="btn-user-logout" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 text-xs font-semibold transition-all touch-target">
+            <span>🚪 Keluar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- HERO BANNER -->
+      <div class="bg-gradient-to-r from-brand-700 via-emerald-600 to-teal-700 rounded-3xl p-5 md:p-6 text-white shadow-md relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-2">
+            Pemesanan Langsung ke WhatsApp Lapak
+          </span>
+          <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">
+            Belanja Sayuran Segar Tanpa Perlu Antre di Pasar
+          </h2>
+          <p class="text-xs md:text-sm text-emerald-100 mt-1 leading-relaxed">
+            Pilih sayuran segar kulakan subuh hari ini. Pesanan Anda kami timbang dan kemas rapi sebelum jam penjemputan di meja kasir Pasar Aengnyonok.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-3 text-xs">
+            <span class="bg-brand-800/80 px-2.5 py-1 rounded-lg">⏰ Subuh 04.30 - 11.00 WIB</span>
+            <span class="bg-brand-800/80 px-2.5 py-1 rounded-lg">🏷️ Potongan Grosir Mitra & MBG</span>
+            <span class="bg-brand-800/80 px-2.5 py-1 rounded-lg">⚡ Jalur Cepat Fast Pickup</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOMER SEGMENT MODE SWITCHER -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Pilih Tipe Pelanggan & Skema Harga:</span>
+          <span class="text-xs text-slate-600">Pilih mitra untuk mendapatkan harga grosir khusus volume besar.</span>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl self-start sm:self-auto text-xs font-semibold">
+          <label class="cursor-pointer">
+            <input type="radio" name="clientTypeToggle" value="eceran" checked class="hidden peer">
+            <span class="px-3 py-2 rounded-lg inline-flex items-center gap-1.5 peer-checked:bg-white peer-checked:text-brand-700 peer-checked:shadow-sm transition-all text-slate-600 touch-target">
+              🛒 Eceran Pasar
+            </span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="clientTypeToggle" value="sales" class="hidden peer">
+            <span class="px-3 py-2 rounded-lg inline-flex items-center gap-1.5 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:shadow-sm transition-all text-slate-600 touch-target">
+              🚛 Mitra Sales Keliling
+            </span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="clientTypeToggle" value="mbg" class="hidden peer">
+            <span class="px-3 py-2 rounded-lg inline-flex items-center gap-1.5 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:shadow-sm transition-all text-slate-600 touch-target">
+              🥣 Dapur MBG
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- SEARCH & FILTER BAR -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <!-- Search Input -->
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+              🔍
+            </span>
+            <input 
+              type="text" 
+              id="search-input"
+              placeholder="Cari kentang, wortel, cabai rawit, seledri..." 
+              class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 shadow-sm"
+            />
+            <button id="reset-search-btn" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-xs">
+              ✕
+            </button>
+          </div>
+
+          <!-- Stock Availability Filter -->
+          <select id="stock-filter-select" class="px-3 py-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="all">Semua Ketersediaan</option>
+            <option value="ready_only">Hanya Stok Tersedia</option>
+          </select>
+        </div>
+
+        <!-- Category Pills (Horizontal Scroll) -->
+        <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 no-scrollbar">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- PRODUCT COUNT & GRID -->
+      <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+        <span id="catalog-product-count">Memuat sayuran...</span>
+        <span>Harga diperbarui setiap subuh</span>
+      </div>
+
+      <!-- Vegetable Product Cards Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Empty state -->
+      <div id="catalog-empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-200">
+        <div class="text-4xl mb-2">🥬</div>
+        <h3 class="font-bold text-slate-700 text-base">Sayuran Tidak Ditemukan</h3>
+        <p class="text-xs text-slate-500 mt-1">Coba gunakan kata kunci lain atau pilih kategori "Semua Sayuran".</p>
+      </div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- VIEW 2: ANTREAN PEKERJA LAPAK & PACKING -->
+    <!-- ======================================================== -->
+    <section id="view-orders" class="hidden space-y-6">
+      
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Logistik & Penimbangan</span>
+          <h2 class="text-xl font-extrabold text-slate-800">Antrean Pesanan Masuk (Meja Packing)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Daftar pesanan WhatsApp pelanggan untuk ditimbang, dikemas, dan disiapkan struknya.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.bintangSayurApp.renderOrdersUI()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 touch-target">
+            🔄 Refresh Antrean
+          </button>
+        </div>
+      </div>
+
+      <!-- Kanban Pipeline Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+        
+        <!-- Column 1: Menunggu Packing -->
+        <div class="bg-slate-100/80 rounded-2xl p-3 border border-slate-200 flex flex-col gap-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <span class="font-bold text-xs text-slate-700 flex items-center gap-1.5">
+              <span>⏳</span> Menunggu Packing
+            </span>
+            <span id="count-pending" class="bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="orders-column-pending" class="space-y-3">
+            <!-- Dynamic order cards -->
+          </div>
+        </div>
+
+        <!-- Column 2: Sedang Dikemas & Ditimbang -->
+        <div class="bg-slate-100/80 rounded-2xl p-3 border border-slate-200 flex flex-col gap-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <span class="font-bold text-xs text-slate-700 flex items-center gap-1.5">
+              <span>📦</span> Sedang Dikemas
+            </span>
+            <span id="count-packing" class="bg-blue-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="orders-column-packing" class="space-y-3">
+            <!-- Dynamic order cards -->
+          </div>
+        </div>
+
+        <!-- Column 3: Siap Diambil di Lapak -->
+        <div class="bg-slate-100/80 rounded-2xl p-3 border border-slate-200 flex flex-col gap-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <span class="font-bold text-xs text-slate-700 flex items-center gap-1.5">
+              <span>🥕</span> Siap di Fast Lane
+            </span>
+            <span id="count-ready" class="bg-emerald-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="orders-column-ready" class="space-y-3">
+            <!-- Dynamic order cards -->
+          </div>
+        </div>
+
+        <!-- Column 4: Selesai / Lunas -->
+        <div class="bg-slate-100/80 rounded-2xl p-3 border border-slate-200 flex flex-col gap-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <span class="font-bold text-xs text-slate-700 flex items-center gap-1.5">
+              <span>✅</span> Selesai & Lunas
+            </span>
+            <span id="count-completed" class="bg-slate-700 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="orders-column-completed" class="space-y-3">
+            <!-- Dynamic order cards -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- VIEW 3: PANEL ADMIN & OWNER CMS -->
+    <!-- ======================================================== -->
+    <section id="view-admin" class="hidden space-y-6">
+      
+      <!-- Admin Top Card -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Owner Portal</span>
+          <h2 class="text-xl font-extrabold text-slate-800">Manajemen Harga Subuh & Ketersediaan Stok</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Edit harga eceran dan grosir langsung di tabel bawah ini sebelum lapak ramai.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-add-product" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm touch-target">
+            <span>+ Tambah Sayuran Baru</span>
+          </button>
+          <button id="btn-export-json" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 touch-target">
+            <span>💾 Ekspor Backup</span>
+          </button>
+          <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer touch-target">
+            <span>📂 Impor Backup</span>
+            <input type="file" id="import-json-input" accept=".json" class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <!-- Quick Price & Stock Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="font-bold text-slate-800 text-sm">Tabel Master Sayuran Lapak</h3>
+          <span class="text-xs text-slate-500">Ketik angka baru untuk langsung mengubah harga</span>
+        </div>
+        
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider">
+              <tr>
+                <th class="p-3">Nama Sayuran</th>
+                <th class="p-3">Kategori</th>
+                <th class="p-3">Harga Eceran</th>
+                <th class="p-3">Harga Mitra/Partai</th>
+                <th class="p-3">Status Stok</th>
+                <th class="p-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-product-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Settings & Google Sheets Form -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Lapak Info Setting -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Informasi & Kontak Lapak</h3>
+          <form id="settings-form" class="space-y-3 text-xs">
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Nama Lapak:</label>
+              <input type="text" id="setting-store-name" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Nama Pemilik (Owner):</label>
+              <input type="text" id="setting-owner-name" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Nomor WhatsApp Lapak (Format: 628...):</label>
+              <input type="text" id="setting-wa-number" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+              <span class="text-[10px] text-slate-500">Nomor ini menjadi tujuan penerima pesanan WhatsApp dari web katalog.</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Nama Pasar:</label>
+                <input type="text" id="setting-market-name" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Jam Operasional:</label>
+                <input type="text" id="setting-hours" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+              </div>
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Desa & Kecamatan:</label>
+              <input type="text" id="setting-village" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs touch-target">
+              Simpan Perubahan Kontak & Lapak
+            </button>
+          </form>
+        </div>
+
+        <!-- Google Sheets & Data Management -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
+          <div class="space-y-3 text-xs">
+            <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Integrasi Google Sheets CSV (CMS Headless)</h3>
+            <p class="text-slate-500 text-xs leading-relaxed">
+              Anda dapat mengedit data di Google Spreadsheet ponsel Anda, publikasikan ke Web sebagai CSV, lalu tempel URL-nya di bawah ini untuk sinkronisasi otomatis.
+            </p>
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">URL Publik Google Sheets CSV:</label>
+              <input type="url" id="setting-sheets-url" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono text-[11px]">
+            </div>
+            <button type="button" id="btn-sync-sheets" class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl text-xs touch-target">
+              ⚡ Sinkronkan Sekarang dari Google Sheets
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100">
+            <button type="button" id="btn-reset-data" class="w-full py-2 rounded-xl text-rose-600 bg-rose-50 hover:bg-rose-100 font-semibold text-xs border border-rose-200 touch-target">
+              ⚠️ Kembalikan ke Master Data Awal (Reset)
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- FLOATING CART BOTTOM BAR -->
+  <!-- ======================================================== -->
+  <div id="floating-cart-bar" class="hidden fixed bottom-4 inset-x-4 max-w-xl mx-auto z-40 bg-brand-800 text-white rounded-2xl p-3 shadow-2xl flex items-center justify-between cursor-pointer border border-brand-600/70">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-lg font-bold">
+        🛒
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span id="floating-cart-count" class="font-bold text-sm">0 Item</span>
+          <span class="text-[10px] bg-brand-600/80 px-1.5 py-0.5 rounded text-white font-medium">Bintang Sayur</span>
+        </div>
+        <div id="floating-cart-total" class="text-base font-extrabold text-amber-300 tabular-nums">
+          Rp 0
+        </div>
+      </div>
+    </div>
+    <div class="bg-white text-brand-800 font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm hover:bg-emerald-50 transition-colors flex items-center gap-1 touch-target">
+      <span>Lihat Pesanan</span>
+      <span>→</span>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- CART & CHECKOUT DRAWER -->
+  <!-- ======================================================== -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 transition-opacity"></div>
+  
+  <div id="cart-drawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-slate-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="bg-white px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h3 class="font-extrabold text-slate-800 text-base">Keranjang Sayuran Segar</h3>
+        <span id="cart-items-count-label" class="text-xs text-slate-500">0 Sayuran Dipilih</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="clear-cart-btn" class="text-xs text-rose-600 hover:underline font-semibold p-1">Kosongkan</button>
+        <button id="close-cart-btn" class="p-2 text-slate-400 hover:text-slate-600 rounded-lg text-lg leading-none">✕</button>
+      </div>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      
+      <!-- Empty state inside drawer -->
+      <div id="cart-drawer-empty" class="text-center py-16">
+        <div class="text-4xl mb-2">🛒</div>
+        <h4 class="font-bold text-slate-700 text-sm">Keranjang Masih Kosong</h4>
+        <p class="text-xs text-slate-500 mt-1">Pilih sayuran segar dari katalog untuk mulai belanja.</p>
+      </div>
+
+      <!-- Items List -->
+      <div id="cart-items-list" class="space-y-3">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Checkout Form -->
+      <form id="checkout-form" class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
+        <h4 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Informasi Pemesan & Jam Ambil</h4>
+        
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Nama Lengkap / Instansi: *</label>
+          <input type="text" id="checkout-name" required placeholder="Contoh: Ibu Nurul / Dapur MBG SDN 1" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+        </div>
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Nomor WhatsApp Anda: *</label>
+          <input type="tel" id="checkout-phone" required placeholder="Contoh: 081234567890" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+        </div>
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Kategori Pelanggan:</label>
+          <div class="grid grid-cols-3 gap-1.5 font-semibold text-[11px]">
+            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+              <input type="radio" name="checkoutClientType" value="eceran" checked class="hidden">
+              <span>Eceran</span>
+            </label>
+            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+              <input type="radio" name="checkoutClientType" value="sales" class="hidden">
+              <span>Sales</span>
+            </label>
+            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+              <input type="radio" name="checkoutClientType" value="mbg" class="hidden">
+              <span>MBG</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Estimasi Jam Ambil di Pasar: *</label>
+          <select id="checkout-pickup-time" class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold text-slate-800">
+            <option value="05:00 WIB">Subuh 05:00 WIB (Siap Sebelum Keliling)</option>
+            <option value="06:00 WIB" selected>Pagi 06:00 WIB</option>
+            <option value="07:00 WIB">Pagi 07:00 WIB</option>
+            <option value="08:00 WIB">Pagi 08:00 WIB</option>
+            <option value="09:00 WIB">Pagi 09:00 WIB</option>
+            <option value="10:00 WIB">Siang 10:00 WIB</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Catatan Tambahan untuk Pekerja Lapak:</label>
+          <textarea id="checkout-notes" rows="2" placeholder="Contoh: Tolong bungkus terpisah cabai dan bawang" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium"></textarea>
+        </div>
+      </form>
+
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cart-drawer-footer" class="bg-white p-4 border-t border-slate-200 shadow-lg space-y-3">
+      <div class="space-y-1.5 text-xs">
+        <div class="flex items-center justify-between text-slate-600">
+          <span>Subtotal Sayuran:</span>
+          <span id="cart-summary-subtotal" class="font-bold tabular-nums">Rp 0</span>
+        </div>
+        <div id="cart-summary-discount-row" class="hidden flex items-center justify-between text-emerald-700 font-semibold">
+          <span>Potongan Mitra (>20kg):</span>
+          <span id="cart-summary-discount" class="tabular-nums">-Rp 0</span>
+        </div>
+        <div class="flex items-center justify-between text-slate-900 font-extrabold text-base pt-1.5 border-t border-slate-100">
+          <span>Total Pembayaran:</span>
+          <span id="cart-summary-grandtotal" class="text-brand-700 tabular-nums">Rp 0</span>
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        form="checkout-form"
+        class="w-full py-3.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-brand-600/25 transition-all touch-target"
+      >
+        <span>📲</span>
+        <span>Kirim Pesanan via WhatsApp Lapak</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- WHATSAPP DISPATCHER MODAL -->
+  <!-- ======================================================== -->
+  <div id="whatsapp-dispatcher-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🥕</span>
+          <div>
+            <h3 class="font-bold text-slate-800 text-base">Format Pesanan WhatsApp Siap</h3>
+            <span id="wa-modal-order-id" class="text-xs font-mono text-emerald-700 font-bold block">BS-XXXXX</span>
+          </div>
+        </div>
+        <button id="close-wa-modal" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600">
+        Pesanan Anda telah disimpan di sistem antrean lapak. Klik tombol di bawah untuk langsung membuka chat WhatsApp UMKM Bintang Sayur:
+      </p>
+
+      <!-- Preformatted text preview -->
+      <pre id="wa-message-preview" class="flex-1 bg-slate-900 text-emerald-400 p-4 rounded-2xl font-mono text-[11px] leading-relaxed overflow-y-auto whitespace-pre-wrap select-all border border-slate-700"></pre>
+
+      <div class="space-y-2 pt-2">
+        <button id="btn-open-wa" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md touch-target">
+          <span>📲 Buka Aplikasi WhatsApp Sekarang</span>
+        </button>
+        <button id="btn-copy-wa" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 touch-target">
+          <span>📋 Salin Teks Pesanan Manual</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- QR BANNER MODAL (STAND BANNER LAPAK & WA MITRA) -->
+  <!-- ======================================================== -->
+  <div id="qr-banner-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto text-center">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <h3 class="font-bold text-slate-800 text-base">QR-Code Kontak & Banner Lapak</h3>
+        <button id="close-qr-modal" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 inline-block w-full">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
+            <span>🥕</span> Bintang Sayur
+          </div>
+          <p class="text-xs font-bold text-slate-800 mb-2">QR-Code WhatsApp Bintang Sayur</p>
+          <div class="p-3 bg-white rounded-2xl shadow-sm inline-block border border-slate-200">
+            <img src="assets/wa_qr_bintang_sayur.png" alt="Barcode WhatsApp Bintang Sayur" class="w-56 h-56 object-contain mx-auto rounded-xl">
+          </div>
+          <span class="text-sm font-bold text-emerald-700 block mt-2.5">Bintang Sayur</span>
+          <span class="text-[11px] text-slate-500 block">Pasar Aengnyonok, Palengaan, Pamekasan</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 pt-2">
+        <button id="btn-print-banner" class="flex-1 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs touch-target">
+          🖨️ Cetak Standing Banner Lapak
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- PRODUCT FORM MODAL (ADD / EDIT PRODUK) -->
+  <!-- ======================================================== -->
+  <div id="product-form-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <h3 id="product-modal-title" class="font-bold text-slate-800 text-base">Tambah Sayuran Baru</h3>
+        <button id="close-product-modal" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <form id="product-form" class="space-y-3 text-xs">
+        <input type="hidden" id="form-product-id">
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Nama Sayuran: *</label>
+          <input type="text" id="form-product-name" required placeholder="Contoh: Buncis Segar" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Kategori:</label>
+            <select id="form-product-category" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+              <option value="daun">Sayur Daun</option>
+              <option value="umbi-buah">Umbi & Buah</option>
+              <option value="bumbu">Bumbu Dapur</option>
+              <option value="paket-mbg">Paket MBG & Grosir</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Satuan Ukur:</label>
+            <input type="text" id="form-product-unit" placeholder="kg / ikat / paket" value="kg" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Harga Eceran (Rp): *</label>
+            <input type="number" id="form-product-price-retail" required class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold">
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Harga Partai/Mitra (Rp):</label>
+            <input type="number" id="form-product-price-wholesale" class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold text-emerald-700">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Status Stok:</label>
+            <select id="form-product-stock-status" class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold">
+              <option value="ready">Tersedia (Ready)</option>
+              <option value="low">Sisa Sedikit (Menipis)</option>
+              <option value="out">Habis Hari Ini (Out)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Asal Komoditas:</label>
+            <input type="text" id="form-product-origin" placeholder="Contoh: Petani Banyupelle" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+          </div>
+        </div>
+
+        <!-- Pilihan Cepat & Pratinjau Foto Sayuran -->
+        <div class="space-y-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <label class="font-bold text-slate-800 block text-xs">
+            📸 Foto Sayuran (Pilih Cepat / Upload / Link):
+          </label>
+          
+          <!-- Preset Chips -->
+          <div class="text-[11px] text-slate-500 mb-1">Klik salah satu untuk memilih gambar asli yang pas:</div>
+          <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1 bg-white rounded-xl border border-slate-200" id="photo-preset-container">
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=500&auto=format&fit=crop&q=60" data-preset-name="Daun Bawang" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg text-xs font-semibold border border-emerald-200 transition-all flex items-center gap-1">
+              <span>🟢</span> Daun Bawang
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=500&auto=format&fit=crop&q=60" data-preset-name="Seledri" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🌿</span> Seledri
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&auto=format&fit=crop&q=60" data-preset-name="Kentang" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🥔</span> Kentang
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500&auto=format&fit=crop&q=60" data-preset-name="Wortel" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🥕</span> Wortel
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500&auto=format&fit=crop&q=60" data-preset-name="Cabai Rawit" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🌶️</span> Cabai Rawit
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=500&auto=format&fit=crop&q=60" data-preset-name="Cabai Merah" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🌶️</span> Cabai Merah
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=500&auto=format&fit=crop&q=60" data-preset-name="Bawang Merah" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🧅</span> Bawang Merah
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=500&auto=format&fit=crop&q=60" data-preset-name="Bawang Putih" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🧄</span> Bawang Putih
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500&auto=format&fit=crop&q=60" data-preset-name="Tomat" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🍅</span> Tomat
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=500&auto=format&fit=crop&q=60" data-preset-name="Terong" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🍆</span> Terong
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&auto=format&fit=crop&q=60" data-preset-name="Sawi" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🥬</span> Sawi Hijau
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=60" data-preset-name="Kangkung" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🌿</span> Kangkung
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=500&auto=format&fit=crop&q=60" data-preset-name="Bayam" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🥗</span> Bayam
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1550950158-d0d960dff51b?w=500&auto=format&fit=crop&q=60" data-preset-name="Kol" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🥬</span> Kol / Kubis
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=60" data-preset-name="Jahe" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🫚</span> Jahe
+            </button>
+            <button type="button" data-preset-img="https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=500&auto=format&fit=crop&q=60" data-preset-name="Labu Siam" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+              <span>🎃</span> Labu Siam
+            </button>
+          </div>
+
+          <!-- Preview & Input -->
+          <div class="flex items-center gap-3 pt-1">
+            <div class="w-16 h-16 rounded-xl bg-white border border-slate-300 overflow-hidden flex-shrink-0 flex items-center justify-center shadow-inner">
+              <img id="form-image-preview" src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=500&auto=format&fit=crop&q=60" alt="Preview Foto Sayur" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <input type="url" id="form-product-image" placeholder="Tautan URL gambar..." class="w-full p-2 text-xs rounded-lg border border-slate-200 font-mono">
+              <div class="flex items-center gap-2">
+                <label class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 rounded border border-slate-200 text-[11px] font-semibold cursor-pointer shadow-sm">
+                  📁 Unggah dari HP / PC
+                  <input type="file" id="form-product-file" accept="image/*" class="hidden">
+                </label>
+                <span class="text-[10px] text-slate-500">Mendukung foto langsung dari kamera/galeri</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Deskripsi Singkat:</label>
+          <textarea id="form-product-description" rows="2" placeholder="Kualitas sayur, rasa, dan kecocokan menu..." class="w-full p-2.5 rounded-lg border border-slate-200 font-medium"></textarea>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs touch-target">
+            Simpan Sayuran ke Katalog
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- AUTHENTICATION MODAL (LOGIN CUSTOMER & PEMILIK) -->
+  <!-- ======================================================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <div>
+          <h3 class="font-extrabold text-slate-800 text-lg">Masuk ke Bintang Sayur</h3>
+          <p class="text-xs text-slate-500">Pilih jenis akun untuk melanjutkan akses</p>
+        </div>
+        <button id="close-auth-modal" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <!-- Role Switcher Tabs -->
+      <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1 text-xs font-bold">
+        <button id="tab-auth-customer" class="py-2.5 rounded-lg bg-white text-emerald-700 shadow-sm transition-all flex items-center justify-center gap-1.5 touch-target">
+          <span>👤</span>
+          <span>Pelanggan</span>
+        </button>
+        <button id="tab-auth-owner" class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 touch-target">
+          <span>👑</span>
+          <span>Pemilik Lapak</span>
+        </button>
+      </div>
+
+      <!-- Form 1: Customer Login / Auto-fill Profile -->
+      <form id="form-auth-customer" class="space-y-3.5 text-xs">
+        <div class="bg-emerald-50 text-emerald-800 p-3 rounded-xl text-xs border border-emerald-200">
+          💡 <strong>Pelanggan (Customer):</strong> Masuk sekali agar data nama, nomor WA, dan tipe langganan tersimpan otomatis saat checkout.
+        </div>
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Nama Lengkap / Nama Warung / Dapur: *</label>
+          <input type="text" id="auth-cust-name" required placeholder="Contoh: Ibu Hj. Aminah / Bu Siti" class="w-full p-2.5 rounded-xl border border-slate-200 font-medium">
+        </div>
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Nomor WhatsApp Aktif: *</label>
+          <input type="tel" id="auth-cust-phone" required placeholder="Contoh: 081234567890" class="w-full p-2.5 rounded-xl border border-slate-200 font-medium">
+        </div>
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Kategori Pelanggan:</label>
+          <div class="grid grid-cols-3 gap-1.5 font-semibold text-[11px]">
+            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+              <input type="radio" name="authCustType" value="eceran" checked class="hidden">
+              <span>🛒 Eceran</span>
+            </label>
+            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+              <input type="radio" name="authCustType" value="sales" class="hidden">
+              <span>🚛 Sales</span>
+            </label>
+            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+              <input type="radio" name="authCustType" value="mbg" class="hidden">
+              <span>🥣 MBG</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Alamat / Desa (Opsional):</label>
+          <input type="text" id="auth-cust-address" placeholder="Contoh: Banyupelle / Palengaan Dajah" class="w-full p-2.5 rounded-xl border border-slate-200 font-medium">
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-extrabold rounded-xl text-xs touch-target shadow-md">
+          Masuk sebagai Pelanggan
+        </button>
+      </form>
+
+      <!-- Form 2: Owner / Admin Login -->
+      <form id="form-auth-owner" class="hidden space-y-3.5 text-xs">
+        <div class="bg-amber-50 text-amber-900 p-3 rounded-xl text-xs border border-amber-200">
+          🔒 <strong>Pemilik Lapak Bintang Sayur:</strong> Masukkan PIN keamanan untuk mengelola harga subuh, stok, dan kasir.
+        </div>
+
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">PIN Keamanan Owner:</label>
+          <div class="relative">
+            <input type="password" id="auth-owner-pin" required placeholder="Masukkan 4-6 digit PIN" class="w-full p-2.5 pr-10 rounded-xl border border-slate-200 font-mono tracking-widest text-center text-lg font-bold">
+            <button type="button" id="toggle-owner-pin-btn" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-sm">
+              👁️
+            </button>
+          </div>
+          <span class="text-[10px] text-slate-500 block mt-1">PIN bawaan awal: <code class="bg-slate-100 px-1 py-0.5 rounded font-mono font-bold text-slate-700">1234</code></span>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-slate-900 hover:bg-black active:scale-[0.99] text-white font-extrabold rounded-xl text-xs touch-target shadow-md">
+          Buka Akses Pemilik Lapak
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- CUSTOMER ORDER HISTORY MODAL -->
+  <!-- ======================================================== -->
+  <div id="customer-orders-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <div>
+          <h3 class="font-bold text-slate-800 text-base">Riwayat Pesanan Belanja Saya</h3>
+          <span id="cust-orders-modal-subtitle" class="text-xs text-slate-500">Memuat riwayat...</span>
+        </div>
+        <button id="close-cust-orders-modal" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <!-- Orders List Container -->
+      <div id="cust-orders-list" class="flex-1 overflow-y-auto space-y-3 pr-1">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- TOAST NOTIFICATION -->
+  <!-- ======================================================== -->
+  <div id="app-toast" class="opacity-0 pointer-events-none translate-y-4 fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full shadow-lg text-sm font-semibold transition-all duration-300 max-w-[90vw] text-center border">
+    <span id="toast-icon">✓</span>
+    <span id="toast-message">Pesan notifikasi</span>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- THERMAL RECEIPT CONTAINER (VISIBLE ONLY IN @MEDIA PRINT) -->
+  <!-- ======================================================== -->
+  <div id="thermal-receipt-container"></div>
+
+  <!-- SCRIPTS -->
+  <script src="products-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

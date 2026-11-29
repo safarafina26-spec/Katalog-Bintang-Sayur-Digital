@@ -1,0 +1,168 @@
+/* Custom CSS for Katalog Bintang Sayur Digital */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --primary-green: #16a34a;
+  --primary-dark: #15803d;
+  --accent-green: #22c55e;
+  --surface-bg: #f8fafc;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--surface-bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Touch targets >= 48px */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tabular figures for prices and numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Floating animation for badge / icons */
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.animate-float {
+  animation: float-subtle 3s ease-in-out infinite;
+}
+
+/* Pulse animation for cart bar */
+@keyframes cart-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.cart-bump {
+  animation: cart-bounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* High Contrast Outdoor Mode */
+.high-contrast {
+  filter: contrast(115%) saturate(110%);
+}
+
+/* ==============================================================
+   THERMAL POS RECEIPT PRINT STYLES (58mm / 80mm)
+   ============================================================== */
+#thermal-receipt-container {
+  display: none;
+}
+
+@media print {
+  /* Hide all normal screen elements */
+  body * {
+    visibility: hidden;
+  }
+  
+  #thermal-receipt-container, 
+  #thermal-receipt-container * {
+    visibility: visible;
+  }
+
+  #thermal-receipt-container {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58mm; /* standard 58mm thermal paper, expandable to 80mm */
+    max-width: 80mm;
+    margin: 0 auto;
+    padding: 2mm 3mm;
+    background: #fff;
+    color: #000;
+    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .receipt-header {
+    text-align: center;
+    border-bottom: 1px dashed #000;
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+  }
+
+  .receipt-header h2 {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .receipt-meta {
+    font-size: 10px;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed #000;
+    padding-bottom: 4px;
+  }
+
+  .receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 6px;
+  }
+
+  .receipt-table th {
+    text-align: left;
+    font-size: 10px;
+    border-bottom: 1px solid #000;
+    padding: 2px 0;
+  }
+
+  .receipt-table td {
+    padding: 2px 0;
+    vertical-align: top;
+  }
+
+  .receipt-divider {
+    border-top: 1px dashed #000;
+    margin: 4px 0;
+  }
+
+  .receipt-totals {
+    font-weight: bold;
+    font-size: 11px;
+  }
+
+  .receipt-footer {
+    text-align: center;
+    font-size: 9px;
+    margin-top: 8px;
+    padding-top: 4px;
+    border-top: 1px dashed #000;
+  }
+
+  @page {
+    size: 58mm auto;
+    margin: 0;
+  }
+}
