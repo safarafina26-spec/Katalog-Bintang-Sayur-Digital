@@ -539,7 +539,7 @@ class BintangSayurApp {
     const waDisplayEl = document.getElementById('header-wa-display');
 
     if (storeNameEl) storeNameEl.textContent = this.settings.storeName;
-    if (storeLocationEl) storeLocationEl.textContent = `${this.settings.marketName}, ${this.settings.villageName}`;
+    if (storeLocationEl) storeLocationEl.textContent = `${this.settings.marketName}, Palengaan`;
     if (storeHoursEl) storeHoursEl.textContent = `Buka Subuh: ${this.settings.openHours}`;
     if (waDisplayEl) waDisplayEl.textContent = `WA Lapak: +${this.settings.whatsappNumber} (${this.settings.ownerName})`;
   }
