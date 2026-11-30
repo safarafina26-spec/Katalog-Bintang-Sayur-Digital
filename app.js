@@ -57,8 +57,12 @@ class BintangSayurApp {
       const defaultSettings = (typeof INITIAL_SETTINGS !== 'undefined') ? INITIAL_SETTINGS : {};
       const storedSettings = localStorage.getItem('bintang_sayur_settings');
       this.settings = storedSettings ? JSON.parse(storedSettings) : { ...defaultSettings };
-      if (this.settings.ownerName === 'Waiz Al-Qorni') {
-        this.settings.ownerName = 'Bintang Sayur';
+      if (this.settings.ownerName === 'Waiz Al-Qorni' || this.settings.ownerName === 'Bintang Sayur' || !this.settings.ownerName) {
+        this.settings.ownerName = 'H. Khozairy';
+        this.saveSettings();
+      }
+      if (this.settings.whatsappNumber === '6281234567890' || !this.settings.whatsappNumber) {
+        this.settings.whatsappNumber = '6287797874750';
         this.saveSettings();
       }
 

@@ -267,10 +267,10 @@ const INITIAL_PRODUCTS = [
 const INITIAL_SETTINGS = {
   storeName: 'Bintang Sayur Digital',
   tagline: 'Segar Subuh, Tanpa Antre di Pasar',
-  ownerName: 'Bintang Sayur',
+  ownerName: 'H. Khozairy',
   marketName: 'Pasar Aengnyonok',
   villageName: 'Desa Banyupelle, Kec. Palengaan, Kab. Pamekasan',
-  whatsappNumber: '6281234567890',
+  whatsappNumber: '6287797874750',
   openHours: '04.30 - 11.00 WIB',
   storeStatus: 'open',
   wholesaleDiscountThresholdKg: 20,
