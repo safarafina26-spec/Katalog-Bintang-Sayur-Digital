@@ -70,6 +70,27 @@ body {
   filter: contrast(115%) saturate(110%);
 }
 
+/* Category Pills Horizontal Scroll Container & Buttons */
+#category-pills-container {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important;  /* IE and Edge */
+}
+
+#category-pills-container::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Edge */
+}
+
+.category-pill-btn {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  min-width: max-content !important;
+  cursor: pointer;
+}
+
 /* ==============================================================
    THERMAL POS RECEIPT PRINT STYLES (58mm / 80mm)
    ============================================================== */

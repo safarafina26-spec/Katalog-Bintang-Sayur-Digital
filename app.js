@@ -544,11 +544,11 @@ class BintangSayurApp {
     const statusBadge = document.getElementById('store-status-badge');
     if (!statusBadge) return;
     if (this.settings.storeStatus === 'open') {
-      statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300';
-      statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Lapak Buka Hari Ini`;
+      statusBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0';
+      statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Lapak Buka`;
     } else {
-      statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300';
-      statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Lapak Libur / Tutup`;
+      statusBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300 shrink-0';
+      statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Lapak Tutup`;
     }
   }
 
@@ -746,7 +746,10 @@ class BintangSayurApp {
         `;
       }
       if (mobileIcon) mobileIcon.textContent = '👤';
-      if (mobileLabel) mobileLabel.textContent = this.currentUser.name.split(' ')[0];
+      if (mobileLabel) {
+        const shortName = this.currentUser.name.split(' ')[0] || 'User';
+        mobileLabel.textContent = shortName.length > 8 ? shortName.substring(0, 7) + '..' : shortName;
+      }
 
       // Status Strip
       if (statusStrip) {
@@ -898,14 +901,14 @@ class BintangSayurApp {
     container.innerHTML = this.categories.map(cat => {
       const isActive = this.selectedCategory === cat.id;
       const activeClass = isActive 
-        ? 'bg-emerald-600 text-white shadow-md font-semibold' 
-        : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200';
+        ? 'bg-emerald-600 text-white shadow-md font-bold' 
+        : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm font-semibold';
       
       return `
         <button 
           type="button" 
           data-category="${cat.id}"
-          class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target ${activeClass}"
+          class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all duration-200 ${activeClass}"
         >
           <span>${cat.name}</span>
         </button>

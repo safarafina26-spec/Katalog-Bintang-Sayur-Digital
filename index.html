@@ -38,43 +38,42 @@
 
   <!-- TOP APP BAR -->
   <header class="bg-brand-700 text-white sticky top-0 z-40 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 sm:gap-3">
       
-      <!-- Brand & Info -->
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-white p-1 shadow-md border border-white/40 flex items-center justify-center overflow-hidden shrink-0">
+      <!-- Brand & Mobile Quick Actions Row -->
+      <div class="flex items-center justify-between w-full md:w-auto">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white p-1 shadow-sm border border-white/40 flex items-center justify-center overflow-hidden shrink-0">
             <img src="assets/logo_bintang_sayur.jpg" alt="Logo Resmi Bintang Sayur" class="w-full h-full object-contain">
           </div>
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h1 id="header-store-name" class="font-bold text-lg leading-tight tracking-tight">Bintang Sayur Digital</h1>
-              <span id="store-status-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">
+              <h1 id="header-store-name" class="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-white whitespace-nowrap">Bintang Sayur Digital</h1>
+              <span id="store-status-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 Lapak Buka
               </span>
             </div>
-            <p class="text-xs text-brand-100 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-              <span id="header-store-location">Pasar Aengnyonok, Palengaan, Pamekasan</span>
+            <p class="text-[11px] sm:text-xs text-brand-100 flex items-center gap-1.5 truncate mt-0.5">
+              <span class="inline-block sm:hidden w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
+              <span id="header-store-location">Pasar Aengnyonok, Palengaan</span>
               <span class="opacity-60 hidden sm:inline">•</span>
               <span id="header-store-hours" class="hidden sm:inline">Buka Subuh: 04.30 - 11.00 WIB</span>
               <span class="opacity-60 hidden md:inline">•</span>
-              <span id="header-wa-display" class="hidden md:inline font-mono">WA Lapak: +6281234567890 (Bintang Sayur)</span>
+              <span id="header-wa-display" class="hidden md:inline font-mono">WA: +6281234567890</span>
             </p>
           </div>
         </div>
 
         <!-- Mobile Quick Actions -->
-        <div class="flex items-center gap-2 md:hidden">
-          <button id="mobile-auth-btn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 touch-target">
+        <div class="flex items-center gap-1.5 md:hidden shrink-0 pl-2">
+          <button id="mobile-auth-btn" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs font-bold flex items-center gap-1 shadow-sm border border-white/20 transition-all shrink-0">
             <span id="mobile-auth-icon">🔑</span>
             <span id="mobile-auth-label">Masuk</span>
           </button>
-          <button id="toggle-contrast-btn" title="Mode Kontras Terang Pasar" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs touch-target">
-            ☀️
-          </button>
-          <button id="open-cart-btn" class="relative p-2 rounded-lg bg-brand-800 hover:bg-brand-900 text-white touch-target">
-            🛒
-            <span id="header-cart-badge" class="hidden absolute -top-1 -right-1 bg-amber-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+          <button id="open-cart-btn" class="relative p-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 active:scale-95 text-white border border-emerald-600/50 shadow-sm transition-all shrink-0">
+            <span class="text-base">🛒</span>
+            <span id="header-cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-amber-500 text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow">
               0
             </span>
           </button>
@@ -82,19 +81,21 @@
       </div>
 
       <!-- Navigation Tabs & Actions -->
-      <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 border-t border-brand-600/60 md:border-0 pt-2 md:pt-0">
-        <nav class="flex items-center bg-brand-800/80 p-1 rounded-xl gap-1 text-xs font-semibold">
-          <button id="nav-catalog-btn" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white shadow-sm transition-all flex items-center gap-1.5 touch-target">
+      <div class="flex items-center justify-between md:justify-end gap-2 border-t border-brand-600/60 md:border-0 pt-2 md:pt-0 w-full md:w-auto">
+        <nav class="grid grid-cols-3 bg-brand-800/90 p-1 rounded-xl gap-1 text-xs font-semibold w-full md:w-auto">
+          <button id="nav-catalog-btn" class="py-2 px-2.5 rounded-lg bg-brand-600 text-white shadow-sm transition-all flex items-center justify-center gap-1 text-center font-bold">
             <span>🛍️</span>
             <span>Katalog</span>
           </button>
-          <button id="nav-orders-btn" class="px-3 py-1.5 rounded-lg text-brand-100 hover:bg-brand-700/50 transition-all flex items-center gap-1.5 touch-target">
+          <button id="nav-orders-btn" class="py-2 px-2.5 rounded-lg text-brand-100 hover:bg-brand-700/50 transition-all flex items-center justify-center gap-1 text-center font-medium">
             <span>📦</span>
-            <span>Antrean Pekerja</span>
+            <span class="hidden sm:inline">Antrean Pekerja</span>
+            <span class="inline sm:hidden">Antrean</span>
           </button>
-          <button id="nav-admin-btn" class="px-3 py-1.5 rounded-lg text-brand-100 hover:bg-brand-700/50 transition-all flex items-center gap-1.5 touch-target">
+          <button id="nav-admin-btn" class="py-2 px-2.5 rounded-lg text-brand-100 hover:bg-brand-700/50 transition-all flex items-center justify-center gap-1 text-center font-medium">
             <span>⚙️</span>
-            <span>Panel Owner</span>
+            <span class="hidden sm:inline">Panel Owner</span>
+            <span class="inline sm:hidden">Owner</span>
           </button>
         </nav>
 
@@ -260,20 +261,20 @@
         </div>
 
         <!-- Category Pills (Horizontal Scroll) -->
-        <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 no-scrollbar">
-          <button type="button" data-category="all" class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target bg-emerald-600 text-white shadow-md font-semibold">
-            <span>Semua Sayuran</span>
+        <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-2 pt-1 no-scrollbar w-full scroll-smooth">
+          <button type="button" data-category="all" class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all duration-200 bg-emerald-600 text-white shadow-md">
+            <span>Semua Sayur</span>
           </button>
-          <button type="button" data-category="daun" class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+          <button type="button" data-category="daun" class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
             <span>Sayur Daun</span>
           </button>
-          <button type="button" data-category="umbi-buah" class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+          <button type="button" data-category="umbi-buah" class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
             <span>Umbi & Buah</span>
           </button>
-          <button type="button" data-category="bumbu" class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+          <button type="button" data-category="bumbu" class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
             <span>Bumbu Dapur</span>
           </button>
-          <button type="button" data-category="paket-mbg" class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+          <button type="button" data-category="paket-mbg" class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
             <span>Paket MBG & Grosir</span>
           </button>
         </div>
