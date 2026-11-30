@@ -23,42 +23,60 @@ class BintangSayurApp {
   }
 
   init() {
-    this.loadState();
-    this.loadAuthState();
-    this.bindEvents();
-    this.renderHeader();
-    this.renderAuthUI();
-    this.renderCategories();
-    this.renderCatalog();
-    this.renderCartUI();
-    this.renderOrdersUI();
-    this.renderAdminUI();
-    this.checkOperatingStatus();
+    try { this.loadState(); } catch (e) { console.error('Error in loadState:', e); }
+    try { this.loadAuthState(); } catch (e) { console.error('Error in loadAuthState:', e); }
+    try { this.bindEvents(); } catch (e) { console.error('Error in bindEvents:', e); }
+    try { this.renderHeader(); } catch (e) { console.error('Error in renderHeader:', e); }
+    try { this.renderAuthUI(); } catch (e) { console.error('Error in renderAuthUI:', e); }
+    try { this.renderCategories(); } catch (e) { console.error('Error in renderCategories:', e); }
+    try { this.renderCatalog(); } catch (e) { console.error('Error in renderCatalog:', e); }
+    try { this.renderCartUI(); } catch (e) { console.error('Error in renderCartUI:', e); }
+    try { this.renderOrdersUI(); } catch (e) { console.error('Error in renderOrdersUI:', e); }
+    try { this.renderAdminUI(); } catch (e) { console.error('Error in renderAdminUI:', e); }
+    try { this.checkOperatingStatus(); } catch (e) { console.error('Error in checkOperatingStatus:', e); }
 
     // Parse URL parameter pencarian / pembagian katalog
-    const urlParams = new URLSearchParams(window.location.search);
-    const searchParam = urlParams.get('search') || urlParams.get('sayur') || urlParams.get('q');
-    if (searchParam) {
-      this.searchQuery = searchParam.trim().toLowerCase();
-      const searchInput = document.getElementById('search-input');
-      if (searchInput) searchInput.value = searchParam;
-      this.renderCatalog();
-      this.showToast(`Menampilkan sayuran: ${searchParam}`, 'info');
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const searchParam = urlParams.get('search') || urlParams.get('sayur') || urlParams.get('q');
+      if (searchParam) {
+        this.searchQuery = searchParam.trim().toLowerCase();
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.value = searchParam;
+        this.renderCatalog();
+        this.showToast(`Menampilkan sayuran: ${searchParam}`, 'info');
+      }
+    } catch (e) {
+      console.error('Error parsing URL params:', e);
     }
   }
 
   // Load state from localStorage or fallback to defaults
   loadState() {
     try {
+      const defaultSettings = (typeof INITIAL_SETTINGS !== 'undefined') ? INITIAL_SETTINGS : {};
       const storedSettings = localStorage.getItem('bintang_sayur_settings');
-      this.settings = storedSettings ? JSON.parse(storedSettings) : { ...INITIAL_SETTINGS };
+      this.settings = storedSettings ? JSON.parse(storedSettings) : { ...defaultSettings };
       if (this.settings.ownerName === 'Waiz Al-Qorni') {
         this.settings.ownerName = 'Bintang Sayur';
         this.saveSettings();
       }
 
+      const defaultProducts = (typeof INITIAL_PRODUCTS !== 'undefined' && Array.isArray(INITIAL_PRODUCTS)) ? INITIAL_PRODUCTS : [];
       const storedCatalog = localStorage.getItem('bintang_sayur_catalog');
-      let loadedCatalog = storedCatalog ? JSON.parse(storedCatalog) : [ ...INITIAL_PRODUCTS ];
+      let loadedCatalog = null;
+      if (storedCatalog) {
+        try {
+          loadedCatalog = JSON.parse(storedCatalog);
+        } catch (e) {
+          loadedCatalog = null;
+        }
+      }
+      
+      // Jika localStorage kosong, terhapus, atau bukan array, kembalikan ke produk awal lengkap
+      if (!Array.isArray(loadedCatalog) || loadedCatalog.length === 0) {
+        loadedCatalog = [ ...defaultProducts ];
+      }
       
       // Sinkronisasi cerdas: JANGAN PERNAH menimpa foto yang diunggah pemilik lapak (data URL / custom)!
       loadedCatalog = loadedCatalog.map(item => {
@@ -68,7 +86,7 @@ class BintangSayurApp {
         }
 
         // 2. Jika foto masih menggunakan link eksternal Unsplash lama yang tidak presisi:
-        const initProd = INITIAL_PRODUCTS.find(p => p.id === item.id);
+        const initProd = defaultProducts.find(p => p.id === item.id);
         if (initProd && initProd.image) {
           item.image = initProd.image;
         } else {
@@ -80,7 +98,8 @@ class BintangSayurApp {
       this.catalog = loadedCatalog;
       this.saveCatalog();
 
-      this.categories = [ ...INITIAL_CATEGORIES ];
+      const defaultCategories = (typeof INITIAL_CATEGORIES !== 'undefined' && Array.isArray(INITIAL_CATEGORIES)) ? INITIAL_CATEGORIES : [];
+      this.categories = [ ...defaultCategories ];
 
       const storedCart = localStorage.getItem('bintang_sayur_cart');
       let loadedCart = storedCart ? JSON.parse(storedCart) : [];
@@ -197,6 +216,7 @@ class BintangSayurApp {
   // Bind main DOM event listeners
   bindEvents() {
     // Auth Modal & Profile events
+    document.getElementById('desktop-login-btn')?.addEventListener('click', () => this.handleAuthButtonClick());
     document.getElementById('mobile-auth-btn')?.addEventListener('click', () => this.handleAuthButtonClick());
     document.getElementById('close-auth-modal')?.addEventListener('click', () => this.closeAuthModal());
     document.getElementById('tab-auth-customer')?.addEventListener('click', () => this.switchAuthTab('customer'));
@@ -682,9 +702,10 @@ class BintangSayurApp {
       if (desktopContainer) {
         desktopContainer.innerHTML = `
           <button 
+            id="desktop-login-btn"
             type="button" 
-            onclick="window.bintangSayurApp.openAuthModal('customer')" 
-            class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold flex items-center gap-1.5 border border-emerald-600 touch-target"
+            onclick="if(window.bintangSayurApp) window.bintangSayurApp.openAuthModal('customer')" 
+            class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold flex items-center gap-1.5 border border-emerald-600 touch-target shadow-sm"
           >
             <span>🔑</span>
             <span>Masuk / Login</span>
@@ -2419,7 +2440,19 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
   }
 }
 
-// Start application when DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
-  window.bintangSayurApp = new BintangSayurApp();
-});
+// Start application when DOM is ready or immediately if already loaded
+function startBintangSayurApp() {
+  if (!window.bintangSayurApp) {
+    try {
+      window.bintangSayurApp = new BintangSayurApp();
+    } catch (e) {
+      console.error('Fatal initialization error:', e);
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startBintangSayurApp);
+} else {
+  startBintangSayurApp();
+}

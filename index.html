@@ -101,7 +101,14 @@
         <div class="hidden md:flex items-center gap-2">
           <!-- Auth Badge / Button Container (Desktop) -->
           <div id="desktop-auth-container" class="flex items-center gap-1.5">
-            <!-- Rendered by app.js: Login button or User Profile Chip -->
+            <button 
+              id="desktop-login-btn"
+              type="button" 
+              class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold flex items-center gap-1.5 border border-emerald-600 touch-target shadow-sm"
+            >
+              <span>🔑</span>
+              <span>Masuk / Login</span>
+            </button>
           </div>
 
           <button id="btn-copy-public-link" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm border border-emerald-400 touch-target" title="Salin Link Web Publik untuk Dibagikan ke Pelanggan">
@@ -254,7 +261,21 @@
 
         <!-- Category Pills (Horizontal Scroll) -->
         <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 no-scrollbar">
-          <!-- Rendered dynamically -->
+          <button type="button" data-category="all" class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target bg-emerald-600 text-white shadow-md font-semibold">
+            <span>Semua Sayuran</span>
+          </button>
+          <button type="button" data-category="daun" class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+            <span>Sayur Daun</span>
+          </button>
+          <button type="button" data-category="umbi-buah" class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+            <span>Umbi & Buah</span>
+          </button>
+          <button type="button" data-category="bumbu" class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+            <span>Bumbu Dapur</span>
+          </button>
+          <button type="button" data-category="paket-mbg" class="category-pill-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm flex items-center gap-2 transition-all duration-200 touch-target bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+            <span>Paket MBG & Grosir</span>
+          </button>
         </div>
       </div>
 
