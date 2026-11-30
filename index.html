@@ -27,6 +27,10 @@
     }
   </script>
   
+  <!-- Favicon & App Icons -->
+  <link rel="icon" type="image/jpeg" href="assets/logo_bintang_sayur.jpg">
+  <link rel="apple-touch-icon" href="assets/logo_bintang_sayur.jpg">
+  
   <!-- Custom Styles -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -39,8 +43,8 @@
       <!-- Brand & Info -->
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-xl shadow-inner">
-            🥕
+          <div class="w-11 h-11 rounded-2xl bg-white p-1 shadow-md border border-white/40 flex items-center justify-center overflow-hidden shrink-0">
+            <img src="assets/logo_bintang_sayur.jpg" alt="Logo Resmi Bintang Sayur" class="w-full h-full object-contain">
           </div>
           <div>
             <div class="flex items-center gap-2">
@@ -145,8 +149,8 @@
       </div>
 
       <!-- HERO BANNER -->
-      <div class="bg-gradient-to-r from-brand-700 via-emerald-600 to-teal-700 rounded-3xl p-5 md:p-6 text-white shadow-md relative overflow-hidden">
-        <div class="relative z-10 max-w-2xl">
+      <div class="bg-gradient-to-r from-brand-700 via-emerald-600 to-teal-700 rounded-3xl p-5 md:p-6 text-white shadow-md relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="relative z-10 max-w-2xl flex-1">
           <span class="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-2">
             Pemesanan Langsung ke WhatsApp Lapak
           </span>
@@ -178,6 +182,15 @@
               <span>Salin Link untuk Pelanggan</span>
             </button>
           </div>
+        </div>
+
+        <!-- Official Brand Logo Banner Card -->
+        <div class="hidden md:flex flex-col items-center justify-center p-3.5 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 shadow-xl shrink-0 self-center">
+          <div class="w-32 h-32 rounded-2xl bg-white p-2 shadow-md flex items-center justify-center overflow-hidden">
+            <img src="assets/logo_bintang_sayur.jpg" alt="Logo Resmi Bintang Sayur" class="w-full h-full object-contain">
+          </div>
+          <span class="text-xs font-bold text-white mt-2 tracking-wider">BINTANG SAYUR</span>
+          <span class="text-[10px] text-emerald-200">Pasar Aengnyonok</span>
         </div>
       </div>
 
@@ -602,8 +615,10 @@
   <div id="whatsapp-dispatcher-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-2xl">🥕</span>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 p-0.5 shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
+            <img src="assets/logo_bintang_sayur.jpg" alt="Logo Bintang Sayur" class="w-full h-full object-contain">
+          </div>
           <div>
             <h3 class="font-bold text-slate-800 text-base">Format Pesanan WhatsApp Siap</h3>
             <span id="wa-modal-order-id" class="text-xs font-mono text-emerald-700 font-bold block">BS-XXXXX</span>
@@ -636,7 +651,12 @@
   <div id="qr-banner-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto text-center">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-        <h3 class="font-bold text-slate-800 text-base">QR-Code Kontak & Banner Lapak</h3>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-white border border-slate-200 p-0.5 shadow-sm overflow-hidden shrink-0">
+            <img src="assets/logo_bintang_sayur.jpg" alt="Logo Bintang Sayur" class="w-full h-full object-contain">
+          </div>
+          <h3 class="font-bold text-slate-800 text-sm sm:text-base text-left">QR Lapak & Tautan Online</h3>
+        </div>
         <button id="close-qr-modal" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
       </div>
 
@@ -750,52 +770,52 @@
           <!-- Preset Chips -->
           <div class="text-[11px] text-slate-500 mb-1">Klik salah satu untuk memilih gambar asli yang pas:</div>
           <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1 bg-white rounded-xl border border-slate-200" id="photo-preset-container">
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=500&auto=format&fit=crop&q=60" data-preset-name="Daun Bawang" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg text-xs font-semibold border border-emerald-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/daun_bawang.jpg" data-preset-name="Daun Bawang" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg text-xs font-semibold border border-emerald-200 transition-all flex items-center gap-1">
               <span>🟢</span> Daun Bawang
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=500&auto=format&fit=crop&q=60" data-preset-name="Seledri" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/seledri.jpg" data-preset-name="Seledri" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🌿</span> Seledri
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&auto=format&fit=crop&q=60" data-preset-name="Kentang" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/kentang.jpg" data-preset-name="Kentang" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🥔</span> Kentang
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500&auto=format&fit=crop&q=60" data-preset-name="Wortel" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/wortel.jpg" data-preset-name="Wortel" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🥕</span> Wortel
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500&auto=format&fit=crop&q=60" data-preset-name="Cabai Rawit" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/cabai_rawit.jpg" data-preset-name="Cabai Rawit" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🌶️</span> Cabai Rawit
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=500&auto=format&fit=crop&q=60" data-preset-name="Cabai Merah" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/cabai_merah.jpg" data-preset-name="Cabai Merah" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🌶️</span> Cabai Merah
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=500&auto=format&fit=crop&q=60" data-preset-name="Bawang Merah" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/bawang_merah.jpg" data-preset-name="Bawang Merah" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🧅</span> Bawang Merah
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=500&auto=format&fit=crop&q=60" data-preset-name="Bawang Putih" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/bawang_putih.jpg" data-preset-name="Bawang Putih" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🧄</span> Bawang Putih
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500&auto=format&fit=crop&q=60" data-preset-name="Tomat" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/tomat.jpg" data-preset-name="Tomat" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🍅</span> Tomat
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=500&auto=format&fit=crop&q=60" data-preset-name="Terong" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/terong.jpg" data-preset-name="Terong" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🍆</span> Terong
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&auto=format&fit=crop&q=60" data-preset-name="Sawi" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/sawi.jpg" data-preset-name="Sawi" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🥬</span> Sawi Hijau
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=60" data-preset-name="Kangkung" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/kangkung.jpg" data-preset-name="Kangkung" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🌿</span> Kangkung
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=500&auto=format&fit=crop&q=60" data-preset-name="Bayam" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/bayam.jpg" data-preset-name="Bayam" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🥗</span> Bayam
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1550950158-d0d960dff51b?w=500&auto=format&fit=crop&q=60" data-preset-name="Kol" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/kol.jpg" data-preset-name="Kol" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🥬</span> Kol / Kubis
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=60" data-preset-name="Jahe" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/jahe.jpg" data-preset-name="Jahe" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🫚</span> Jahe
             </button>
-            <button type="button" data-preset-img="https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=500&auto=format&fit=crop&q=60" data-preset-name="Labu Siam" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/labu_siam.jpg" data-preset-name="Labu Siam" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🎃</span> Labu Siam
             </button>
           </div>
@@ -838,11 +858,16 @@
   <div id="auth-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       
-      <!-- Modal Header -->
+      <!-- Modal Header with Logo -->
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-        <div>
-          <h3 class="font-extrabold text-slate-800 text-lg">Masuk ke Bintang Sayur</h3>
-          <p class="text-xs text-slate-500">Pilih jenis akun untuk melanjutkan akses</p>
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 p-1 flex items-center justify-center shrink-0">
+            <img src="assets/logo_bintang_sayur.jpg" alt="Logo Bintang Sayur" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <h3 class="font-extrabold text-slate-800 text-base">Bintang Sayur Digital</h3>
+            <p class="text-[11px] text-slate-500">Pilih jenis akun untuk melanjutkan akses</p>
+          </div>
         </div>
         <button id="close-auth-modal" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
       </div>
@@ -955,6 +980,25 @@
     <span id="toast-icon">✓</span>
     <span id="toast-message">Pesan notifikasi</span>
   </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-6 text-slate-500 text-xs">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 p-1 shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
+          <img src="assets/logo_bintang_sayur.jpg" alt="Logo Bintang Sayur" class="w-full h-full object-contain">
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-800 text-sm block">Bintang Sayur Digital</span>
+          <span class="text-[11px] text-slate-500">Pasar Aengnyonok, Desa Banyupelle, Palengaan, Pamekasan</span>
+        </div>
+      </div>
+      <div class="text-center sm:text-right text-[11px] space-y-0.5">
+        <p class="font-semibold text-emerald-800">Segar Subuh, Tanpa Antre di Pasar</p>
+        <p class="text-slate-400">© 2026 Bintang Sayur • Hak Cipta Dilindungi</p>
+      </div>
+    </div>
+  </footer>
 
   <!-- ======================================================== -->
   <!-- THERMAL RECEIPT CONTAINER (VISIBLE ONLY IN @MEDIA PRINT) -->

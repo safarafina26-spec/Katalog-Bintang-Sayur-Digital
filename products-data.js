@@ -1,5 +1,5 @@
 // Master Data Katalog Bintang Sayur Digital
-// Pasar Aengnyonok, Banyupelle, Palengaan, Pamekasan
+// UMKM Bintang Sayur - Pasar Aengnyonok, Banyupelle, Palengaan, Pamekasan
 
 const INITIAL_CATEGORIES = [
   { id: 'all', name: 'Semua Sayuran', icon: 'shopping-bag' },
@@ -17,9 +17,9 @@ const INITIAL_PRODUCTS = [
     priceRetail: 16000,
     priceWholesale: 15000,
     unit: 'kg',
-    stockStatus: 'ready', // 'ready' | 'low' | 'out'
+    stockStatus: 'ready',
     stockQty: 85,
-    image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/kentang.jpg',
     description: 'Kentang Dieng pilihan, umbi mulus, padat, minim kadar air. Sangat cocok untuk kentang goreng, rendang, dan mustofa.',
     origin: 'Dieng / Kulakan Subuh',
     wholesaleMinQty: 5
@@ -33,7 +33,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 40,
-    image: 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/daun_bawang.jpg',
     description: 'Daun bawang batang putih panjang, aroma segar harum, daun hijau renyah langsung dari petani lokal.',
     origin: 'Pamekasan Lokal',
     wholesaleMinQty: 3
@@ -47,7 +47,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 25,
-    image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/seledri.jpg',
     description: 'Seledri harum daun segar, batang renyah tanpa layu, dicuci bersih dan diikat rapi untuk kaldu sop & soto.',
     origin: 'Dataran Tinggi Lokal',
     wholesaleMinQty: 2
@@ -61,7 +61,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 120,
-    image: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/wortel.jpg',
     description: 'Wortel oranye segar, renyah manis dan tidak berserat kasar. Sangat diminati untuk menu sop Dapur MBG.',
     origin: 'Berastagi Super',
     wholesaleMinQty: 5
@@ -75,7 +75,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 60,
-    image: 'https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/labu_siam.jpg',
     description: 'Labu siam ukuran sedang berkulit mulus dan getah sedikit. Cocok untuk lodeh, sayur bening, dan tumisan.',
     origin: 'Petani Palengaan',
     wholesaleMinQty: 5
@@ -89,7 +89,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'low',
     stockQty: 15,
-    image: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/cabai_rawit.jpg',
     description: 'Cabai rawit merah pedas mantap, petikan segar subuh, kering tanpa basah busuk. Stok harian terbatas.',
     origin: 'Pengepul Madura',
     wholesaleMinQty: 3
@@ -103,7 +103,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 35,
-    image: 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/cabai_merah.jpg',
     description: 'Cabai merah besar daging tebal, mengkilap, sangat bagus untuk warna sambal dan bumbu rica.',
     origin: 'Pamekasan',
     wholesaleMinQty: 3
@@ -117,7 +117,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 75,
-    image: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/bawang_merah.jpg',
     description: 'Bawang merah berumbi padat, kering jemur sempurna, aroma kuat dan tidak mudah busuk saat disimpan.',
     origin: 'Probolinggo Grade A',
     wholesaleMinQty: 5
@@ -131,7 +131,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 50,
-    image: 'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/bawang_putih.jpg',
     description: 'Bawang putih kating siung besar, kulit bersih, harum gurih masakan khas lapak sayur.',
     origin: 'Kating Pilihan',
     wholesaleMinQty: 5
@@ -145,7 +145,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 90,
-    image: 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/tomat.jpg',
     description: 'Tomat merah daging padat dan segar, tidak lembek, rasa asam segar pas untuk sup dan sambal.',
     origin: 'Batu / Pamekasan',
     wholesaleMinQty: 5
@@ -159,7 +159,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 45,
-    image: 'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/terong.jpg',
     description: 'Terong ungu mengkilap, lurus dan segar tidak berbiji keras. Nikmat untuk balado dan lalapan bakar.',
     origin: 'Petani Lokal Banyupelle',
     wholesaleMinQty: 4
@@ -173,7 +173,7 @@ const INITIAL_PRODUCTS = [
     unit: 'ikat',
     stockStatus: 'ready',
     stockQty: 60,
-    image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/sawi.jpg',
     description: 'Sawi hijau segar bebas ulat, daun hijau lebat dan batang renyah. Siap untuk mie, capcay, dan tumis.',
     origin: 'Kebun Sayur Lokal',
     wholesaleMinQty: 10
@@ -187,7 +187,7 @@ const INITIAL_PRODUCTS = [
     unit: 'ikat',
     stockStatus: 'ready',
     stockQty: 80,
-    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/kangkung.jpg',
     description: 'Kangkung cabut muda batang renyah, daun hijau mulus tidak alot saat ditumis plecing atau terasi.',
     origin: 'Palengaan',
     wholesaleMinQty: 10
@@ -201,7 +201,7 @@ const INITIAL_PRODUCTS = [
     unit: 'ikat',
     stockStatus: 'ready',
     stockQty: 50,
-    image: 'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/bayam.jpg',
     description: 'Bayam cabut segar kaya zat besi, daun lembut cocok untuk sayur bening anak dan keluarga.',
     origin: 'Lokal Pamekasan',
     wholesaleMinQty: 10
@@ -215,7 +215,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 70,
-    image: 'https://images.unsplash.com/photo-1550950158-d0d960dff51b?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/kol.jpg',
     description: 'Kubis bulat padat dan renyah, daun putih bersih, tahan disimpan berhari-hari.',
     origin: 'Kulakan Subuh',
     wholesaleMinQty: 5
@@ -229,7 +229,7 @@ const INITIAL_PRODUCTS = [
     unit: 'kg',
     stockStatus: 'ready',
     stockQty: 25,
-    image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/jahe.jpg',
     description: 'Jahe rimpang tua pedas harum, bersih dari tanah gumpal, sangat cocok untuk wedang dan bumbu daging.',
     origin: 'Lokal Madura',
     wholesaleMinQty: 3
@@ -243,7 +243,7 @@ const INITIAL_PRODUCTS = [
     unit: 'paket',
     stockStatus: 'ready',
     stockQty: 10,
-    image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/paket_sop.jpg',
     description: 'Paket komplit siap masak porsi 100 porsi anak sekolah: 3kg Kentang + 3kg Wortel + 2kg Kubis + 1kg Daun Bawang + 1kg Seledri.',
     origin: 'Spesial Dapur MBG',
     wholesaleMinQty: 1
@@ -257,7 +257,7 @@ const INITIAL_PRODUCTS = [
     unit: 'paket',
     stockStatus: 'ready',
     stockQty: 8,
-    image: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=500&auto=format&fit=crop&q=60',
+    image: 'assets/vegetables/paket_grosir.jpg',
     description: 'Paket bundling komoditas paling laris untuk pedagang sayur keliling: Kentang, Wortel, Labu, Bawang Merah, Cabai, dan Aneka Sayur Daun.',
     origin: 'Paket Kemitraan Sales',
     wholesaleMinQty: 1
@@ -270,11 +270,12 @@ const INITIAL_SETTINGS = {
   ownerName: 'Bintang Sayur',
   marketName: 'Pasar Aengnyonok',
   villageName: 'Desa Banyupelle, Kec. Palengaan, Kab. Pamekasan',
-  whatsappNumber: '6281234567890', // Nomor WhatsApp Lapak Bintang Sayur (dapat diedit di panel admin)
+  whatsappNumber: '6281234567890',
   openHours: '04.30 - 11.00 WIB',
-  storeStatus: 'open', // 'open' | 'closed'
+  storeStatus: 'open',
   wholesaleDiscountThresholdKg: 20,
   wholesaleDiscountPerKg: 500,
   adminPin: '1234',
-  googleSheetsCsvUrl: ''
+  googleSheetsCsvUrl: '',
+  logoUrl: 'assets/logo_bintang_sayur.jpg'
 };

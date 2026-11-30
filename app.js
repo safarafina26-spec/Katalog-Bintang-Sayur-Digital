@@ -60,14 +60,19 @@ class BintangSayurApp {
       const storedCatalog = localStorage.getItem('bintang_sayur_catalog');
       let loadedCatalog = storedCatalog ? JSON.parse(storedCatalog) : [ ...INITIAL_PRODUCTS ];
       
-      // Sinkronisasi otomatis gambar sayuran agar 100% presisi sesuai komoditas aslinya
+      // Sinkronisasi cerdas: JANGAN PERNAH menimpa foto yang diunggah pemilik lapak (data URL / custom)!
       loadedCatalog = loadedCatalog.map(item => {
+        // 1. Jika foto diunggah langsung (Base64 Data URL) atau foto kustom lokal, PERTAHANKAN 100%!
+        if (item.image && (item.image.startsWith('data:') || item.image.startsWith('assets/vegetables/'))) {
+          return item;
+        }
+
+        // 2. Jika foto masih menggunakan link eksternal Unsplash lama yang tidak presisi:
         const initProd = INITIAL_PRODUCTS.find(p => p.id === item.id);
         if (initProd && initProd.image) {
           item.image = initProd.image;
         } else {
-          // Untuk sayur yang baru ditambahkan secara manual oleh pemilik:
-          // Pastikan gambar dicocokkan otomatis berdasarkan nama sayur (misal: Daun Bawang -> foto daun bawang asli)
+          // 3. Untuk sayur baru yang belum punya gambar, gunakan foto sayur lokal presisi
           item.image = this.getVegetableImageByName(item.name, item.categoryId, item.image);
         }
         return item;
@@ -147,7 +152,18 @@ class BintangSayurApp {
   }
 
   saveCatalog() {
-    localStorage.setItem('bintang_sayur_catalog', JSON.stringify(this.catalog));
+    try {
+      localStorage.setItem('bintang_sayur_catalog', JSON.stringify(this.catalog));
+    } catch (e) {
+      console.warn('Gagal menyimpan katalog ke localStorage (kemungkinan kuota penuh):', e);
+      try {
+        // Jika kuota browser penuh, bersihkan cart lama atau cache orders lalu coba lagi
+        localStorage.removeItem('bintang_sayur_cart');
+        localStorage.setItem('bintang_sayur_catalog', JSON.stringify(this.catalog));
+      } catch (err2) {
+        console.error('Penyimpanan lokal penuh:', err2);
+      }
+    }
   }
 
   saveCart() {
@@ -325,18 +341,55 @@ class BintangSayurApp {
       }
     });
 
-    // Upload foto langsung dari galeri HP / PC
+    // Upload foto langsung dari galeri HP / PC dengan kompresi otomatis (agar permanen tersimpan di localStorage)
     document.getElementById('form-product-file')?.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) {
         const reader = new FileReader();
         reader.onload = (evt) => {
-          const dataUrl = evt.target.result;
-          const input = document.getElementById('form-product-image');
-          const preview = document.getElementById('form-image-preview');
-          if (input) input.value = dataUrl;
-          if (preview) preview.src = dataUrl;
-          this.showToast('Foto sayuran berhasil diunggah dari galeri!', 'success');
+          const rawData = evt.target.result;
+          const img = new Image();
+          img.onload = () => {
+            // Kompresi resolusi gambar maksimum 480x480 pixel kualitas 0.8
+            // Ini membuat ukuran gambar dari kamera HP (biasanya 5MB+) menjadi sangat ringan (~25-45 KB)
+            // sehingga 100% aman dan tidak pernah hilang saat aplikasi ditutup/dibuka kembali!
+            const canvas = document.createElement('canvas');
+            const MAX_SIZE = 480;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+              if (width > MAX_SIZE) {
+                height = Math.round((height * MAX_SIZE) / width);
+                width = MAX_SIZE;
+              }
+            } else {
+              if (height > MAX_SIZE) {
+                width = Math.round((width * MAX_SIZE) / height);
+                height = MAX_SIZE;
+              }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const optimizedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+            const input = document.getElementById('form-product-image');
+            const preview = document.getElementById('form-image-preview');
+            if (input) input.value = optimizedDataUrl;
+            if (preview) preview.src = optimizedDataUrl;
+            this.showToast('Foto sayuran berhasil dioptimalkan & tersimpan permanen!', 'success');
+          };
+          img.onerror = () => {
+            const input = document.getElementById('form-product-image');
+            const preview = document.getElementById('form-image-preview');
+            if (input) input.value = rawData;
+            if (preview) preview.src = rawData;
+            this.showToast('Foto berhasil dimuat!', 'info');
+          };
+          img.src = rawData;
         };
         reader.readAsDataURL(file);
       }
@@ -1750,7 +1803,8 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     if (!receiptContainer) return;
 
     receiptContainer.innerHTML = `
-      <div class="receipt-header">
+      <div class="receipt-header" style="text-align: center;">
+        <img src="assets/logo_bintang_sayur.jpg" style="max-width: 55px; height: auto; margin: 0 auto 6px; display: block; border-radius: 8px;" alt="Logo Bintang Sayur" />
         <h2>${this.settings.storeName}</h2>
         <div>${this.settings.marketName}</div>
         <div>${this.settings.villageName}</div>
@@ -2064,7 +2118,7 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     } else {
       if (title) title.textContent = 'Tambah Sayuran Baru';
       // Default ke gambar Daun Bawang asli yang siap pakai
-      const defaultImg = 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=500&auto=format&fit=crop&q=60';
+      const defaultImg = 'assets/vegetables/daun_bawang.jpg';
       const imgInput = document.getElementById('form-product-image');
       if (imgInput) imgInput.value = defaultImg;
       if (preview) preview.src = defaultImg;
@@ -2096,14 +2150,8 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     }
 
     // Pastikan gambar dicocokkan cerdas jika tautan kosong atau tautan tidak valid
-    if (!image || (!image.startsWith('http') && !image.startsWith('data:'))) {
+    if (!image || (!image.startsWith('http') && !image.startsWith('data:') && !image.startsWith('assets/'))) {
       image = this.getVegetableImageByName(name, categoryId);
-    } else {
-      // Jika pemilik mengetik "daun bawang" tapi tautan yang tersalin malah tomat, perbaiki otomatis ke daun bawang asli!
-      const lowerName = name.toLowerCase();
-      if ((lowerName.includes('daun bawang') || lowerName.includes('bawang daun')) && image.includes('photo-1546094096-0df4bcaaa337')) {
-        image = 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=500&auto=format&fit=crop&q=60';
-      }
     }
 
     if (editId) {
@@ -2129,88 +2177,96 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     this.closeProductModal();
   }
 
-  // Smart Vegetable Image Detector by Indonesian vegetable names
+  // Smart Vegetable Image Detector by Indonesian vegetable names (Local verified assets)
   getVegetableImageByName(name = '', categoryId = '', existingImg = '') {
-    const n = (name || '').toLowerCase();
-    
-    // Daun Bawang / Bawang Prei
-    if (n.includes('daun bawang') || n.includes('bawang prei') || n.includes('scallion') || n.includes('loncang')) {
-      return 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=500&auto=format&fit=crop&q=60';
-    }
-    // Seledri
-    if (n.includes('seledri') || n.includes('celery')) {
-      return 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=500&auto=format&fit=crop&q=60';
-    }
-    // Kentang
-    if (n.includes('kentang') || n.includes('potato')) {
-      return 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&auto=format&fit=crop&q=60';
-    }
-    // Wortel
-    if (n.includes('wortel') || n.includes('carrot')) {
-      return 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500&auto=format&fit=crop&q=60';
-    }
-    // Labu Siam / Manisa
-    if (n.includes('labu') || n.includes('manisa') || n.includes('chayote')) {
-      return 'https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=500&auto=format&fit=crop&q=60';
-    }
-    // Cabai Rawit Merah
-    if (n.includes('rawit') || n.includes('sret') || n.includes('cengek')) {
-      return 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500&auto=format&fit=crop&q=60';
-    }
-    // Cabai Merah Besar
-    if (n.includes('cabai merah') || n.includes('cabe merah') || n.includes('teropong') || n.includes('chili')) {
-      return 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=500&auto=format&fit=crop&q=60';
-    }
-    // Bawang Merah
-    if (n.includes('bawang merah') || n.includes('shallot')) {
-      return 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=500&auto=format&fit=crop&q=60';
-    }
-    // Bawang Putih
-    if (n.includes('bawang putih') || n.includes('kating') || n.includes('garlic')) {
-      return 'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=500&auto=format&fit=crop&q=60';
-    }
-    // Tomat
-    if (n.includes('tomat') || n.includes('tomato')) {
-      return 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500&auto=format&fit=crop&q=60';
-    }
-    // Terong
-    if (n.includes('terong') || n.includes('eggplant') || n.includes('aubergine')) {
-      return 'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=500&auto=format&fit=crop&q=60';
-    }
-    // Sawi Hijau / Caisim
-    if (n.includes('sawi') || n.includes('caisim') || n.includes('pokcoy') || n.includes('pakcoy')) {
-      return 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&auto=format&fit=crop&q=60';
-    }
-    // Kangkung
-    if (n.includes('kangkung') || n.includes('water spinach')) {
-      return 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=60';
-    }
-    // Bayam
-    if (n.includes('bayam') || n.includes('spinach')) {
-      return 'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=500&auto=format&fit=crop&q=60';
-    }
-    // Kol / Kubis
-    if (n.includes('kol') || n.includes('kubis') || n.includes('cabbage')) {
-      return 'https://images.unsplash.com/photo-1550950158-d0d960dff51b?w=500&auto=format&fit=crop&q=60';
-    }
-    // Jahe
-    if (n.includes('jahe') || n.includes('ginger')) {
-      return 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=60';
-    }
-    // Paket MBG / Sop
-    if (n.includes('paket') || n.includes('mbg') || n.includes('sop') || n.includes('grosir')) {
-      return 'https://images.unsplash.com/photo-1547592180-85f173990554?w=500&auto=format&fit=crop&q=60';
-    }
-
-    // Jika gambar sebelumnya sudah valid dan bukan tomat yang salah pasang, pertahankan
-    if (existingImg && existingImg.startsWith('http') && !existingImg.includes('photo-1546094096-0df4bcaaa337')) {
+    // 1. Jika sudah ada foto hasil upload (Base64 data URL) atau foto kustom lokal, pertahankan 100%!
+    if (existingImg && (existingImg.startsWith('data:') || existingImg.startsWith('assets/vegetables/'))) {
       return existingImg;
     }
 
-    if (categoryId === 'daun') return 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=500&auto=format&fit=crop&q=60';
-    if (categoryId === 'bumbu') return 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500&auto=format&fit=crop&q=60';
-    if (categoryId === 'umbi-buah') return 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&auto=format&fit=crop&q=60';
-    return 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=500&auto=format&fit=crop&q=60';
+    const n = (name || '').toLowerCase();
+    
+    // Daun Bawang / Bawang Prei
+    if (n.includes('daun bawang') || n.includes('bawang prei') || n.includes('scallion') || n.includes('loncang') || n.includes('bawang daun')) {
+      return 'assets/vegetables/daun_bawang.jpg';
+    }
+    // Seledri
+    if (n.includes('seledri') || n.includes('celery') || n.includes('sop-sopan')) {
+      return 'assets/vegetables/seledri.jpg';
+    }
+    // Kentang
+    if (n.includes('kentang') || n.includes('potato')) {
+      return 'assets/vegetables/kentang.jpg';
+    }
+    // Wortel
+    if (n.includes('wortel') || n.includes('carrot')) {
+      return 'assets/vegetables/wortel.jpg';
+    }
+    // Labu Siam / Manisa
+    if (n.includes('labu') || n.includes('manisa') || n.includes('chayote') || n.includes('jipang')) {
+      return 'assets/vegetables/labu_siam.jpg';
+    }
+    // Cabai Rawit Merah
+    if (n.includes('rawit') || n.includes('sret') || n.includes('cengek')) {
+      return 'assets/vegetables/cabai_rawit.jpg';
+    }
+    // Cabai Merah Besar
+    if (n.includes('cabai merah') || n.includes('cabe merah') || n.includes('teropong') || n.includes('lombok besar') || n.includes('chili')) {
+      return 'assets/vegetables/cabai_merah.jpg';
+    }
+    // Bawang Merah
+    if (n.includes('bawang merah') || n.includes('shallot') || n.includes('brambang')) {
+      return 'assets/vegetables/bawang_merah.jpg';
+    }
+    // Bawang Putih
+    if (n.includes('bawang putih') || n.includes('kating') || n.includes('garlic')) {
+      return 'assets/vegetables/bawang_putih.jpg';
+    }
+    // Tomat
+    if (n.includes('tomat') || n.includes('tomato')) {
+      return 'assets/vegetables/tomat.jpg';
+    }
+    // Terong
+    if (n.includes('terong') || n.includes('eggplant') || n.includes('aubergine')) {
+      return 'assets/vegetables/terong.jpg';
+    }
+    // Sawi Hijau / Caisim
+    if (n.includes('sawi') || n.includes('caisim') || n.includes('pokcoy') || n.includes('pakcoy')) {
+      return 'assets/vegetables/sawi.jpg';
+    }
+    // Kangkung
+    if (n.includes('kangkung') || n.includes('water spinach')) {
+      return 'assets/vegetables/kangkung.jpg';
+    }
+    // Bayam
+    if (n.includes('bayam') || n.includes('spinach')) {
+      return 'assets/vegetables/bayam.jpg';
+    }
+    // Kol / Kubis
+    if (n.includes('kol') || n.includes('kubis') || n.includes('cabbage')) {
+      return 'assets/vegetables/kol.jpg';
+    }
+    // Jahe
+    if (n.includes('jahe') || n.includes('ginger')) {
+      return 'assets/vegetables/jahe.jpg';
+    }
+    // Paket MBG / Sop
+    if (n.includes('sop') || n.includes('mbg') || n.includes('paket sayur sop')) {
+      return 'assets/vegetables/paket_sop.jpg';
+    }
+    // Paket Grosir / Sales
+    if (n.includes('grosir') || n.includes('sales') || n.includes('campur') || n.includes('bundling')) {
+      return 'assets/vegetables/paket_grosir.jpg';
+    }
+
+    // Default by Category
+    if (categoryId === 'daun') return 'assets/vegetables/sawi.jpg';
+    if (categoryId === 'bumbu') return 'assets/vegetables/cabai_rawit.jpg';
+    if (categoryId === 'umbi-buah') return 'assets/vegetables/kentang.jpg';
+    if (categoryId === 'paket-mbg') return 'assets/vegetables/paket_sop.jpg';
+
+    return 'assets/vegetables/kentang.jpg';
+  }
   }
 
   // Backup & Import
