@@ -2288,7 +2288,6 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
 
     return 'assets/vegetables/kentang.jpg';
   }
-  }
 
   // Backup & Import
   exportDataJSON() {
