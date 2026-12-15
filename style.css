@@ -94,7 +94,8 @@ body {
 /* ==============================================================
    THERMAL POS RECEIPT PRINT STYLES (58mm / 80mm)
    ============================================================== */
-#thermal-receipt-container {
+#thermal-receipt-container,
+#printable-banner-container {
   display: none;
 }
 
@@ -104,12 +105,12 @@ body {
     visibility: hidden;
   }
   
-  #thermal-receipt-container, 
-  #thermal-receipt-container * {
+  body:not(.printing-banner) #thermal-receipt-container, 
+  body:not(.printing-banner) #thermal-receipt-container * {
     visibility: visible;
   }
 
-  #thermal-receipt-container {
+  body:not(.printing-banner) #thermal-receipt-container {
     display: block !important;
     position: absolute;
     left: 0;
@@ -123,6 +124,22 @@ body {
     font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
     font-size: 11px;
     line-height: 1.25;
+  }
+
+  body.printing-banner #printable-banner-container,
+  body.printing-banner #printable-banner-container * {
+    visibility: visible;
+  }
+
+  body.printing-banner #printable-banner-container {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 16px;
+    background: #fff;
+    color: #0f172a;
   }
 
   .receipt-header {

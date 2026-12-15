@@ -32,7 +32,7 @@
   <link rel="apple-touch-icon" href="assets/logo_bintang_sayur.jpg">
   
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261215">
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col pb-24">
 
@@ -88,6 +88,12 @@
           <button id="btn-open-qr-modal" class="px-3 py-1.5 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-xs font-medium flex items-center gap-1.5 border border-brand-600 transition-all active:scale-95 shrink-0">
             <span>📱</span>
             <span>QR Lapak</span>
+          </button>
+
+          <button id="desktop-open-cart-btn" type="button" class="relative px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-1.5 border border-emerald-600 transition-all active:scale-95 shrink-0" title="Buka Keranjang Belanja">
+            <span>🛒</span>
+            <span>Keranjang</span>
+            <span id="desktop-cart-badge" class="hidden bg-amber-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">0</span>
           </button>
         </div>
 
@@ -288,9 +294,14 @@
       </div>
 
       <!-- PRODUCT COUNT & GRID -->
-      <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium">
         <span id="catalog-product-count">Memuat sayuran...</span>
-        <span>Harga diperbarui setiap subuh</span>
+        <div class="flex items-center gap-2">
+          <span id="catalog-sync-badge" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+            🟢 Harga Sinkron Live
+          </span>
+          <span>Harga diperbarui setiap subuh</span>
+        </div>
       </div>
 
       <!-- Vegetable Product Cards Grid -->
@@ -400,6 +411,9 @@
           <button id="btn-add-product" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm touch-target">
             <span>+ Tambah Sayuran Baru</span>
           </button>
+          <button id="btn-export-products-js" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm touch-target" title="Unduh file products-data.js berisi seluruh harga terbaru untuk diunggah ke GitHub agar semua pelanggan melihat harga yang sama">
+            <span>🚀 Unduh products-data.js</span>
+          </button>
           <button id="btn-export-json" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 touch-target">
             <span>💾 Ekspor Backup</span>
           </button>
@@ -410,11 +424,34 @@
         </div>
       </div>
 
+      <!-- Multi-Device Publish Info Banner -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+        <div class="space-y-1 text-amber-950">
+          <div class="font-extrabold flex items-center gap-1.5 text-sm">
+            <span>🌐</span>
+            <span>Cara Agar Perubahan Harga Dilihat Semua Pelanggan (HP Lain)</span>
+          </div>
+          <p class="text-amber-900 leading-relaxed">
+            Perubahan di tabel langsung tersimpan di perangkat ini. Agar semua pelanggan di HP lain otomatis melihat harga terbaru:
+            <strong>(1)</strong> Klik <strong>🚀 Unduh products-data.js</strong> lalu unggah ke repositori GitHub Anda, <strong>atau (2)</strong> isi <strong>URL Google Sheets CSV</strong> di bawah (otomatis disinkronkan setiap pelanggan membuka katalog).
+          </p>
+        </div>
+        <button id="btn-banner-export-js" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs shrink-0 touch-target shadow-sm">
+          ⬇️ Unduh Master Harga (.js)
+        </button>
+      </div>
+
       <!-- Quick Price & Stock Table -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="font-bold text-slate-800 text-sm">Tabel Master Sayuran Lapak</h3>
-          <span class="text-xs text-slate-500">Ketik angka baru untuk langsung mengubah harga</span>
+        <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-slate-800 text-sm">Tabel Master Sayuran Lapak</h3>
+            <span class="text-xs text-slate-500">Ketik angka baru lalu tekan Enter / klik di luar kotak untuk menyimpan</span>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400 text-xs">🔍</span>
+            <input type="text" id="admin-search-input" placeholder="Cari sayur di tabel admin..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
         </div>
         
         <div class="overflow-x-auto">
@@ -470,6 +507,19 @@
               <label class="font-semibold text-slate-700 block mb-1">Desa & Kecamatan:</label>
               <input type="text" id="setting-village" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
             </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Status Lapak:</label>
+                <select id="setting-store-status" class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold">
+                  <option value="open">🟢 Lapak Buka</option>
+                  <option value="closed">🔴 Lapak Tutup</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">PIN Owner:</label>
+                <input type="password" id="setting-admin-pin" placeholder="Default: 1234" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono font-bold">
+              </div>
+            </div>
             <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs touch-target">
               Simpan Perubahan Kontak & Lapak
             </button>
@@ -479,6 +529,20 @@
         <!-- Google Sheets & Data Management -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
           <div class="space-y-3 text-xs">
+            <div class="space-y-2 pb-3 border-b border-slate-100">
+              <h3 class="font-bold text-slate-800 text-sm">Sinkronisasi Cloud Real-Time (Firebase)</h3>
+              <p class="text-slate-500 text-xs leading-relaxed">
+                Hubungkan URL Firebase Realtime Database agar setiap perubahan harga, stok, produk baru, dan pesanan masuk otomatis tersinkron ke semua HP pelanggan.
+              </p>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">URL Firebase Realtime Database:</label>
+                <input type="url" id="setting-firebase-url" placeholder="https://nama-project-default-rtdb.firebaseio.com" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono text-[11px]">
+              </div>
+              <button type="button" id="btn-sync-firebase" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs touch-target">
+                🔥 Hubungkan & Sinkronkan Firebase Sekarang
+              </button>
+            </div>
+
             <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Integrasi Google Sheets CSV (CMS Headless)</h3>
             <p class="text-slate-500 text-xs leading-relaxed">
               Anda dapat mengedit data di Google Spreadsheet ponsel Anda, publikasikan ke Web sebagai CSV, lalu tempel URL-nya di bawah ini untuk sinkronisasi otomatis.
@@ -490,10 +554,10 @@
             <button type="button" id="btn-sync-sheets" class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl text-xs touch-target">
               ⚡ Sinkronkan Sekarang dari Google Sheets
             </button>
-            <a href="bintang_sayur_katalog.csv" download="bintang_sayur_katalog.csv" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all text-center">
+            <button type="button" id="btn-download-current-csv" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all text-center touch-target">
               <span>📥</span>
-              <span>Unduh File CSV Google Sheets (18 Komoditas)</span>
-            </a>
+              <span>Unduh CSV Terbaru (Sesuai Tabel Saat Ini)</span>
+            </button>
           </div>
 
           <div class="pt-4 border-t border-slate-100">
@@ -860,7 +924,7 @@
           <!-- Preview & Input -->
           <div class="flex items-center gap-3 pt-1">
             <div class="w-16 h-16 rounded-xl bg-white border border-slate-300 overflow-hidden flex-shrink-0 flex items-center justify-center shadow-inner">
-              <img id="form-image-preview" src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=500&auto=format&fit=crop&q=60" alt="Preview Foto Sayur" class="w-full h-full object-cover">
+              <img id="form-image-preview" src="assets/vegetables/daun_bawang.jpg" alt="Preview Foto Sayur" class="w-full h-full object-cover">
             </div>
             <div class="flex-1 space-y-1.5">
               <input type="url" id="form-product-image" placeholder="Tautan URL gambar..." class="w-full p-2 text-xs rounded-lg border border-slate-200 font-mono">
@@ -1038,12 +1102,13 @@
   </footer>
 
   <!-- ======================================================== -->
-  <!-- THERMAL RECEIPT CONTAINER (VISIBLE ONLY IN @MEDIA PRINT) -->
+  <!-- THERMAL RECEIPT & PRINTABLE BANNER CONTAINERS -->
   <!-- ======================================================== -->
   <div id="thermal-receipt-container"></div>
+  <div id="printable-banner-container"></div>
 
   <!-- SCRIPTS -->
-  <script src="products-data.js"></script>
-  <script src="app.js"></script>
+  <script src="products-data.js?v=20261215"></script>
+  <script src="app.js?v=20261215"></script>
 </body>
 </html>

@@ -13,6 +13,7 @@ class BintangSayurApp {
     this.currentView = 'catalog'; // 'catalog' | 'orders' | 'admin'
     this.selectedCategory = 'all';
     this.searchQuery = '';
+    this.adminSearchQuery = '';
     this.stockFilter = 'all'; // 'all' | 'ready_only'
     this.clientType = 'eceran'; // 'eceran' | 'sales' | 'mbg'
     this.currentOrderToPrint = null;
@@ -49,6 +50,10 @@ class BintangSayurApp {
     } catch (e) {
       console.error('Error parsing URL params:', e);
     }
+
+    // Sinkronisasi otomatis dari Firebase Realtime Database (jika dikonfigurasi) & Google Sheets CSV
+    this.autoSyncFirebase();
+    this.autoSyncGoogleSheets();
   }
 
   // Load state from localStorage or fallback to defaults
@@ -65,8 +70,14 @@ class BintangSayurApp {
         this.settings.whatsappNumber = '6287797874750';
         this.saveSettings();
       }
+      if (!this.settings.firebaseDatabaseUrl && defaultSettings.firebaseDatabaseUrl) {
+        this.settings.firebaseDatabaseUrl = defaultSettings.firebaseDatabaseUrl;
+        this.saveSettings();
+      }
 
       const defaultProducts = (typeof INITIAL_PRODUCTS !== 'undefined' && Array.isArray(INITIAL_PRODUCTS)) ? INITIAL_PRODUCTS : [];
+      const expectedVersion = (typeof CATALOG_DATA_VERSION !== 'undefined') ? CATALOG_DATA_VERSION : '1.0';
+      const storedVersion = localStorage.getItem('bintang_sayur_catalog_version');
       const storedCatalog = localStorage.getItem('bintang_sayur_catalog');
       let loadedCatalog = null;
       if (storedCatalog) {
@@ -79,8 +90,34 @@ class BintangSayurApp {
       
       // Jika localStorage kosong, terhapus, atau bukan array, kembalikan ke produk awal lengkap
       if (!Array.isArray(loadedCatalog) || loadedCatalog.length === 0) {
-        loadedCatalog = [ ...defaultProducts ];
+        loadedCatalog = defaultProducts.map(p => ({ ...p }));
+      } else if (storedVersion !== expectedVersion) {
+        // Sinkronisasi otomatis harga & data master terbaru saat versi katalog diperbarui,
+        // sambil mempertahankan produk tambahan milik owner dan foto upload kustom (data:).
+        const mergedCatalog = loadedCatalog.map(item => {
+          const updatedMaster = defaultProducts.find(p => p.id === item.id);
+          if (!updatedMaster) return item;
+          const keepCustomImage = item.image && item.image.startsWith('data:') ? item.image : updatedMaster.image;
+          return {
+            ...item,
+            name: updatedMaster.name,
+            categoryId: updatedMaster.categoryId,
+            priceRetail: updatedMaster.priceRetail,
+            priceWholesale: updatedMaster.priceWholesale,
+            unit: updatedMaster.unit,
+            image: keepCustomImage,
+            description: updatedMaster.description,
+            origin: updatedMaster.origin
+          };
+        });
+        defaultProducts.forEach(masterItem => {
+          if (!mergedCatalog.some(p => p.id === masterItem.id)) {
+            mergedCatalog.push({ ...masterItem });
+          }
+        });
+        loadedCatalog = mergedCatalog;
       }
+      localStorage.setItem('bintang_sayur_catalog_version', expectedVersion);
       
       // Sinkronisasi cerdas: JANGAN PERNAH menimpa foto yang diunggah pemilik lapak (data URL / custom)!
       loadedCatalog = loadedCatalog.map(item => {
@@ -113,6 +150,7 @@ class BintangSayurApp {
         return item;
       });
       this.cart = loadedCart;
+      this.syncCartWithCatalog();
       this.saveCart();
 
       const storedOrders = localStorage.getItem('bintang_sayur_orders');
@@ -163,8 +201,8 @@ class BintangSayurApp {
     } catch (e) {
       console.error('Error loading state from localStorage:', e);
       this.settings = { ...INITIAL_SETTINGS };
-      this.catalog = [ ...INITIAL_PRODUCTS ];
-      this.categories = [ ...INITIAL_CATEGORIES ];
+      this.catalog = INITIAL_PRODUCTS.map(p => ({ ...p }));
+      this.categories = INITIAL_CATEGORIES.map(c => ({ ...c }));
       this.cart = [];
       this.orders = [];
     }
@@ -174,7 +212,8 @@ class BintangSayurApp {
     localStorage.setItem('bintang_sayur_settings', JSON.stringify(this.settings));
   }
 
-  saveCatalog() {
+  saveCatalog(syncToCloud = false) {
+    this.syncCartWithCatalog();
     try {
       localStorage.setItem('bintang_sayur_catalog', JSON.stringify(this.catalog));
     } catch (e) {
@@ -186,6 +225,40 @@ class BintangSayurApp {
       } catch (err2) {
         console.error('Penyimpanan lokal penuh:', err2);
       }
+    }
+    this.renderCartUI();
+    if (syncToCloud) {
+      this.pushCatalogToFirebase();
+    }
+  }
+
+  syncCartWithCatalog() {
+    if (!Array.isArray(this.cart) || !Array.isArray(this.catalog)) return;
+    let changed = false;
+    this.cart = this.cart.filter(item => {
+      const prod = this.catalog.find(p => p.id === item.productId);
+      if (!prod || prod.stockStatus === 'out') {
+        changed = true;
+        return false;
+      }
+      if (
+        item.priceRetail !== prod.priceRetail ||
+        item.priceWholesale !== prod.priceWholesale ||
+        item.productName !== prod.name ||
+        item.unit !== prod.unit ||
+        item.image !== prod.image
+      ) {
+        item.priceRetail = prod.priceRetail;
+        item.priceWholesale = prod.priceWholesale;
+        item.productName = prod.name;
+        item.unit = prod.unit;
+        item.image = prod.image;
+        changed = true;
+      }
+      return true;
+    });
+    if (changed) {
+      this.saveCart();
     }
   }
 
@@ -252,13 +325,25 @@ class BintangSayurApp {
     document.getElementById('nav-orders-btn')?.addEventListener('click', () => this.switchView('orders'));
     document.getElementById('nav-admin-btn')?.addEventListener('click', () => this.switchView('admin'));
 
-    // Customer Type Toggles
+    // Customer Type Toggles (Catalog & Checkout Drawer synced)
     document.querySelectorAll('input[name="clientTypeToggle"]').forEach(radio => {
       radio.addEventListener('change', (e) => {
         this.clientType = e.target.value;
+        const checkoutRadio = document.querySelector(`input[name="checkoutClientType"][value="${this.clientType}"]`);
+        if (checkoutRadio) checkoutRadio.checked = true;
         this.renderCatalog();
         this.renderCartUI();
         this.showToast(`Mode harga dialihkan ke: ${this.getClientTypeLabel(this.clientType)}`, 'info');
+      });
+    });
+
+    document.querySelectorAll('input[name="checkoutClientType"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        this.clientType = e.target.value;
+        const catalogRadio = document.querySelector(`input[name="clientTypeToggle"][value="${this.clientType}"]`);
+        if (catalogRadio) catalogRadio.checked = true;
+        this.renderCatalog();
+        this.renderCartUI();
       });
     });
 
@@ -284,9 +369,35 @@ class BintangSayurApp {
 
     // Cart Drawer Toggle
     document.getElementById('open-cart-btn')?.addEventListener('click', () => this.openCartDrawer());
+    document.getElementById('desktop-open-cart-btn')?.addEventListener('click', () => this.openCartDrawer());
     document.getElementById('floating-cart-bar')?.addEventListener('click', () => this.openCartDrawer());
     document.getElementById('close-cart-btn')?.addEventListener('click', () => this.closeCartDrawer());
     document.getElementById('cart-backdrop')?.addEventListener('click', () => this.closeCartDrawer());
+
+    // Backdrop & Escape key modal dismissal
+    [
+      ['whatsapp-dispatcher-modal', () => this.closeWhatsAppModal()],
+      ['qr-banner-modal', () => this.closeQRModal()],
+      ['product-form-modal', () => this.closeProductModal()],
+      ['auth-modal', () => this.closeAuthModal()],
+      ['customer-orders-modal', () => this.closeCustomerOrdersModal()]
+    ].forEach(([modalId, closeFn]) => {
+      const modalEl = document.getElementById(modalId);
+      modalEl?.addEventListener('click', (e) => {
+        if (e.target === modalEl) closeFn();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        this.closeCartDrawer();
+        this.closeWhatsAppModal();
+        this.closeQRModal();
+        this.closeProductModal();
+        this.closeAuthModal();
+        this.closeCustomerOrdersModal();
+      }
+    });
 
     // Clear Cart
     document.getElementById('clear-cart-btn')?.addEventListener('click', () => {
@@ -426,20 +537,31 @@ class BintangSayurApp {
 
     document.getElementById('btn-reset-data')?.addEventListener('click', () => {
       if (confirm('Kembalikan semua katalog sayur dan pengaturan ke data awal bawaan?')) {
-        this.catalog = [ ...INITIAL_PRODUCTS ];
+        this.catalog = INITIAL_PRODUCTS.map(p => ({ ...p }));
         this.settings = { ...INITIAL_SETTINGS };
-        this.saveCatalog();
+        this.saveCatalog(true);
         this.saveSettings();
+        this.pushSettingsToFirebase();
         this.renderHeader();
+        this.checkOperatingStatus();
         this.renderCatalog();
         this.renderAdminUI();
         this.showToast('Data berhasil dikembalikan ke standar awal', 'success');
       }
     });
 
+    document.getElementById('btn-export-products-js')?.addEventListener('click', () => this.exportProductsDataJS());
+    document.getElementById('btn-banner-export-js')?.addEventListener('click', () => this.exportProductsDataJS());
+    document.getElementById('btn-download-current-csv')?.addEventListener('click', () => this.exportCatalogCSV());
     document.getElementById('btn-export-json')?.addEventListener('click', () => this.exportDataJSON());
     document.getElementById('import-json-input')?.addEventListener('change', (e) => this.importDataJSON(e));
 
+    document.getElementById('admin-search-input')?.addEventListener('input', (e) => {
+      this.adminSearchQuery = e.target.value.trim().toLowerCase();
+      this.renderAdminProductTable();
+    });
+
+    document.getElementById('btn-sync-firebase')?.addEventListener('click', () => this.syncFirebase({ silent: false, pushLocalIfEmpty: true }));
     document.getElementById('btn-sync-sheets')?.addEventListener('click', () => this.syncGoogleSheets());
 
     // High-contrast toggle
@@ -508,23 +630,23 @@ class BintangSayurApp {
 
     [catalogSection, ordersSection, adminSection].forEach(el => el?.classList.add('hidden'));
     [navCatalogBtn, navOrdersBtn, navAdminBtn].forEach(btn => {
-      btn?.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
-      btn?.classList.add('text-slate-700', 'hover:bg-slate-100');
+      btn?.classList.remove('bg-brand-600', 'bg-emerald-600', 'text-white', 'shadow-sm', 'font-bold');
+      btn?.classList.add('text-brand-100', 'hover:bg-brand-700/50', 'font-medium');
     });
 
     if (viewName === 'catalog') {
       catalogSection?.classList.remove('hidden');
-      navCatalogBtn?.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
-      navCatalogBtn?.classList.remove('text-slate-700', 'hover:bg-slate-100');
+      navCatalogBtn?.classList.add('bg-brand-600', 'text-white', 'shadow-sm', 'font-bold');
+      navCatalogBtn?.classList.remove('text-brand-100', 'hover:bg-brand-700/50', 'font-medium');
     } else if (viewName === 'orders') {
       ordersSection?.classList.remove('hidden');
-      navOrdersBtn?.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
-      navOrdersBtn?.classList.remove('text-slate-700', 'hover:bg-slate-100');
+      navOrdersBtn?.classList.add('bg-brand-600', 'text-white', 'shadow-sm', 'font-bold');
+      navOrdersBtn?.classList.remove('text-brand-100', 'hover:bg-brand-700/50', 'font-medium');
       this.renderOrdersUI();
     } else if (viewName === 'admin') {
       adminSection?.classList.remove('hidden');
-      navAdminBtn?.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
-      navAdminBtn?.classList.remove('text-slate-700', 'hover:bg-slate-100');
+      navAdminBtn?.classList.add('bg-brand-600', 'text-white', 'shadow-sm', 'font-bold');
+      navAdminBtn?.classList.remove('text-brand-100', 'hover:bg-brand-700/50', 'font-medium');
       this.renderAdminUI();
     }
 
@@ -981,7 +1103,10 @@ class BintangSayurApp {
       }
 
       const fallbackImg = this.getVegetableImageByName(prod.name, prod.categoryId);
-      const safeImage = (prod.image && (prod.image.startsWith('http') || prod.image.startsWith('data:'))) ? prod.image : fallbackImg;
+      const safeImage = (prod.image && (prod.image.startsWith('http') || prod.image.startsWith('data:') || prod.image.startsWith('assets/'))) ? prod.image : fallbackImg;
+      const safeName = this.escapeHtml(prod.name);
+      const safeOrigin = this.escapeHtml(prod.origin || '');
+      const safeDesc = this.escapeHtml(prod.description || 'Sayuran segar harian Pasar Aengnyonok.');
 
       return `
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group">
@@ -990,7 +1115,7 @@ class BintangSayurApp {
             <div class="relative w-full h-44 bg-slate-100 overflow-hidden">
               <img 
                 src="${safeImage}" 
-                alt="${prod.name}" 
+                alt="${safeName}" 
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 onerror="this.onerror=null; this.src='${fallbackImg}'"
@@ -1001,15 +1126,15 @@ class BintangSayurApp {
               <button 
                 type="button" 
                 data-share-prod-id="${prod.id}" 
-                data-share-prod-name="${prod.name}"
+                data-share-prod-name="${safeName}"
                 class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white text-slate-700 hover:text-emerald-700 shadow-md flex items-center justify-center text-xs transition-transform active:scale-90"
                 title="Salin Tautan Sayur untuk Dibagikan"
               >
                 🔗
               </button>
-              ${prod.origin ? `
+              ${safeOrigin ? `
                 <div class="absolute bottom-2 left-2.5 bg-black/60 backdrop-blur-sm text-white text-[10px] font-medium px-2 py-0.5 rounded">
-                  📍 ${prod.origin}
+                  📍 ${safeOrigin}
                 </div>
               ` : ''}
             </div>
@@ -1017,10 +1142,10 @@ class BintangSayurApp {
             <!-- Product Details -->
             <div class="p-4">
               <h3 class="font-bold text-slate-800 text-base line-clamp-1 group-hover:text-emerald-700 transition-colors">
-                ${prod.name}
+                ${safeName}
               </h3>
               <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
-                ${prod.description || 'Sayuran segar harian Pasar Aengnyonok.'}
+                ${safeDesc}
               </p>
 
               <!-- Pricing Section -->
@@ -1263,16 +1388,18 @@ class BintangSayurApp {
       }
     }
 
-    // Header badge
-    const headerCartBadge = document.getElementById('header-cart-badge');
-    if (headerCartBadge) {
-      headerCartBadge.textContent = totalItems;
-      if (totalItems > 0) {
-        headerCartBadge.classList.remove('hidden');
-      } else {
-        headerCartBadge.classList.add('hidden');
+    // Header badges (Mobile & Desktop)
+    ['header-cart-badge', 'desktop-cart-badge'].forEach(badgeId => {
+      const badgeEl = document.getElementById(badgeId);
+      if (badgeEl) {
+        badgeEl.textContent = totalItems;
+        if (totalItems > 0) {
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.classList.add('hidden');
+        }
       }
-    }
+    });
 
     // Inside Drawer
     const drawerList = document.getElementById('cart-items-list');
@@ -1412,14 +1539,16 @@ class BintangSayurApp {
     const drawer = document.getElementById('cart-drawer');
     const backdrop = document.getElementById('cart-backdrop');
     
+    // Sync selected client type into checkout drawer
+    const activeTypeRadio = document.querySelector(`input[name="checkoutClientType"][value="${this.clientType}"]`);
+    if (activeTypeRadio) activeTypeRadio.checked = true;
+
     // Auto-fill checkout fields if customer is logged in
     if (this.currentUser?.role === 'customer') {
       const nameInput = document.getElementById('checkout-name');
       const phoneInput = document.getElementById('checkout-phone');
       if (nameInput && !nameInput.value) nameInput.value = this.currentUser.name;
       if (phoneInput && !phoneInput.value) phoneInput.value = this.currentUser.phone;
-      const typeRadio = document.querySelector(`input[name="checkoutClientType"][value="${this.currentUser.clientType}"]`);
-      if (typeRadio) typeRadio.checked = true;
     }
 
     drawer?.classList.remove('translate-x-full');
@@ -1493,6 +1622,7 @@ class BintangSayurApp {
     // Save to Orders list
     this.orders.unshift(orderData);
     this.saveOrders();
+    this.pushOrderToFirebase(orderData);
 
     // Auto-remember customer profile if guest checked out
     if (!this.currentUser && customerName && customerPhone) {
@@ -1606,7 +1736,43 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
   }
 
   printBanner() {
+    const bannerContainer = document.getElementById('printable-banner-container');
+    const publicUrl = this.getPublicAppUrl();
+    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(publicUrl)}`;
+
+    if (bannerContainer) {
+      bannerContainer.innerHTML = `
+        <div style="max-width: 680px; margin: 0 auto; border: 3px solid #15803d; border-radius: 24px; padding: 28px; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif;">
+          <img src="assets/logo_bintang_sayur.jpg" alt="Logo Bintang Sayur" style="width: 76px; height: 76px; object-fit: contain; margin: 0 auto 10px; border-radius: 14px; border: 1px solid #dcfce7; padding: 4px;" />
+          <h1 style="font-size: 26px; font-weight: 800; color: #15803d; margin: 0;">${this.escapeHtml(this.settings.storeName)}</h1>
+          <p style="font-size: 14px; color: #475569; margin: 4px 0 6px;">${this.escapeHtml(this.settings.marketName)} • ${this.escapeHtml(this.settings.villageName)}</p>
+          <p style="font-size: 13px; font-weight: 700; color: #0f172a; margin: 0 0 20px;">Buka Subuh: ${this.escapeHtml(this.settings.openHours)} | WA: +${this.escapeHtml(this.settings.whatsappNumber)}</p>
+
+          <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 20px;">
+            <div style="border: 2px solid #bbf7d0; border-radius: 16px; padding: 16px; width: 250px; background: #f0fdf4;">
+              <div style="font-weight: 800; font-size: 13px; color: #166534; margin-bottom: 8px;">1. SCAN KATALOG SAYUR</div>
+              <img src="${qrApiUrl}" alt="QR Web Katalog" style="width: 180px; height: 180px; margin: 0 auto; display: block; background: #fff; padding: 6px; border-radius: 10px;" />
+              <div style="font-size: 10px; color: #15803d; margin-top: 8px; word-break: break-all;">${publicUrl}</div>
+            </div>
+            <div style="border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; width: 250px; background: #f8fafc;">
+              <div style="font-weight: 800; font-size: 13px; color: #1e293b; margin-bottom: 8px;">2. SCAN WHATSAPP LAPAK</div>
+              <img src="assets/wa_qr_bintang_sayur.png" alt="QR WhatsApp" style="width: 180px; height: 180px; object-fit: contain; margin: 0 auto; display: block; background: #fff; padding: 6px; border-radius: 10px;" />
+              <div style="font-size: 11px; color: #475569; margin-top: 8px;">Pemilik: ${this.escapeHtml(this.settings.ownerName)}</div>
+            </div>
+          </div>
+
+          <div style="background: #15803d; color: #fff; padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: 14px;">
+            Belanja Sayuran Segar Tanpa Antre • Pesan dari HP, Ambil Cepat di Lapak!
+          </div>
+        </div>
+      `;
+    }
+
+    document.body.classList.add('printing-banner');
+    const cleanup = () => document.body.classList.remove('printing-banner');
+    window.addEventListener('afterprint', cleanup, { once: true });
     window.print();
+    setTimeout(cleanup, 1500);
   }
 
   // ==========================================
@@ -1730,9 +1896,9 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
             <ul class="space-y-1 max-h-32 overflow-y-auto pr-1">
               ${order.items.map((item, idx) => `
                 <li class="flex items-center justify-between text-[11px] py-0.5 border-b border-slate-100 last:border-0">
-                  <label class="flex items-center gap-1.5 cursor-pointer">
-                    <input type="checkbox" class="rounded text-emerald-600 focus:ring-0 cursor-pointer" />
-                    <span>${item.productName}</span>
+                  <label class="flex items-center gap-1.5 cursor-pointer ${item.checked ? 'line-through text-slate-400' : ''}">
+                    <input type="checkbox" data-order-check-id="${order.id}" data-item-idx="${idx}" ${item.checked ? 'checked' : ''} class="rounded text-emerald-600 focus:ring-0 cursor-pointer" />
+                    <span>${this.escapeHtml(item.productName)}</span>
                   </label>
                   <span class="font-mono text-slate-700 font-semibold">${item.qty} ${item.unit}</span>
                 </li>
@@ -1777,6 +1943,20 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
   }
 
   bindOrderCardEvents() {
+    // Packing checklist persistence
+    document.querySelectorAll('[data-order-check-id]').forEach(chk => {
+      chk.addEventListener('change', (e) => {
+        const orderId = e.currentTarget.getAttribute('data-order-check-id');
+        const idx = Number(e.currentTarget.getAttribute('data-item-idx'));
+        const order = this.orders.find(o => o.id === orderId);
+        if (order && order.items && order.items[idx]) {
+          order.items[idx].checked = e.currentTarget.checked;
+          this.saveOrders();
+          this.renderOrdersUI();
+        }
+      });
+    });
+
     // Action status transitions
     document.querySelectorAll('[data-order-action]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -1818,6 +1998,7 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     }
 
     this.saveOrders();
+    this.pushOrderToFirebase(order);
     this.renderOrdersUI();
     this.showToast(`Status pesanan ${orderId} diubah menjadi: ${newStatus.toUpperCase()}`, 'success');
   }
@@ -1908,7 +2089,20 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     const tbody = document.getElementById('admin-product-tbody');
     if (!tbody) return;
 
-    tbody.innerHTML = this.catalog.map(prod => {
+    const filteredCatalog = this.adminSearchQuery
+      ? this.catalog.filter(p =>
+          p.name.toLowerCase().includes(this.adminSearchQuery) ||
+          p.id.toLowerCase().includes(this.adminSearchQuery) ||
+          this.getCategoryName(p.categoryId).toLowerCase().includes(this.adminSearchQuery)
+        )
+      : this.catalog;
+
+    if (filteredCatalog.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400 text-xs">Tidak ada sayuran yang cocok dengan pencarian "${this.escapeHtml(this.adminSearchQuery)}".</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filteredCatalog.map(prod => {
       return `
         <tr class="hover:bg-slate-50/80 transition-colors border-b border-slate-100">
           <td class="p-3">
@@ -2004,29 +2198,44 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     }).join('');
 
     // Attach inline listeners
+    const highlightSavedInput = (el) => {
+      el.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-50');
+      setTimeout(() => el.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-50'), 900);
+    };
+
     tbody.querySelectorAll('[data-quick-price-retail]').forEach(input => {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
+      });
       input.addEventListener('change', (e) => {
-        const id = e.currentTarget.getAttribute('data-quick-price-retail');
-        const val = Number(e.target.value);
+        const el = e.currentTarget;
+        const id = el.getAttribute('data-quick-price-retail');
+        const val = Number(el.value);
         const prod = this.catalog.find(p => p.id === id);
-        if (prod && !isNaN(val)) {
+        if (prod && !isNaN(val) && val >= 0) {
           prod.priceRetail = val;
-          this.saveCatalog();
+          this.saveCatalog(true);
           this.renderCatalog();
+          highlightSavedInput(el);
           this.showToast(`Harga eceran ${prod.name} diperbarui: Rp ${val.toLocaleString('id-ID')}`, 'success');
         }
       });
     });
 
     tbody.querySelectorAll('[data-quick-price-wholesale]').forEach(input => {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
+      });
       input.addEventListener('change', (e) => {
-        const id = e.currentTarget.getAttribute('data-quick-price-wholesale');
-        const val = Number(e.target.value);
+        const el = e.currentTarget;
+        const id = el.getAttribute('data-quick-price-wholesale');
+        const val = Number(el.value);
         const prod = this.catalog.find(p => p.id === id);
-        if (prod && !isNaN(val)) {
+        if (prod && !isNaN(val) && val >= 0) {
           prod.priceWholesale = val;
-          this.saveCatalog();
+          this.saveCatalog(true);
           this.renderCatalog();
+          highlightSavedInput(el);
           this.showToast(`Harga grosir ${prod.name} diperbarui: Rp ${val.toLocaleString('id-ID')}`, 'success');
         }
       });
@@ -2039,7 +2248,7 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
         const prod = this.catalog.find(p => p.id === id);
         if (prod) {
           prod.stockStatus = val;
-          this.saveCatalog();
+          this.saveCatalog(true);
           this.renderCatalog();
           this.renderAdminProductTable();
           this.showToast(`Status stok ${prod.name} diubah menjadi: ${val.toUpperCase()}`, 'info');
@@ -2076,7 +2285,7 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
         const prod = this.catalog.find(p => p.id === id);
         if (prod && confirm(`Yakin ingin menghapus ${prod.name} dari katalog?`)) {
           this.catalog = this.catalog.filter(p => p.id !== id);
-          this.saveCatalog();
+          this.saveCatalog(true);
           this.renderCatalog();
           this.renderAdminProductTable();
           this.showToast('Produk sayuran telah dihapus', 'info');
@@ -2092,6 +2301,9 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     const marketNameInput = document.getElementById('setting-market-name');
     const villageInput = document.getElementById('setting-village');
     const hoursInput = document.getElementById('setting-hours');
+    const storeStatusSelect = document.getElementById('setting-store-status');
+    const adminPinInput = document.getElementById('setting-admin-pin');
+    const firebaseUrlInput = document.getElementById('setting-firebase-url');
     const sheetsUrlInput = document.getElementById('setting-sheets-url');
 
     if (storeNameInput) storeNameInput.value = this.settings.storeName;
@@ -2100,6 +2312,9 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     if (marketNameInput) marketNameInput.value = this.settings.marketName;
     if (villageInput) villageInput.value = this.settings.villageName;
     if (hoursInput) hoursInput.value = this.settings.openHours;
+    if (storeStatusSelect) storeStatusSelect.value = this.settings.storeStatus || 'open';
+    if (adminPinInput) adminPinInput.value = '';
+    if (firebaseUrlInput) firebaseUrlInput.value = this.settings.firebaseDatabaseUrl || '';
     if (sheetsUrlInput) sheetsUrlInput.value = this.settings.googleSheetsCsvUrl || '';
   }
 
@@ -2110,10 +2325,19 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     this.settings.marketName = document.getElementById('setting-market-name')?.value.trim() || this.settings.marketName;
     this.settings.villageName = document.getElementById('setting-village')?.value.trim() || this.settings.villageName;
     this.settings.openHours = document.getElementById('setting-hours')?.value.trim() || this.settings.openHours;
+    this.settings.storeStatus = document.getElementById('setting-store-status')?.value || this.settings.storeStatus || 'open';
+    const newPin = document.getElementById('setting-admin-pin')?.value.trim();
+    if (newPin && newPin.length >= 4) {
+      this.settings.adminPin = newPin;
+    }
+    this.settings.firebaseDatabaseUrl = (document.getElementById('setting-firebase-url')?.value.trim() || '').replace(/\/+$/, '');
     this.settings.googleSheetsCsvUrl = document.getElementById('setting-sheets-url')?.value.trim() || '';
 
     this.saveSettings();
+    this.pushSettingsToFirebase();
     this.renderHeader();
+    this.checkOperatingStatus();
+    this.populateSettingsForm();
     this.showToast('Pengaturan lapak berhasil disimpan!', 'success');
   }
 
@@ -2191,7 +2415,11 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
         this.showToast(`Sayuran ${name} berhasil diperbarui!`, 'success');
       }
     } else {
-      const newId = `prod-${String(this.catalog.length + 1).padStart(3, '0')}`;
+      const maxNum = this.catalog.reduce((max, p) => {
+        const match = String(p.id || '').match(/^prod-(\d+)$/);
+        return match ? Math.max(max, Number(match[1])) : max;
+      }, 0);
+      const newId = `prod-${String(maxNum + 1).padStart(3, '0')}`;
       this.catalog.unshift({
         id: newId,
         name, categoryId, priceRetail, priceWholesale, unit, stockStatus, image, origin, description
@@ -2199,7 +2427,7 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
       this.showToast(`Sayuran baru ${name} ditambahkan dengan foto asli!`, 'success');
     }
 
-    this.saveCatalog();
+    this.saveCatalog(true);
     this.renderCatalog();
     this.renderAdminProductTable();
     this.closeProductModal();
@@ -2348,39 +2576,285 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
     reader.readAsText(file);
   }
 
-  // Google Sheets CSV Sync Simulation
-  async syncGoogleSheets() {
-    const url = this.settings.googleSheetsCsvUrl || document.getElementById('setting-sheets-url')?.value.trim();
-    if (!url) {
-      this.showToast('Masukkan URL Publik Google Sheets CSV terlebih dahulu!', 'warning');
+  // Export live master products-data.js ready to upload to GitHub Pages
+  exportProductsDataJS() {
+    const newVersion = new Date().toISOString();
+    const cleanProducts = this.catalog.map(p => ({
+      id: p.id,
+      categoryId: p.categoryId,
+      name: p.name,
+      priceRetail: Number(p.priceRetail) || 0,
+      priceWholesale: Number(p.priceWholesale) || 0,
+      unit: p.unit || 'kg',
+      stockStatus: p.stockStatus || 'ready',
+      stockQty: p.stockQty !== undefined ? Number(p.stockQty) : 50,
+      image: p.image || this.getVegetableImageByName(p.name, p.categoryId),
+      description: p.description || '',
+      origin: p.origin || 'Pasar Aengnyonok',
+      wholesaleMinQty: p.wholesaleMinQty !== undefined ? Number(p.wholesaleMinQty) : 3
+    }));
+
+    const cleanSettings = {
+      ...this.settings,
+      googleSheetsCsvUrl: document.getElementById('setting-sheets-url')?.value.trim() || this.settings.googleSheetsCsvUrl || ''
+    };
+
+    const fileContent = [
+      '// Master Data Katalog Bintang Sayur Digital',
+      '// UMKM Bintang Sayur - Pasar Aengnyonok, Banyupelle, Palengaan, Pamekasan',
+      `// Diekspor dari Panel Owner pada ${newVersion}`,
+      '',
+      `const CATALOG_DATA_VERSION = ${JSON.stringify(newVersion)};`,
+      '',
+      `const INITIAL_CATEGORIES = ${JSON.stringify(this.categories, null, 2)};`,
+      '',
+      `const INITIAL_PRODUCTS = ${JSON.stringify(cleanProducts, null, 2)};`,
+      '',
+      `const INITIAL_SETTINGS = ${JSON.stringify(cleanSettings, null, 2)};`,
+      ''
+    ].join('\n');
+
+    const blob = new Blob([fileContent], { type: 'application/javascript;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'products-data.js';
+    a.click();
+    URL.revokeObjectURL(url);
+    this.showToast('File products-data.js terbaru berhasil diunduh! Unggah ke GitHub agar semua pelanggan melihat harga baru.', 'success');
+  }
+
+  // Export current catalog table to RFC-4180 CSV (for Google Sheets)
+  exportCatalogCSV() {
+    const escapeCsv = (val) => {
+      const str = String(val ?? '');
+      if (/[",\n\r]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    };
+
+    const header = ['id', 'name', 'categoryId', 'priceRetail', 'priceWholesale', 'unit', 'stockStatus', 'image', 'origin', 'description'];
+    const rows = this.catalog.map(p => [
+      p.id,
+      p.name,
+      p.categoryId,
+      p.priceRetail,
+      p.priceWholesale,
+      p.unit,
+      p.stockStatus,
+      (p.image && p.image.startsWith('data:')) ? this.getVegetableImageByName(p.name, p.categoryId) : (p.image || ''),
+      p.origin || '',
+      p.description || ''
+    ].map(escapeCsv).join(','));
+
+    const csvContent = [header.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'bintang_sayur_katalog.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    this.showToast('File CSV katalog terbaru berhasil diunduh!', 'success');
+  }
+
+  // ==========================================
+  // FIREBASE REALTIME DATABASE CLOUD SYNC
+  // ==========================================
+  getFirebaseBaseUrl() {
+    const inputUrl = document.getElementById('setting-firebase-url')?.value.trim();
+    const raw = (inputUrl || this.settings.firebaseDatabaseUrl || '').trim();
+    if (!raw || !raw.startsWith('http')) return '';
+    return raw.replace(/\/+$/, '');
+  }
+
+  async autoSyncFirebase() {
+    const baseUrl = this.getFirebaseBaseUrl();
+    if (!baseUrl) return;
+    await this.syncFirebase({ silent: true, pushLocalIfEmpty: false });
+  }
+
+  async syncFirebase({ silent = false, pushLocalIfEmpty = false } = {}) {
+    const baseUrl = this.getFirebaseBaseUrl();
+    if (!baseUrl) {
+      if (!silent) this.showToast('Masukkan URL Firebase Realtime Database terlebih dahulu!', 'warning');
       return;
     }
 
-    this.showToast('Menghubungkan ke Google Sheets...', 'info');
+    if (baseUrl !== this.settings.firebaseDatabaseUrl) {
+      this.settings.firebaseDatabaseUrl = baseUrl;
+      this.saveSettings();
+    }
+
+    if (!silent) this.showToast('Menghubungkan ke Firebase Cloud...', 'info');
 
     try {
-      const response = await fetch(url);
+      const [catRes, setRes, ordRes] = await Promise.all([
+        fetch(`${baseUrl}/bintang_sayur/catalog.json`),
+        fetch(`${baseUrl}/bintang_sayur/settings.json`),
+        fetch(`${baseUrl}/bintang_sayur/orders.json`)
+      ]);
+
+      if (!catRes.ok) throw new Error(`HTTP ${catRes.status}`);
+      const cloudCatalog = await catRes.json();
+      const cloudSettings = setRes.ok ? await setRes.json() : null;
+      const cloudOrders = ordRes.ok ? await ordRes.json() : null;
+
+      if (Array.isArray(cloudCatalog) && cloudCatalog.length > 0) {
+        this.catalog = cloudCatalog;
+        this.saveCatalog(false);
+        this.renderCatalog();
+        this.renderAdminProductTable();
+      } else if (cloudCatalog && typeof cloudCatalog === 'object' && Object.keys(cloudCatalog).length > 0) {
+        this.catalog = Object.values(cloudCatalog);
+        this.saveCatalog(false);
+        this.renderCatalog();
+        this.renderAdminProductTable();
+      } else if (pushLocalIfEmpty) {
+        await this.pushCatalogToFirebase();
+        await this.pushSettingsToFirebase();
+      }
+
+      if (cloudSettings && typeof cloudSettings === 'object') {
+        const currentPin = this.settings.adminPin;
+        this.settings = { ...this.settings, ...cloudSettings, adminPin: currentPin, firebaseDatabaseUrl: baseUrl };
+        this.saveSettings();
+        this.renderHeader();
+        this.checkOperatingStatus();
+        this.populateSettingsForm();
+      }
+
+      if (cloudOrders && typeof cloudOrders === 'object') {
+        const list = Array.isArray(cloudOrders) ? cloudOrders.filter(Boolean) : Object.values(cloudOrders).filter(Boolean);
+        if (list.length > 0) {
+          this.orders = list.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+          this.saveOrders();
+          this.renderOrdersUI();
+          this.renderAuthUI();
+        }
+      }
+
+      const syncBadge = document.getElementById('catalog-sync-badge');
+      if (syncBadge) {
+        syncBadge.textContent = '🔥 Katalog Sinkron Real-Time';
+        syncBadge.classList.remove('hidden');
+        syncBadge.classList.add('inline-flex');
+      }
+
+      if (!silent) {
+        this.showToast('Firebase tersambung! Perubahan Admin otomatis tampil di semua HP.', 'success');
+      }
+    } catch (err) {
+      console.warn('Firebase sync notice:', err);
+      if (!silent) {
+        this.showToast('Gagal terhubung ke Firebase. Pastikan URL benar & Rules Firebase dalam mode publik/test.', 'warning');
+      }
+    }
+  }
+
+  async pushCatalogToFirebase() {
+    const baseUrl = this.getFirebaseBaseUrl();
+    if (!baseUrl) return;
+    try {
+      await fetch(`${baseUrl}/bintang_sayur/catalog.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(this.catalog)
+      });
+    } catch (err) {
+      console.warn('Gagal kirim katalog ke Firebase:', err);
+    }
+  }
+
+  async pushSettingsToFirebase() {
+    const baseUrl = this.getFirebaseBaseUrl();
+    if (!baseUrl) return;
+    try {
+      const publicSettings = {
+        storeName: this.settings.storeName,
+        tagline: this.settings.tagline,
+        ownerName: this.settings.ownerName,
+        marketName: this.settings.marketName,
+        villageName: this.settings.villageName,
+        whatsappNumber: this.settings.whatsappNumber,
+        openHours: this.settings.openHours,
+        storeStatus: this.settings.storeStatus,
+        googleSheetsCsvUrl: this.settings.googleSheetsCsvUrl || ''
+      };
+      await fetch(`${baseUrl}/bintang_sayur/settings.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(publicSettings)
+      });
+    } catch (err) {
+      console.warn('Gagal kirim pengaturan ke Firebase:', err);
+    }
+  }
+
+  async pushOrderToFirebase(order) {
+    const baseUrl = this.getFirebaseBaseUrl();
+    if (!baseUrl || !order || !order.id) return;
+    try {
+      await fetch(`${baseUrl}/bintang_sayur/orders/${encodeURIComponent(order.id)}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(order)
+      });
+    } catch (err) {
+      console.warn('Gagal kirim pesanan ke Firebase:', err);
+    }
+  }
+
+  // Auto-sync Google Sheets silently on page load when configured
+  async autoSyncGoogleSheets() {
+    const url = this.settings.googleSheetsCsvUrl;
+    if (!url || !url.startsWith('http')) return;
+    await this.syncGoogleSheets({ silent: true });
+  }
+
+  // Google Sheets CSV Sync
+  async syncGoogleSheets({ silent = false } = {}) {
+    const inputUrl = document.getElementById('setting-sheets-url')?.value.trim();
+    const url = inputUrl || this.settings.googleSheetsCsvUrl;
+    if (!url) {
+      if (!silent) this.showToast('Masukkan URL Publik Google Sheets CSV terlebih dahulu!', 'warning');
+      return;
+    }
+
+    if (inputUrl && inputUrl !== this.settings.googleSheetsCsvUrl) {
+      this.settings.googleSheetsCsvUrl = inputUrl;
+      this.saveSettings();
+    }
+
+    if (!silent) this.showToast('Menghubungkan ke Google Sheets...', 'info');
+
+    try {
+      const cacheBustUrl = url + (url.includes('?') ? '&' : '?') + `_t=${Date.now()}`;
+      const response = await fetch(cacheBustUrl);
       if (!response.ok) throw new Error('Gagal mengambil data dari Google Sheets');
       const csvText = await response.text();
       
-      // Parse CSV simple
-      const lines = csvText.split('\n').filter(line => line.trim().length > 0);
+      // Parse CSV
+      const lines = csvText.split(/\r?\n/).filter(line => line.trim().length > 0);
       if (lines.length <= 1) throw new Error('Format CSV kosong atau tidak valid');
 
-      // Assume CSV columns: id, name, categoryId, priceRetail, priceWholesale, unit, stockStatus, origin
+      // Assume CSV columns: id, name, categoryId, priceRetail, priceWholesale, unit, stockStatus, image, origin, description
       const parsedProducts = [];
       for (let i = 1; i < lines.length; i++) {
-        const cols = lines[i].split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+        const cols = this.parseCsvLine(lines[i]);
         if (cols.length >= 4) {
+          const prodName = cols[1] || 'Sayur Segar';
+          const catId = cols[2] || 'daun';
           parsedProducts.push({
             id: cols[0] || `prod-gs-${i}`,
-            name: cols[1] || 'Sayur Segar',
-            categoryId: cols[2] || 'daun',
+            name: prodName,
+            categoryId: catId,
             priceRetail: Number(cols[3]) || 10000,
             priceWholesale: Number(cols[4]) || Number(cols[3]) || 9000,
             unit: cols[5] || 'kg',
             stockStatus: cols[6] || 'ready',
-            image: cols[7] || 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=60',
+            image: cols[7] || this.getVegetableImageByName(prodName, catId),
             origin: cols[8] || 'Pasar Aengnyonok',
             description: cols[9] || ''
           });
@@ -2392,18 +2866,59 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
         this.saveCatalog();
         this.renderCatalog();
         this.renderAdminProductTable();
-        this.showToast(`Sinkronisasi berhasil! ${parsedProducts.length} komoditas diperbarui.`, 'success');
-      } else {
+        const syncBadge = document.getElementById('catalog-sync-badge');
+        if (syncBadge) {
+          syncBadge.classList.remove('hidden');
+          syncBadge.classList.add('inline-flex');
+        }
+        if (!silent) {
+          this.showToast(`Sinkronisasi berhasil! ${parsedProducts.length} komoditas diperbarui.`, 'success');
+        }
+      } else if (!silent) {
         this.showToast('Tidak ada baris data valid yang ditemukan.', 'warning');
       }
     } catch (err) {
       console.warn('Google Sheets sync notice:', err);
-      // Fallback: simulate mock sync success for demonstration
-      this.showToast('Mode demo: Google Sheets tersambung (data lokal tetap aktif).', 'info');
+      if (!silent) {
+        this.showToast('Gagal sinkronisasi Google Sheets. Pastikan URL CSV publik benar dan dapat diakses.', 'warning');
+      }
     }
   }
 
+  // RFC-4180 CSV line parser (supports commas and escaped quotes inside quoted cells)
+  parseCsvLine(line) {
+    const result = [];
+    let current = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          current += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === ',' && !inQuotes) {
+        result.push(current.trim());
+        current = '';
+      } else {
+        current += ch;
+      }
+    }
+    result.push(current.trim());
+    return result;
+  }
+
   // Utilities
+  escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
   getClientTypeLabel(type) {
     if (type === 'sales') return 'Mitra Pedagang Keliling (Sales)';
     if (type === 'mbg') return 'Pengelola Dapur Makan Bergizi (MBG)';

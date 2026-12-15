@@ -5,11 +5,12 @@
 
 ### 1. Informasi Dokumen & Proyek
 * **Nama Produk:** Katalog Bintang Sayur Digital (Web-Catalog & WhatsApp Ordering Engine)
-* **Mitra Usaha:** UMKM Bintang Sayur (Pemilik: Waiz Al-Qorni)
+* **Mitra Usaha:** UMKM Bintang Sayur (Pemilik: H. Khozairy)
 * **Lokasi Operasional:** Jl. Pasar Aengnyonok, Desa Banyupelle, Kecamatan Palengaan, Kabupaten Pamekasan, Madura
-* **Disusun Oleh:** Kelompok 5 (Fahri Amir - PM & System Analyst, Safinatus Safara - UI/UX Designer & Frontend Dev, Sohibah - QA & Financial Analyst)
+* **Disusun Oleh:** Kelompok 5 (Fahri Amir - 20241230017 / PM & System Analyst, Safinatus Safara - 20241230018 / UI/UX Designer & Frontend Dev, Sohibah - 20241230019 / Tester & Financial Analyst)
+* **Dosen Pengampu:** Sitti Mukamilah, M.Pd.
 * **Mata Kuliah:** Kewirausahaan dan Bisnis SI (MKB020215, 3 SKS), Program Studi S1 Sistem Informasi, Fakultas Teknik, Universitas Islam Madura (2026)
-* **Versi Dokumen:** 1.0.0 (Status: Disetujui & Siap Implementasi)
+* **Versi Dokumen:** 1.1.0 (Status: Tervalidasi Mitra & Siap Implementasi)
 
 ---
 
@@ -40,7 +41,7 @@ Aplikasi Web Katalog Digital Responsif (Mobile-First SPA) terintegrasi WhatsApp 
 | **Channels** | Lapak fisik Pasar Aengnyonok, status WA, QR-Code standing banner | Tautan web katalog dan QR-Code WhatsApp di lapak |
 | **Customer Relationships** | Pelayanan ramah, komunikasi personal chat WA | Pesan terstruktur memudahkan konfirmasi cepat dan nota digital |
 | **Revenue Streams** | Penjualan sayur eceran & partai grosir rutin | Otomasi subtotal mencegah kebocoran harga & salah hitung |
-| **Key Resources** | Owner (Waiz Al-Qorni), 2 pekerja lapak, stok sayuran segar, smartphone | Mengubah smartphone menjadi kasir & etalase terpadu Rp0 biaya lisensi |
+| **Key Resources** | Owner (H. Khozairy), 2 pekerja lapak, stok sayuran segar, smartphone | Mengubah smartphone menjadi kasir & etalase terpadu Rp0 biaya lisensi |
 | **Key Activities** | Kulakan subuh, update harga harian, penimbangan & packing, kasir | Pembaruan harga & stok cepat via panel admin / Google Sheets |
 | **Key Partnerships** | Petani/pengepul sayur lokal, mitra sales, pengelola dapur MBG | Rekap kuantitas pesanan menjadi dasar acuan kulakan subuh yang presisi |
 | **Cost Structure** | Kulakan sayur, upah 2 pekerja, kuota internet lapak | Arsitektur web static/serverless tanpa biaya server bulanan (Rp0 hosting) |
@@ -49,7 +50,7 @@ Aplikasi Web Katalog Digital Responsif (Mobile-First SPA) terintegrasi WhatsApp 
 
 ### 4. Profil Pengguna & Personas
 
-1. **Owner / Pengelola Utama (Waiz Al-Qorni):**
+1. **Owner / Pengelola Utama (H. Khozairy):**
    * *Kebutuhan:* Memperbarui harga harian saat kulakan subuh (pukul 04.30 WIB), mengaktifkan/menonaktifkan stok sayur, memantau total omzet harian.
 2. **Pekerja Lapak (2 Orang):**
    * *Kebutuhan:* Menerima rincian pesanan berformat rapi di WhatsApp, melakukan sortir dan penimbangan (*packing*), mencentang barang yang sudah siap, serta mencetak struk nota pesanan.
@@ -71,10 +72,10 @@ Aplikasi Web Katalog Digital Responsif (Mobile-First SPA) terintegrasi WhatsApp 
 | **KF-04** | Keranjang Interaktif | Menambah/mengurangi kuantitas sayur, menghitung subtotal & grand total secara real-time, memberi catatan khusus per item, serta menghapus item. | Pelanggan | **Wajib (P0)** |
 | **KF-05** | Form Pemesanan | Mengisi data pemesan: Nama Lengkap, Nomor WhatsApp, Tipe Pelanggan (Eceran, Sales Keliling, Dapur MBG), Jam Pengambilan (05.00 - 11.00 WIB), Catatan Pengemasan. | Pelanggan | **Wajib (P0)** |
 | **KF-06** | WhatsApp Dispatcher | Mengonversi data keranjang menjadi teks pesanan terstruktur lengkap dengan emoji, salam pembuka, rincian barang, total rupiah, dan membuka link `wa.me` ke nomor WhatsApp UMKM Bintang Sayur (+ opsi salin teks). | Pelanggan | **Wajib (P0)** |
-| **KF-07** | Admin: Manajemen Stok | Panel khusus bagi Owner untuk mengubah harga harian, toggle status stok (Ready / Sold Out / Stok Menipis), menambah/mengedit produk baru secara lokal maupun sync Google Sheets. | Owner / Admin | **Wajib (P0)** |
+| **KF-07** | Admin: Manajemen Stok & Publikasi | Panel khusus bagi Owner untuk mengubah harga harian, pencarian tabel admin, toggle status stok (Ready / Sold Out / Stok Menipis), menambah/mengedit produk baru, ekspor `products-data.js` & CSV terbaru untuk publikasi multi-perangkat, serta auto-sync Google Sheets saat halaman dimuat. | Owner / Admin | **Wajib (P0)** |
 | **KF-08** | Pekerja Lapak: Order Kanban | Halaman/tab bagi pekerja lapak untuk melihat daftar pesanan masuk, menandai status persiapan (Menunggu Packing -> Sedang Dikemas -> Siap Diambil -> Selesai), dan verifikasi pembayaran. | Pekerja Lapak | **Wajib (P0)** |
 | **KF-09** | Cetak Struk Nota Digital | Fitur cetak nota pesanan format struk belanja (thermal printer 58mm/80mm compatible) untuk diselipkan ke kresek/paket sayur pelanggan. | Pekerja Lapak / Admin | **Tinggi (P1)** |
-| **KF-10** | QR-Code & Info Lapak | Menampilkan QR-Code WhatsApp kontak mitra (Waiz Al-Qorni) & QR-Code akses katalog web untuk dicetak sebagai standing banner lapak. | Semua Aktor | **Tinggi (P1)** |
+| **KF-10** | QR-Code & Info Lapak | Menampilkan QR-Code WhatsApp kontak mitra (H. Khozairy / +6287797874750) & QR-Code akses katalog web untuk dicetak sebagai standing banner lapak. | Semua Aktor | **Tinggi (P1)** |
 
 ---
 
@@ -118,7 +119,7 @@ Aplikasi Web Katalog Digital Responsif (Mobile-First SPA) terintegrasi WhatsApp 
 [Klik "Kirim Pesanan via WhatsApp"]
            │
            ▼
-[Pesan Otomatis Terbuka di WhatsApp Lapak Waiz Al-Qorni]
+[Pesan Otomatis Terbuka di WhatsApp Lapak H. Khozairy (+6287797874750)]
            │
            ▼
 [Pekerja Lapak Menyiapkan & Menimbang Sayur Sesuai Nota]
@@ -135,5 +136,5 @@ Aplikasi Web Katalog Digital Responsif (Mobile-First SPA) terintegrasi WhatsApp 
 * **AC-02:** Saat kuantitas item diubah di keranjang, subtotal per item dan grand total langsung terkalkulasi secara akurat.
 * **AC-03:** Tombol "Pesan via WhatsApp" menghasilkan link `https://wa.me/{nomor}?text={encodedText}` yang memuat salam, identitas pelanggan, daftar item belanjaan dengan harga, dan jam pengambilan barang.
 * **AC-04:** Produk dengan status "Stok Habis" menampilkan badge merah dan tombol "Tambah" terkunci (disabled) agar tidak dapat dipesan.
-* **AC-05:** Panel manajemen harga & stok dapat diakses dengan mudah oleh Owner, perubahan harga langsung tercermin pada katalog tanpa perlu mengunggah ulang source code.
+* **AC-05:** Panel manajemen harga & stok dapat diakses dengan mudah oleh Owner (PIN default `1234`), perubahan harga langsung tercermin pada katalog dan keranjang tanpa perlu mengunggah ulang source code, dan sinkronisasi versi katalog memperbarui master harga terbaru secara otomatis.
 * **AC-06:** Mode cetak struk menghasilkan tata letak nota kasir rapi (lebar 58mm/80mm) yang mencantumkan nama UMKM Bintang Sayur, waktu transaksi, dan rincian item.

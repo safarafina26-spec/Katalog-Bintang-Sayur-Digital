@@ -64,7 +64,7 @@ Aplikasi mengusung tema **"Segar, Cepat, dan Ramah Pasar Tradisional"** (*Fresh,
   * Hijau: `STOK TERSEDIA`
   * Kuning: `SISA SEDIKIT`
   * Merah: `HABIS` (tombol tambah terkunci)
-* **Informasi:** Nama lokal sayur, harga per satuan (contoh: `Rp 16.000 / kg`), dan keterangan minimal order grosir jika berlaku.
+* **Informasi:** Nama lokal sayur, harga per satuan (contoh: `Rp 22.000 / kg`), dan keterangan hemat harga mitra/grosir jika berlaku.
 * **Tombol Aksi:** Tombol sentuh minimal 48px dengan ikon `+ Keranjang`. Jika sudah ada di keranjang, berubah menjadi pengatur kuantitas `[-] Qty [+]`.
 
 #### 4.4 Bar Keranjang Melayang (Floating Cart Bar)
@@ -96,15 +96,15 @@ Aplikasi mengusung tema **"Segar, Cepat, dan Ramah Pasar Tradisional"** (*Fresh,
 * **Fitur Cetak Struk Kasir:** Tombol cetak langsung format struk thermal 58mm/80mm yang mencantumkan nama pelanggan, jam ambil, daftar timbangan, dan total harga.
 
 #### 4.8 Panel Admin Owner (Update Subuh & Kontrol Stok)
-* **Quick Stock & Price Editor:** Tabel interaktif harga sayur subuh yang dapat diedit langsung dalam hitungan detik.
+* **Quick Stock & Price Editor:** Tabel interaktif harga sayur subuh lengkap dengan kolom pencarian admin (`#admin-search-input`) yang dapat diedit langsung dalam hitungan detik dengan umpan balik visual hijau saat tersimpan.
 * **Tambah Sayur Baru:** Modal untuk menambahkan komoditas baru beserta foto dan kategori.
-* **Pengaturan Kontak:** Formulir penggantian nomor WhatsApp lapak (default: kontak Waiz Al-Qorni).
-* **Sinkronisasi Data:** Tombol simpan perubahan, reset database ke data awal, serta ekspor/impor JSON atau integrasi Google Sheets URL.
+* **Pengaturan Kontak:** Formulir penggantian nomor WhatsApp lapak (default: kontak H. Khozairy `+6287797874750`), status buka/tutup lapak, dan pembaruan PIN Owner.
+* **Publikasi & Sinkronisasi Multi-Perangkat:** Banner panduan publikasi publik lengkap dengan tombol ekspor **`products-data.js`** siap unggah ke GitHub, ekspor **CSV terbaru** dari tabel aktif, ekspor/impor backup JSON, reset data awal, serta auto-sync URL Google Sheets CSV.
 
 #### 4.9 Modal Standing Banner & QR-Code
-* Menampilkan QR-Code WhatsApp kontak mitra (Waiz Al-Qorni) sesuai lampiran observasi lapangan.
-* Menampilkan QR-Code Web Katalog Bintang Sayur untuk dicetak dalam ukuran standing banner A4/A3 di meja kasir.
-* Tombol *"Cetak Banner Lapak"* yang langsung memicu print preview bersih tanpa tombol browser.
+* Menampilkan QR-Code WhatsApp kontak mitra (`assets/wa_qr_bintang_sayur.png` - H. Khozairy) sesuai lampiran observasi lapangan.
+* Menampilkan QR-Code Web Katalog Bintang Sayur (`https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/`) untuk dicetak dalam ukuran standing banner A4/A3 di meja kasir.
+* Tombol *"Cetak Standing Banner Lapak"* yang memicu print layout banner bersih dengan dua QR Code dan informasi lapak.
 
 ---
 

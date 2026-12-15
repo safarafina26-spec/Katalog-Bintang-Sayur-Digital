@@ -86,14 +86,15 @@ Sistem dirancang menggunakan arsitektur **Lightweight Serverless Single Page App
 ```json
 {
   "id": "prod-001",
-  "categoryId": "cat-umbi",
+  "categoryId": "umbi-buah",
   "name": "Kentang Dieng Super",
-  "priceRetail": 16000,
-  "priceWholesale": 15000,
+  "priceRetail": 22000,
+  "priceWholesale": 20500,
   "unit": "kg",
   "stockStatus": "ready", // "ready" | "low" | "out"
-  "image": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&auto=format&fit=crop&q=60",
-  "description": "Kentang Dieng grade A, ukuran sedang-besar, cocok untuk kentang mustofa & rendang.",
+  "image": "assets/vegetables/kentang.jpg",
+  "description": "Kentang Dieng pilihan, umbi mulus, padat, minim kadar air. Sangat cocok untuk kentang goreng, rendang, dan mustofa.",
+  "origin": "Dieng / Kulakan Subuh",
   "wholesaleMinQty": 5
 }
 ```
@@ -102,25 +103,27 @@ Sistem dirancang menggunakan arsitektur **Lightweight Serverless Single Page App
 ```json
 {
   "id": "BS-20261129-001",
-  "customerName": "Ibu Hj. Aminah (Dapur MBG)",
-  "customerPhone": "081938123456",
+  "customerName": "Dapur MBG SDN 2 Banyupelle",
+  "customerPhone": "085231998877",
   "clientType": "mbg", // "eceran" | "sales" | "mbg"
   "pickupTime": "06:30 WIB",
-  "notes": "Tolong pisahkan daun bawang dan seledri jangan ditumpuk wortel",
+  "notes": "Daun bawang dan seledri tolong dibungkus terpisah, wortel yang bersih tanahnya.",
   "items": [
     {
       "productId": "prod-001",
       "productName": "Kentang Dieng Super",
-      "price": 15000,
+      "price": 20500,
       "qty": 10,
       "unit": "kg",
-      "subtotal": 150000,
-      "itemNote": "Pilih yang utuh"
+      "subtotal": 205000,
+      "itemNote": "Pilih sedang-besar",
+      "checked": false
     }
   ],
-  "totalAmount": 150000,
+  "discountAmount": 11500,
+  "totalAmount": 193500,
   "status": "pending", // "pending" | "packing" | "ready" | "completed"
-  "createdAt": "2026-11-29T05:15:00+08:00"
+  "paymentStatus": "Belum Lunas (Bayar di Lapak)"
 }
 ```
 
@@ -181,14 +184,17 @@ Untuk mendukung pekerja lapak dalam menempelkan bon pada tas belanja pelanggan, 
 
 ### 6. Desain Sinkronisasi Google Sheets & LocalStorage
 
-1. **Google Sheets Sync (CMS Ringan):**
-   * Owner dapat memasukkan URL Google Sheets CSV (dipublikasikan ke web dalam format CSV).
-   * Web katalog mengambil data secara *client-side fetch*.
-   * Jika URL Google Sheets tidak diatur atau gagal diambil, sistem secara *seamless fallback* ke master database lokal yang tersimpan di browser (`localStorage.getItem('bintang_sayur_catalog')`).
-2. **Offline-First Persistence:**
-   * Setiap perubahan harga harian yang dilakukan di panel Owner langsung disimpan ke `localStorage`.
-   * Keranjang belanja pengguna otomatis dipersistensikan sehingga tidak hilang jika halaman tidak sengaja tertutup.
-   * Riwayat pesanan masuk disimpan di penyimpanan lokal browser pekerja lapak untuk penyiapan barang dan arsip harian.
+1. **Google Sheets Auto-Sync (CMS Ringan Multi-Perangkat):**
+   * Owner dapat memasukkan URL Google Sheets CSV (dipublikasikan ke web dalam format CSV dengan struktur kolom sesuai `bintang_sayur_katalog.csv`).
+   * Saat `googleSheetsCsvUrl` tersimpan di `INITIAL_SETTINGS` (`products-data.js`), aplikasi otomatis melakukan *client-side fetch* di latar belakang (`autoSyncGoogleSheets()`) setiap kali pelanggan membuka katalog sehingga harga dan stok terbaru langsung tampil di semua perangkat.
+   * Web katalog mengurai CSV menggunakan parser RFC-4180 (aman terhadap tanda koma di dalam deskripsi).
+   * Jika URL Google Sheets tidak diatur atau gagal diambil, sistem tetap menampilkan master database lokal yang tersimpan di browser (`localStorage.getItem('bintang_sayur_catalog')`).
+2. **Publikasi Master Data 1-Klik (`exportProductsDataJS` & `exportCatalogCSV`):**
+   * Karena GitHub Pages bersifat statis (`localStorage` hanya tersimpan di browser perangkat Admin), Panel Owner menyediakan tombol **Unduh `products-data.js`** dan **Unduh CSV Terbaru** untuk mengekspor seluruh harga terbaru dari tabel Admin beserta stempel `CATALOG_DATA_VERSION` baru agar siap diunggah ke GitHub Pages atau diimpor ke Google Sheets.
+3. **Offline-First & Versioned Persistence:**
+   * Setiap perubahan harga harian yang dilakukan di panel Owner langsung disimpan ke `localStorage` dan menyinkronkan harga pada keranjang belanja aktif.
+   * Penanda versi master (`CATALOG_DATA_VERSION` / `bintang_sayur_catalog_version`) memastikan pembaruan harga bawaan di kode sumber langsung masuk ke perangkat pengunjung lama tanpa menghapus produk kustom atau riwayat pesanan.
+   * Keranjang belanja pengguna, profil autentikasi, dan checklist penyiapan pekerja lapak otomatis dipersistensikan di `localStorage`.
 
 ---
 
@@ -196,4 +202,4 @@ Untuk mendukung pekerja lapak dalam menempelkan bon pada tas belanja pelanggan, 
 
 * **Autentikasi Owner Ringan:** Panel Admin Owner dilindungi oleh PIN otorisasi sederhana (default: `1234` atau dapat disesuaikan) agar tidak diakses sembarang pengunjung lapak.
 * **Tidak Ada Transaksi Rekening di Web:** Mengurangi risiko keamanan dengan meniadakan input data finansial sensitif; pelanggan melakukan verifikasi fisik atau QRIS saat *fast pickup* di lapak Pasar Aengnyonok.
-* **Protokol Standar WhatsApp:** Komunikasi data pesanan ditransmisikan melalui protokol aman WhatsApp Business mitra (Waiz Al-Qorni).
+* **Protokol Standar WhatsApp:** Komunikasi data pesanan ditransmisikan melalui protokol aman WhatsApp Business mitra (H. Khozairy / `+6287797874750`).

@@ -52,15 +52,15 @@ Aplikasi dibangun murni berbasis standar web (HTML5, CSS3, JavaScript ES6) tanpa
    * Bar melayang (*Floating Cart*) di bagian bawah layar HP memudahkan navigasi checkout.
 4. **📲 WhatsApp Dispatcher Otomatis (KF-05):**
    * Mengonversi isi keranjang menjadi teks pesanan chat yang rapi dan profesional lengkap dengan salam, rincian barang, total rupiah, dan jam penjemputan.
-   * Terintegrasi langsung dengan link `wa.me` ke nomor lapak Waiz Al-Qorni (+ opsi salin teks manual).
+   * Terintegrasi langsung dengan link `wa.me` ke nomor lapak H. Khozairy (`+6287797874750`) + opsi salin teks manual.
 5. **📦 Papan Antrean & Penimbangan Pekerja Lapak (Logistik & Kasir):**
    * Papan alur pesanan: *Menunggu Packing ⏳* ➔ *Sedang Dikemas 📦* ➔ *Siap di Fast Lane 🥕* ➔ *Selesai & Lunas ✅*.
    * Checklist interaktif per item agar pekerja lapak tidak melewatkan sayur yang sudah ditimbang.
    * Tombol cetak **Bon Kasir Thermal (58mm/80mm)** yang siap dicetak dan disematkan pada kantong belanjaan.
-6. **⚙️ Panel Admin & Owner (Pembaruan Subuh):**
-   * Meja edit cepat harga sayuran subuh hanya dengan mengetik angka baru.
-   * Pengubah status stok langsung (*Ready / Menipis / Habis*).
-   * Tambah komoditas baru dan edit informasi toko.
-   * Ekspor/impor cadangan JSON dan integrasi URL Google Sheets CSV publik.
+6. **⚙️ Panel Admin & Owner (Pembaruan Subuh & Publikasi):**
+   * Meja edit cepat harga sayuran subuh lengkap dengan pencarian admin (`#admin-search-input`).
+   * Pengubah status stok langsung (*Ready / Menipis / Habis*) dan status lapak (*Buka / Tutup*).
+   * Tambah komoditas baru, edit informasi toko, serta ganti PIN Owner.
+   * Ekspor **`products-data.js`** siap unggah ke GitHub dan ekspor **CSV terbaru** agar perubahan harga Admin dapat dilihat pelanggan di semua perangkat, plus auto-sync Google Sheets CSV saat halaman dibuka.
 7. **📱 Modal QR Lapak & Cetak Banner:**
-   * Menampilkan QR kontak WhatsApp Waiz Al-Qorni dan banner promosi yang siap dicetak untuk dipajang di lapak pasar.
+   * Menampilkan QR kontak WhatsApp H. Khozairy (`assets/wa_qr_bintang_sayur.png`) dan banner promosi yang siap dicetak untuk dipajang di lapak pasar.
