@@ -367,10 +367,18 @@ class BintangSayurApp {
       this.renderCatalog();
     });
 
-    // Cart Drawer Toggle
+    // Cart Drawer Toggle & Hero Order Now CTA
     document.getElementById('open-cart-btn')?.addEventListener('click', () => this.openCartDrawer());
     document.getElementById('desktop-open-cart-btn')?.addEventListener('click', () => this.openCartDrawer());
     document.getElementById('floating-cart-bar')?.addEventListener('click', () => this.openCartDrawer());
+    document.getElementById('hero-order-now-btn')?.addEventListener('click', () => {
+      if (this.cart.length > 0) {
+        this.openCartDrawer();
+      } else {
+        document.getElementById('product-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        this.showToast('Pilih sayuran segar di katalog untuk mulai memesan!', 'info');
+      }
+    });
     document.getElementById('close-cart-btn')?.addEventListener('click', () => this.closeCartDrawer());
     document.getElementById('cart-backdrop')?.addEventListener('click', () => this.closeCartDrawer());
 
@@ -1109,7 +1117,7 @@ class BintangSayurApp {
       const safeDesc = this.escapeHtml(prod.description || 'Sayuran segar harian Pasar Aengnyonok.');
 
       return `
-        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-emerald-300 bs-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
             <!-- Image & Badge Container -->
             <div class="relative w-full h-44 bg-slate-100 overflow-hidden">
@@ -2081,8 +2089,26 @@ Mohon lapak Bintang Sayur (Pasar Aengnyonok) menyiapkan dan menimbang pesanan se
   // ADMIN & OWNER CMS MANAGEMENT
   // ==========================================
   renderAdminUI() {
+    this.renderAdminKPIs();
     this.renderAdminProductTable();
     this.populateSettingsForm();
+  }
+
+  renderAdminKPIs() {
+    const totalProdEl = document.getElementById('kpi-total-products');
+    const lowStockEl = document.getElementById('kpi-low-stock');
+    const totalOrdersEl = document.getElementById('kpi-total-orders');
+    const totalRevEl = document.getElementById('kpi-total-revenue');
+
+    const totalProducts = this.catalog.length;
+    const lowOrOut = this.catalog.filter(p => p.stockStatus === 'low' || p.stockStatus === 'out').length;
+    const totalOrders = this.orders.length;
+    const totalRevenue = this.orders.reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
+
+    if (totalProdEl) totalProdEl.textContent = totalProducts;
+    if (lowStockEl) lowStockEl.textContent = lowOrOut;
+    if (totalOrdersEl) totalOrdersEl.textContent = totalOrders;
+    if (totalRevEl) totalRevEl.textContent = `Rp ${totalRevenue.toLocaleString('id-ID')}`;
   }
 
   renderAdminProductTable() {

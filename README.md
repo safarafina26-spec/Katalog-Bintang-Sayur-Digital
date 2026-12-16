@@ -13,6 +13,8 @@ Aplikasi Web Responsif Sistem Informasi Katalog Produk Digital dan Otomasi Pemes
 * `style.css` — Pengaturan gaya kustom, animasi denyut keranjang, mode kontras pasar, dan `@media print` format struk thermal POS 58mm/80mm.
 * `products-data.js` — Master data awal aneka sayuran segar lokal (kentang, daun bawang, seledri, wortel, labu siam, cabai, bawang merah, sayur daun, hingga paket MBG).
 * `app.js` — Logika aplikasi reaktif, penyimpanan persisten `localStorage`, kalkulasi harga grosir/eceran, pembuat teks WhatsApp, papan antrean pekerja (*Kanban*), dan panel admin owner.
+* `assets/brand/` — Aset identitas merek orisinal siap dokumentasi hak cipta:
+  * `logo-icon.svg` (ikon bintang & daun), `logo-full.svg` (logo lengkap), `logo-mono.svg` (monokrom resmi), dan `hero-lapak.jpg` (visual hero penjual sayur & sayuran segar).
 * `assets/wa_qr_bintang_sayur.png` — Kode QR / barcode WhatsApp resmi UMKM Bintang Sayur.
 
 ---

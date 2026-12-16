@@ -5,7 +5,14 @@
 
 ### 1. Desain Visual & Karakteristik Brand
 
-Aplikasi mengusung tema **"Segar, Cepat, dan Ramah Pasar Tradisional"** (*Fresh, Fast & High-Contrast Rural Market*). Antarmuka dirancang khusus untuk kenyamanan membaca di luar ruangan (*outdoor readable*) di bawah pencahayaan terik Pasar Aengnyonok, dengan target sentuhan jari yang mantap (*touch target* >= 48px).
+Aplikasi mengusung konsep **"Modern Digital Vegetable Marketplace"** dengan tema **"Segar, Alami, Premium, dan Profesional"** (*Fresh, Natural, Premium & Rural Market Friendly*). Desain menggabungkan suasana pasar tradisional yang hangat dengan teknologi web modern, dirancang khusus agar nyaman dibaca di luar ruangan (*outdoor readable*) dengan target sentuhan jari minimal 48px (`>= 48px`).
+
+#### 1.1 Aset Logo & Identitas Visual Orisinal (`assets/brand/`)
+Seluruh aset identitas merek dipisahkan dalam direktori `assets/brand/` untuk memudahkan dokumentasi akademik dan pengajuan pencatatan **Hak Cipta**:
+* `assets/brand/logo-icon.svg` — Varian ikon saja (gabungan bentuk bintang keemasan dan daun sayuran hijau segar; dipakai untuk favicon, header, modal, struk thermal, dan standing banner).
+* `assets/brand/logo-full.svg` — Varian logo lengkap horizontal (ikon + tipografi tegas `BINTANG SAYUR` + `DIGITAL MARKETPLACE`).
+* `assets/brand/logo-mono.svg` — Varian monokrom hitam-putih untuk dokumen resmi, cap, dan lampiran hak cipta.
+* `assets/brand/hero-lapak.jpg` — Visual foto promosi realistis penjual sayur berapron hijau dengan aneka komoditas segar di pasar tradisional tertata modern.
 
 ---
 
@@ -13,13 +20,14 @@ Aplikasi mengusung tema **"Segar, Cepat, dan Ramah Pasar Tradisional"** (*Fresh,
 
 | Kategori Warna | Kode HEX | Nama Token Tailwind | Penggunaan Utama |
 | :--- | :--- | :--- | :--- |
-| **Primary Green** | `#16a34a` | `emerald-600` / `green-600` | Header brand, tombol aksi utama, badge status "Tersedia" |
-| **Primary Dark** | `#15803d` | `emerald-700` / `green-700` | State hover, header footer lapak, highlight harga |
-| **Accent Fresh** | `#22c55e` | `green-500` | Floating button WhatsApp, highlight penawaran |
+| **Dark Forest Green** | `#14532d` / `#0f3d21` | `brand-900` / `brand-950` | Header gradasi utama, hero background overlay, teks judul kontras |
+| **Fresh Leaf Green** | `#22c55e` | `brand-500` / `green-500` | Aksen tombol aksi segar, ikon daun, indikator aktif |
+| **Emerald Green** | `#16a34a` / `#15803d` | `brand-600` / `brand-700` | Tombol `+ Keranjang`, tab aktif, highlight harga |
+| **Golden Yellow** | `#eab308` / `#f59e0b` | `gold-500` / `amber-400` | Aksen premium pada bintang logo, CTA utama Hero, badge mitra/keranjang |
+| **Warm White** | `#fafaf7` | `bg-[#fafaf7]` | Latar belakang utama aplikasi (bersih, nyaman di mata) |
 | **Warning / Notice** | `#f59e0b` | `amber-500` | Badge stok menipis, jam penyiapan sayur |
 | **Danger / Out** | `#ef4444` | `red-500` | Badge "Stok Habis", peringatan hapus item |
-| **Surface Light** | `#f8fafc` | `slate-50` | Latar belakang utama aplikasi (eye-friendly) |
-| **Card White** | `#ffffff` | `white` | Latar belakang kartu produk, drawer, dan modal |
+| **Card White** | `#ffffff` | `white` | Latar belakang kartu produk, drawer, KPI card, dan modal |
 | **Text Dark (High)** | `#0f172a` | `slate-900` | Teks judul utama & harga rupiah (kontras tinggi) |
 | **Text Muted** | `#64748b` | `slate-500` | Teks keterangan satuan ukur dan jam ambil |
 

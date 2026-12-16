@@ -189,9 +189,13 @@ Untuk mendukung pekerja lapak dalam menempelkan bon pada tas belanja pelanggan, 
    * Saat `googleSheetsCsvUrl` tersimpan di `INITIAL_SETTINGS` (`products-data.js`), aplikasi otomatis melakukan *client-side fetch* di latar belakang (`autoSyncGoogleSheets()`) setiap kali pelanggan membuka katalog sehingga harga dan stok terbaru langsung tampil di semua perangkat.
    * Web katalog mengurai CSV menggunakan parser RFC-4180 (aman terhadap tanda koma di dalam deskripsi).
    * Jika URL Google Sheets tidak diatur atau gagal diambil, sistem tetap menampilkan master database lokal yang tersimpan di browser (`localStorage.getItem('bintang_sayur_catalog')`).
-2. **Publikasi Master Data 1-Klik (`exportProductsDataJS` & `exportCatalogCSV`):**
+2. **Firebase Realtime Database Cloud Sync (Multi-Perangkat Real-Time):**
+   * `firebaseDatabaseUrl` pada `INITIAL_SETTINGS` (`products-data.js`) menghubungkan aplikasi secara langsung ke Firebase Realtime Database (`https://bintang-sayur-apk-default-rtdb.asia-southeast1.firebasedatabase.app`) melalui REST API (`fetch` + `PUT`).
+   * Saat halaman dibuka (`autoSyncFirebase()`), seluruh perangkat pelanggan otomatis mengambil data `catalog.json`, `settings.json`, dan `orders.json` terbaru dari Firebase.
+   * Setiap kali Owner mengubah harga, stok, menambah/menghapus produk, atau mengubah info lapak di Panel Owner, perubahan otomatis dikirim ke Firebase (`pushCatalogToFirebase`, `pushSettingsToFirebase`), dan setiap checkout pelanggan mengirim pesanan baru ke `orders/${order.id}.json` (`pushOrderToFirebase`).
+3. **Publikasi Master Data 1-Klik (`exportProductsDataJS` & `exportCatalogCSV`):**
    * Karena GitHub Pages bersifat statis (`localStorage` hanya tersimpan di browser perangkat Admin), Panel Owner menyediakan tombol **Unduh `products-data.js`** dan **Unduh CSV Terbaru** untuk mengekspor seluruh harga terbaru dari tabel Admin beserta stempel `CATALOG_DATA_VERSION` baru agar siap diunggah ke GitHub Pages atau diimpor ke Google Sheets.
-3. **Offline-First & Versioned Persistence:**
+4. **Offline-First & Versioned Persistence:**
    * Setiap perubahan harga harian yang dilakukan di panel Owner langsung disimpan ke `localStorage` dan menyinkronkan harga pada keranjang belanja aktif.
    * Penanda versi master (`CATALOG_DATA_VERSION` / `bintang_sayur_catalog_version`) memastikan pembaruan harga bawaan di kode sumber langsung masuk ke perangkat pengunjung lama tanpa menghapus produk kustom atau riwayat pesanan.
    * Keranjang belanja pengguna, profil autentikasi, dan checklist penyiapan pekerja lapak otomatis dipersistensikan di `localStorage`.
