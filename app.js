@@ -367,18 +367,10 @@ class BintangSayurApp {
       this.renderCatalog();
     });
 
-    // Cart Drawer Toggle & Hero Order Now CTA
+    // Cart Drawer Toggle
     document.getElementById('open-cart-btn')?.addEventListener('click', () => this.openCartDrawer());
     document.getElementById('desktop-open-cart-btn')?.addEventListener('click', () => this.openCartDrawer());
     document.getElementById('floating-cart-bar')?.addEventListener('click', () => this.openCartDrawer());
-    document.getElementById('hero-order-now-btn')?.addEventListener('click', () => {
-      if (this.cart.length > 0) {
-        this.openCartDrawer();
-      } else {
-        document.getElementById('product-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        this.showToast('Pilih sayuran segar di katalog untuk mulai memesan!', 'info');
-      }
-    });
     document.getElementById('close-cart-btn')?.addEventListener('click', () => this.closeCartDrawer());
     document.getElementById('cart-backdrop')?.addEventListener('click', () => this.closeCartDrawer());
 
@@ -595,6 +587,7 @@ class BintangSayurApp {
 
     document.getElementById('btn-copy-public-link')?.addEventListener('click', handleCopyPublicLink);
     document.getElementById('btn-copy-hero-link')?.addEventListener('click', handleCopyPublicLink);
+    document.getElementById('btn-copy-hero-icon')?.addEventListener('click', handleCopyPublicLink);
     document.getElementById('btn-copy-modal-web-link')?.addEventListener('click', handleCopyPublicLink);
   }
 
