@@ -38,17 +38,33 @@
   <link rel="icon" type="image/jpeg" href="assets/logo_bintang_sayur.jpg">
   <link rel="apple-touch-icon" href="assets/logo_bintang_sayur.jpg">
   
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="style.css?v=20261216">
+  <link rel="stylesheet" href="style.css?v=20261217">
 </head>
 <body class="bg-[#fafaf7] text-slate-800 antialiased min-h-screen flex flex-col pb-24">
 
   <!-- TOP APP BAR -->
-  <header class="relative overflow-hidden bg-gradient-to-r from-[#0d4423] via-[#136233] to-[#17783e] text-white sticky top-0 z-40 shadow-lg md:rounded-b-3xl">
+  <header class="relative overflow-hidden text-white sticky top-0 z-40 shadow-lg md:rounded-b-[28px]" style="background: linear-gradient(105deg, #05552b 0%, #0a6e38 42%, #138443 72%, #239644 100%);">
     <!-- Subtle Organic Leaf Wave Overlay -->
-    <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none">
-      <path d="M0 120C240 40 480 150 760 70C1040 -10 1240 110 1440 40V160H0V120Z" fill="#4ade80"/>
-      <path d="M0 140C320 70 620 160 940 90C1180 40 1320 120 1440 80V160H0V140Z" fill="#22c55e"/>
+    <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="headerWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#22c55e" stop-opacity="0.35"></stop>
+          <stop offset="60%" stop-color="#4ade80" stop-opacity="0.5"></stop>
+          <stop offset="100%" stop-color="#bef264" stop-opacity="0.65"></stop>
+        </linearGradient>
+        <linearGradient id="headerWaveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#16a34a" stop-opacity="0.4"></stop>
+          <stop offset="100%" stop-color="#84cc16" stop-opacity="0.55"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0 120C240 40 480 150 760 70C1040 -10 1240 110 1440 40V160H0V120Z" fill="url(#headerWaveGrad1)"></path>
+      <path d="M0 140C320 70 620 160 940 90C1180 40 1320 120 1440 80V160H0V140Z" fill="url(#headerWaveGrad2)"></path>
     </svg>
     <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col gap-2">
       
@@ -61,7 +77,7 @@
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h1 id="header-store-name" class="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-white whitespace-nowrap">Bintang Sayur Digital</h1>
+              <h1 id="header-store-name" class="font-display font-extrabold text-base sm:text-lg leading-tight tracking-tight text-white whitespace-nowrap">Bintang Sayur Digital</h1>
               <span id="store-status-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-emerald-800 shrink-0 shadow-sm">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 Lapak Buka
@@ -220,7 +236,7 @@
               <span>Pemesanan Langsung ke WhatsApp Lapak</span>
             </div>
 
-            <h2 class="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight leading-[1.15] text-white">
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight leading-[1.15] text-white">
               Belanja Sayuran Segar Tanpa Perlu<br class="hidden sm:inline" />
               <span class="relative inline-flex items-center gap-2 text-[#fde047] mt-0.5">
                 <span>Antre di Pasar</span>

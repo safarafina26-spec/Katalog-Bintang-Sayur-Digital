@@ -1,0 +1,11 @@
+# Flutter SDK directory in workspace
+flutter/
+bin/
+cache/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
