@@ -6,11 +6,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 :root {
-  --forest-green: #14532d;
-  --primary-green: #16a34a;
-  --primary-dark: #15803d;
-  --accent-green: #22c55e;
-  --golden-accent: #eab308;
+  --forest-green: #08783F;
+  --emerald-green: #07966A;
+  --dark-green: #075C38;
+  --fresh-green: #20B66A;
+  --primary-green: #08783F;
+  --primary-dark: #075C38;
+  --accent-green: #20B66A;
+  --golden-accent: #FFD43B;
   --surface-bg: #fafaf7;
 }
 
