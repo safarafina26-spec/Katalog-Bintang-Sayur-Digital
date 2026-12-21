@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Katalog Bintang Sayur Digital - Pasar Aengnyonok</title>
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -33,25 +34,30 @@
       }
     }
   </script>
-  
+
   <!-- Favicon & App Icons -->
   <link rel="icon" type="image/jpeg" href="assets/logo_bintang_sayur.jpg">
   <link rel="apple-touch-icon" href="assets/logo_bintang_sayur.jpg">
-  
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
 
   <!-- Custom Styles -->
   <link rel="stylesheet" href="style.css?v=20261217">
 </head>
+
 <body class="bg-[#fafaf7] text-slate-800 antialiased min-h-screen flex flex-col pb-24">
 
   <!-- TOP APP BAR -->
-  <header class="relative overflow-hidden text-white sticky top-0 z-40 shadow-lg md:rounded-b-[28px]" style="background: linear-gradient(105deg, #075C38 0%, #08783F 42%, #07966A 74%, #20B66A 100%);">
+  <header class="relative overflow-hidden text-white sticky top-0 z-40 shadow-lg md:rounded-b-[28px]"
+    style="background: linear-gradient(105deg, #05552b 0%, #0a6e38 42%, #138443 72%, #239644 100%);">
     <!-- Subtle Organic Leaf Wave Overlay -->
-    <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none">
+    <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1440 160"
+      preserveAspectRatio="none" fill="none">
       <defs>
         <linearGradient id="headerWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#22c55e" stop-opacity="0.35"></stop>
@@ -67,29 +73,36 @@
       <path d="M0 140C320 70 620 160 940 90C1180 40 1320 120 1440 80V160H0V140Z" fill="url(#headerWaveGrad2)"></path>
     </svg>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-2.5">
-      
+
       <!-- Tier 1: Brand & Top Actions (Desktop & Mobile) -->
       <div class="flex items-center justify-between gap-3 w-full">
         <!-- Brand Info -->
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div class="w-12 h-12 sm:w-[58px] sm:h-[58px] rounded-2xl bg-white p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0">
-            <img src="assets/logo_bintang_sayur.jpg" alt="Logo Resmi Bintang Sayur" class="w-full h-full object-contain">
+          <div
+            class="w-12 h-12 sm:w-[58px] sm:h-[58px] rounded-2xl bg-white p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0">
+            <img src="assets/logo_bintang_sayur.jpg" alt="Logo Resmi Bintang Sayur"
+              class="w-full h-full object-contain">
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h1 id="header-store-name" class="font-display font-extrabold text-base sm:text-xl leading-tight tracking-tight text-white whitespace-nowrap">Bintang Sayur Digital</h1>
-              <span id="store-status-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-emerald-800 shrink-0 shadow-sm">
+              <h1 id="header-store-name"
+                class="font-display font-extrabold text-base sm:text-xl leading-tight tracking-tight text-white whitespace-nowrap">
+                Bintang Sayur Digital</h1>
+              <span id="store-status-badge"
+                class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-emerald-800 shrink-0 shadow-sm">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 Lapak Buka
               </span>
             </div>
             <p class="text-[11px] sm:text-xs text-emerald-100/95 flex items-center gap-1.5 truncate mt-0.5">
-              <span class="inline-block sm:hidden w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
+              <span
+                class="inline-block sm:hidden w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
               <span id="header-store-location">Pasar Aengnyonok, Palengaan</span>
               <span class="opacity-50 hidden sm:inline">|</span>
               <span id="header-store-hours" class="hidden sm:inline">Buka Subuh: 04.30 - 11.00 WIB</span>
               <span class="opacity-50 hidden md:inline">|</span>
-              <span id="header-wa-display" class="hidden md:inline font-mono text-emerald-100">WA: +6287797874750 (H. Khozairy)</span>
+              <span id="header-wa-display" class="hidden md:inline font-mono text-emerald-100">WA: +6287797874750 (H.
+                Khozairy)</span>
             </p>
           </div>
         </div>
@@ -97,42 +110,84 @@
         <!-- Desktop Quick Actions -->
         <div class="hidden md:flex items-center gap-2 shrink-0">
           <div id="desktop-auth-container" class="flex items-center gap-1.5">
-            <button 
-              id="desktop-login-btn"
-              type="button" 
-              class="px-3.5 py-2 rounded-xl bg-black/20 hover:bg-black/30 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition-all shadow-sm"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+            <button id="desktop-login-btn" type="button"
+              class="px-3.5 py-2 rounded-xl bg-black/20 hover:bg-black/30 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition-all shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                <polyline points="10 17 15 12 10 7" />
+                <line x1="15" x2="3" y1="12" y2="12" />
+              </svg>
               <span>Masuk / Login</span>
             </button>
           </div>
 
-          <button id="btn-copy-public-link" class="px-3.5 py-2 rounded-xl bg-[#20B66A] hover:bg-[#1aa35e] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm border border-emerald-300/30 transition-all active:scale-95 shrink-0" title="Salin Link Web Publik untuk Dibagikan ke Pelanggan">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+          <button id="btn-copy-public-link"
+            class="px-3.5 py-2 rounded-xl bg-[#20B66A] hover:bg-[#1aa35e] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm border border-emerald-300/30 transition-all active:scale-95 shrink-0"
+            title="Salin Link Web Publik untuk Dibagikan ke Pelanggan">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+              <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+            </svg>
             <span>Bagikan Link Web</span>
           </button>
 
-          <button id="btn-open-qr-modal" class="px-3.5 py-2 rounded-xl bg-black/20 hover:bg-black/30 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition-all active:scale-95 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+          <button id="btn-open-qr-modal"
+            class="px-3.5 py-2 rounded-xl bg-black/20 hover:bg-black/30 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition-all active:scale-95 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="5" height="5" x="3" y="3" rx="1" />
+              <rect width="5" height="5" x="16" y="3" rx="1" />
+              <rect width="5" height="5" x="3" y="16" rx="1" />
+              <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+              <path d="M21 21v.01" />
+              <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+              <path d="M3 12h.01" />
+              <path d="M12 3h.01" />
+              <path d="M12 16v.01" />
+              <path d="M16 12h1" />
+              <path d="M21 12v.01" />
+              <path d="M12 21v-1" />
+            </svg>
             <span>QR Lapak</span>
           </button>
 
-          <button id="desktop-open-cart-btn" type="button" class="relative px-3.5 py-2 rounded-xl bg-black/20 hover:bg-black/30 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 shadow-sm transition-all active:scale-95 shrink-0" title="Buka Keranjang Belanja">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <button id="desktop-open-cart-btn" type="button"
+            class="relative px-3.5 py-2 rounded-xl bg-black/20 hover:bg-black/30 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 shadow-sm transition-all active:scale-95 shrink-0"
+            title="Buka Keranjang Belanja">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+            </svg>
             <span>Keranjang</span>
-            <span id="desktop-cart-badge" class="hidden bg-amber-400 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">0</span>
+            <span id="desktop-cart-badge"
+              class="hidden bg-amber-400 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">0</span>
           </button>
         </div>
 
         <!-- Mobile Quick Actions -->
         <div class="flex items-center gap-1.5 md:hidden shrink-0 pl-1">
-          <button id="mobile-auth-btn" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs font-bold flex items-center gap-1 shadow-sm border border-white/20 transition-all shrink-0">
+          <button id="mobile-auth-btn"
+            class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs font-bold flex items-center gap-1 shadow-sm border border-white/20 transition-all shrink-0">
             <span id="mobile-auth-icon">🔑</span>
             <span id="mobile-auth-label">Masuk</span>
           </button>
-          <button id="open-cart-btn" class="relative p-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 shadow-sm transition-all shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-            <span id="header-cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-brand-950 text-amber-300 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow border border-amber-400">
+          <button id="open-cart-btn"
+            class="relative p-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 shadow-sm transition-all shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+            </svg>
+            <span id="header-cart-badge"
+              class="hidden absolute -top-1.5 -right-1.5 bg-brand-950 text-amber-300 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow border border-amber-400">
               0
             </span>
           </button>
@@ -142,17 +197,36 @@
       <!-- Tier 2: Navigation Tabs Bar -->
       <div class="flex items-center justify-between gap-2 pt-1 w-full">
         <nav class="grid grid-cols-3 sm:flex sm:items-center gap-1.5 text-xs font-semibold w-full sm:w-auto">
-          <button id="nav-catalog-btn" class="py-1.5 px-4 rounded-full bg-[#20B66A] text-white shadow-sm transition-all flex items-center justify-center gap-1.5 text-center font-bold">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <button id="nav-catalog-btn"
+            class="py-1.5 px-4 rounded-full bg-[#20B66A] text-white shadow-sm transition-all flex items-center justify-center gap-1.5 text-center font-bold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
             <span>Katalog</span>
           </button>
-          <button id="nav-orders-btn" class="py-1.5 px-4 rounded-full text-brand-100 hover:bg-brand-700/50 transition-all flex items-center justify-center gap-1.5 text-center font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <button id="nav-orders-btn"
+            class="py-1.5 px-4 rounded-full text-brand-100 hover:bg-brand-700/50 transition-all flex items-center justify-center gap-1.5 text-center font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="m3.3 7 8.7 5 8.7-5" />
+              <path d="M12 22V12" />
+            </svg>
             <span class="hidden sm:inline">Antrean Pekerja</span>
             <span class="inline sm:hidden">Antrean</span>
           </button>
-          <button id="nav-admin-btn" class="py-1.5 px-4 rounded-full text-brand-100 hover:bg-brand-700/50 transition-all flex items-center justify-center gap-1.5 text-center font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <button id="nav-admin-btn"
+            class="py-1.5 px-4 rounded-full text-brand-100 hover:bg-brand-700/50 transition-all flex items-center justify-center gap-1.5 text-center font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
             <span class="hidden sm:inline">Panel Owner</span>
             <span class="inline sm:hidden">Owner</span>
           </button>
@@ -174,75 +248,157 @@
     <!-- VIEW 1: KATALOG BELANJA PELANGGAN -->
     <!-- ======================================================== -->
     <section id="view-catalog" class="space-y-6">
-      
+
       <!-- LOGGED IN USER STATUS STRIP -->
-      <div id="user-status-strip" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div id="user-status-strip"
+        class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-inner" id="user-status-avatar">
+          <div
+            class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-inner"
+            id="user-status-avatar">
             👤
           </div>
           <div>
             <div class="flex items-center gap-2">
               <span id="user-status-name" class="font-bold text-slate-800 text-sm">Nama Pengguna</span>
-              <span id="user-status-role-badge" class="bg-emerald-200 text-emerald-900 text-[10px] font-bold px-2 py-0.5 rounded-full">Pelanggan</span>
+              <span id="user-status-role-badge"
+                class="bg-emerald-200 text-emerald-900 text-[10px] font-bold px-2 py-0.5 rounded-full">Pelanggan</span>
             </div>
             <p id="user-status-desc" class="text-xs text-slate-500">Mode pemesanan otomatis aktif</p>
           </div>
         </div>
         <div class="flex items-center gap-2 self-end sm:self-auto">
-          <button id="btn-view-my-orders" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 touch-target">
+          <button id="btn-view-my-orders"
+            class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 touch-target">
             <span>📋</span>
             <span>Riwayat Belanja</span>
           </button>
-          <button id="btn-user-logout" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 text-xs font-semibold transition-all touch-target">
+          <button id="btn-user-logout"
+            class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 text-xs font-semibold transition-all touch-target">
             <span>🚪 Keluar</span>
           </button>
         </div>
       </div>
 
       <!-- HERO BANNER -->
-      <section class="relative rounded-[28px] overflow-hidden shadow-xl border border-emerald-900/10 text-white min-h-[348px] flex items-center" style="background: linear-gradient(105deg, #054d27 0%, #075c2e 30%, #107639 48%, #2e8e30 62%, #0b5d2f 100%);">
-        <!-- Right-side Bright Realistic Seller & Fresh Vegetables Photo -->
-        <div class="absolute inset-y-0 right-0 w-full md:w-[66%] overflow-hidden pointer-events-none" style="-webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.22) 14%, rgba(0,0,0,0.75) 28%, #000 44%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.22) 14%, rgba(0,0,0,0.75) 28%, #000 44%);">
-          <img 
-            src="assets/brand/hero-lapak.jpg?v=20261218" 
-            alt="Penjual Bintang Sayur melayani pelanggan dengan sayuran segar" 
-            class="w-full h-full object-cover object-[42%_center] opacity-30 md:opacity-100"
-          />
-          <!-- Smooth Green Feather ONLY at Left Edge of Photo -->
-          <div class="hidden md:block absolute inset-y-0 left-0 w-36 bg-gradient-to-r from-[#07966A] via-[#08783F]/80 to-transparent"></div>
-          <div class="md:hidden absolute inset-0 bg-gradient-to-r from-[#075C38]/95 via-[#08783F]/85 to-[#07966A]/70"></div>
+      <section
+        class="relative rounded-[28px] overflow-hidden shadow-xl border border-emerald-900/10 text-white min-h-[348px] flex items-center"
+        style="background: linear-gradient(105deg, #054d27 0%, #075c2e 30%, #107639 48%, #2e8e30 62%, #0b5d2f 100%);">
+        <!-- Right-side Bright Realistic Seller & Fresh Vegetables Photo (Scaled to Fit, Never Zoomed) -->
+        <div
+          class="absolute inset-y-0 right-0 w-full md:w-[50%] overflow-hidden pointer-events-none flex items-end md:items-center justify-end">
+          <img src="assets/brand/hero_lapak_seller.jpg?v=20261222"
+            alt="Penjual Bintang Sayur melayani pelanggan dengan sayuran segar"
+            class="h-[240px] sm:h-[290px] md:h-full w-auto max-w-full object-contain object-right-bottom md:object-right opacity-30 md:opacity-100"
+            style="-webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.28) 16%, rgba(0,0,0,0.82) 32%, #000 48%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.28) 16%, rgba(0,0,0,0.82) 32%, #000 48%);" />
         </div>
 
-        <!-- Left Rich Forest-to-Emerald Green Backdrop -->
-        <div class="hidden md:block absolute inset-y-0 left-0 w-[47%] bg-gradient-to-r from-[#075C38] via-[#08783F] to-[#07966A] pointer-events-none"></div>
+        <!-- Exact Sweeping Curved S-Wave Emerald-to-Lime Gradient Overlay (Desktop) -->
+        <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 360"
+          preserveAspectRatio="none" fill="none">
+          <defs>
+            <linearGradient id="heroCurveMain" x1="0%" y1="40%" x2="100%" y2="60%">
+              <stop offset="0%" stop-color="#054d27"></stop>
+              <stop offset="48%" stop-color="#065a2d"></stop>
+              <stop offset="74%" stop-color="#0d7438"></stop>
+              <stop offset="90%" stop-color="#228e36" stop-opacity="0.9"></stop>
+              <stop offset="97%" stop-color="#4ca62a" stop-opacity="0.55"></stop>
+              <stop offset="100%" stop-color="#84cc16" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="heroCurveAura" x1="45%" y1="10%" x2="100%" y2="90%">
+              <stop offset="0%" stop-color="#22c55e" stop-opacity="0.22"></stop>
+              <stop offset="50%" stop-color="#84cc16" stop-opacity="0.45"></stop>
+              <stop offset="82%" stop-color="#a3e635" stop-opacity="0.38"></stop>
+              <stop offset="100%" stop-color="#bef264" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="heroCurveTopLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#bef264" stop-opacity="0.52"></stop>
+              <stop offset="65%" stop-color="#84cc16" stop-opacity="0.32"></stop>
+              <stop offset="100%" stop-color="#22c55e" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="heroCurveBottomGlow" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4d9e2a" stop-opacity="0.68"></stop>
+              <stop offset="50%" stop-color="#84cc16" stop-opacity="0.48"></stop>
+              <stop offset="82%" stop-color="#bef264" stop-opacity="0.25"></stop>
+              <stop offset="100%" stop-color="#bef264" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="heroCornerOuter" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.45"></stop>
+              <stop offset="45%" stop-color="#bef264" stop-opacity="0.62"></stop>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0.32"></stop>
+            </linearGradient>
+            <linearGradient id="heroCornerInner" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#16a34a" stop-opacity="0.9"></stop>
+              <stop offset="100%" stop-color="#054e27" stop-opacity="0.95"></stop>
+            </linearGradient>
+            <linearGradient id="heroRightTopLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.38"></stop>
+              <stop offset="45%" stop-color="#bef264" stop-opacity="0.48"></stop>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="heroRightVignette" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#84cc16" stop-opacity="0"></stop>
+              <stop offset="55%" stop-color="#a3e635" stop-opacity="0.28"></stop>
+              <stop offset="100%" stop-color="#4d9e2a" stop-opacity="0.52"></stop>
+            </linearGradient>
+            <radialGradient id="heroRightSunGlow" cx="95%" cy="55%" r="32%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.36"></stop>
+              <stop offset="50%" stop-color="#bef264" stop-opacity="0.22"></stop>
+              <stop offset="100%" stop-color="#84cc16" stop-opacity="0"></stop>
+            </radialGradient>
+            <filter id="softFeather" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="12"></feGaussianBlur>
+            </filter>
+            <filter id="gentleEdge" x="-6%" y="-6%" width="112%" height="112%">
+              <feGaussianBlur stdDeviation="5"></feGaussianBlur>
+            </filter>
+          </defs>
+          <path d="M0 0 H632 C588 74 584 136 644 198 C706 260 734 312 764 360 H0 Z" fill="url(#heroCurveAura)"
+            filter="url(#softFeather)"></path>
+          <path d="M0 0 H584 C538 72 536 134 596 194 C656 254 684 310 714 360 H0 Z" fill="url(#heroCurveMain)"
+            filter="url(#gentleEdge)"></path>
+          <path d="M554 0 C538 56 562 110 622 142 C638 80 620 26 582 0 Z" fill="url(#heroCurveTopLeaf)"
+            filter="url(#gentleEdge)"></path>
+          <path d="M475 360 C545 282 628 248 738 268 C702 308 714 338 768 360 Z" fill="url(#heroCurveBottomGlow)"
+            filter="url(#softFeather)"></path>
+          <rect x="820" y="0" width="380" height="360" fill="url(#heroRightSunGlow)"></rect>
+          <rect x="1040" y="0" width="160" height="360" fill="url(#heroRightVignette)"></rect>
+          <path d="M1070 0 C1122 40 1168 94 1200 162 V0 Z" fill="url(#heroRightTopLeaf)" filter="url(#gentleEdge)">
+          </path>
+          <path d="M1012 360 C1064 298 1128 252 1200 228 V360 Z" fill="url(#heroCornerOuter)" filter="url(#gentleEdge)">
+          </path>
+          <path d="M1072 360 C1112 316 1156 286 1200 272 V360 Z" fill="url(#heroCornerInner)"></path>
+        </svg>
 
-        <!-- Organic Curved Seam & Translucent Leaf Accents -->
-        <svg class="hidden md:block absolute left-[41.5%] -top-2 h-[105%] w-24 text-[#20B66A]/45 pointer-events-none" viewBox="0 0 100 320" preserveAspectRatio="none" fill="currentColor">
-          <path d="M0 0C42 48 62 115 36 190C18 242 48 290 92 320H0V0Z"/>
-        </svg>
-        <svg class="hidden md:block absolute left-[43.5%] top-3 h-20 w-20 text-[#20B66A]/55 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
-          <path d="M12 88C10 42 44 10 90 12C74 44 72 70 86 90C58 96 24 96 12 88Z"/>
-        </svg>
-        <svg class="hidden md:block absolute left-[50%] -bottom-4 h-20 w-24 text-[#20B66A]/45 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
-          <path d="M8 92C22 48 56 22 94 24C80 56 68 78 44 96C26 98 14 96 8 92Z"/>
-        </svg>
+        <!-- Mobile Gradient Overlay -->
+        <div
+          class="md:hidden absolute inset-0 bg-gradient-to-r from-[#054d27]/95 via-[#0b7137]/85 to-[#65a30d]/60 pointer-events-none">
+        </div>
 
-        <div class="relative z-10 w-full p-6 sm:p-8 md:px-9 md:py-7 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div
+          class="relative z-10 w-full p-6 sm:p-8 md:px-9 md:py-7 flex flex-col md:flex-row items-center justify-between gap-6">
           <!-- Left Content -->
           <div class="w-full md:max-w-[52%] space-y-3.5">
-            <div class="inline-flex items-center gap-2 bg-white/15 border border-white/15 px-3.5 py-1 rounded-full text-[10.5px] font-bold tracking-wide uppercase text-emerald-50 shadow-sm">
-              <span>📢</span>
+            <div
+              class="inline-flex items-center gap-2 bg-white/15 border border-white/15 px-3.5 py-1 rounded-full text-[10.5px] font-bold tracking-wide uppercase text-emerald-50 shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="#fde047"
+                stroke="#fde047" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 11 18-5v12L3 14v-3z"></path>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+              </svg>
               <span>Pemesanan Langsung ke WhatsApp Lapak</span>
             </div>
 
-            <h2 class="font-display text-2xl sm:text-[26px] lg:text-[29px] xl:text-[30px] font-extrabold tracking-[-0.02em] leading-[1.16] text-white">
+            <h2
+              class="font-display text-2xl sm:text-[26px] lg:text-[29px] xl:text-[30px] font-extrabold tracking-[-0.02em] leading-[1.16] text-white">
               Belanja Sayuran Segar Tanpa Perlu<br class="hidden sm:inline" />
-              <span class="relative inline-flex items-center gap-2 text-[#FFD43B] mt-0.5">
-                <span>Antre di Pasar</span>
-                <svg class="hidden sm:inline-block w-24 h-3 text-[#FFD43B] shrink-0" viewBox="0 0 120 14" fill="none">
-                  <path d="M2 10C34 4 76 3 118 6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-                  <path d="M10 12.5C42 8.5 76 7.5 104 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+              <span class="inline-flex items-center gap-2 mt-0.5">
+                <span class="text-[#fde047]">Antre di Pasar</span>
+                <svg class="w-[72px] h-3 text-[#facc15] shrink-0 -rotate-3 origin-left translate-y-0.5"
+                  viewBox="0 0 96 14" fill="none" preserveAspectRatio="none">
+                  <path d="M2 10C28 4 60 2 94 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"></path>
+                  <path d="M16 12C42 7.5 68 6.5 88 7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+                    opacity="0.82"></path>
                 </svg>
               </span>
             </h2>
@@ -253,79 +409,122 @@
 
             <!-- 4 Compact Value Pills (Single Row on Desktop) -->
             <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5 text-[10.5px] pt-0.5">
-              <span class="bg-black/20 backdrop-blur-sm border border-white/10 px-2.5 py-1 rounded-full font-medium flex items-center gap-1 whitespace-nowrap">
-                <span>🥬</span> Sayuran Segar &amp; Berkualitas
+              <span
+                class="bg-[#0d733c]/65 border border-white/20 px-2.5 py-1 rounded-full font-medium flex items-center gap-1 whitespace-nowrap shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="#4ade80">
+                  <path
+                    d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z">
+                  </path>
+                </svg>
+                Sayuran Segar &amp; Berkualitas
               </span>
-              <span class="bg-black/20 backdrop-blur-sm border border-white/10 px-2.5 py-1 rounded-full font-medium flex items-center gap-1 whitespace-nowrap">
-                <span>🛡️</span> Transaksi Aman &amp; Mudah
+              <span
+                class="bg-[#0d733c]/65 border border-white/20 px-2.5 py-1 rounded-full font-medium flex items-center gap-1 whitespace-nowrap shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="#4ade80">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4" stroke="#05522a" stroke-width="2.2" fill="none" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+                Transaksi Aman &amp; Mudah
               </span>
-              <span class="bg-black/20 backdrop-blur-sm border border-white/10 px-2.5 py-1 rounded-full font-medium flex items-center gap-1 whitespace-nowrap">
-                <span>🏷️</span> Harga Bersaing
+              <span
+                class="bg-[#0d733c]/65 border border-white/20 px-2.5 py-1 rounded-full font-medium flex items-center gap-1 whitespace-nowrap shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="#fde047">
+                  <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path>
+                  <circle cx="7" cy="7" r="1.5" fill="#05522a"></circle>
+                </svg>
+                Harga Bersaing
               </span>
-              <span class="bg-black/20 backdrop-blur-sm border border-white/10 px-2.5 py-1 rounded-full font-medium flex items-center gap-1 whitespace-nowrap">
-                <span>🚚</span> Pengantaran Cepat
+              <span
+                class="bg-[#0d733c]/65 border border-white/20 px-2.5 py-1 rounded-full font-medium flex items-center gap-1 whitespace-nowrap shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                  stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18.5" cy="17.5" r="3.5"></circle>
+                  <circle cx="5.5" cy="17.5" r="3.5"></circle>
+                  <circle cx="15" cy="5" r="1"></circle>
+                  <path d="M12 17.5V14l-3-3 4-3 2 3h2"></path>
+                </svg>
+                Pengantaran Cepat
               </span>
             </div>
 
             <!-- Public Link Box + Separate White CTA Pill -->
             <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <div class="flex items-center justify-between gap-2 bg-[#064523]/75 border border-white/20 px-3.5 py-1.5 rounded-full min-w-0 flex-1 max-w-[360px]">
+              <div
+                class="flex items-center justify-between gap-2 bg-[#064523]/75 border border-white/20 px-3.5 py-1.5 rounded-full min-w-0 flex-1 max-w-[360px]">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0 text-sm">🌐</div>
+                  <div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="2" x2="22" y1="12" y2="12"></line>
+                      <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                      </path>
+                    </svg>
+                  </div>
                   <div class="min-w-0">
-                    <span class="font-bold text-white block text-[10px] leading-tight">Tautan Web Publik (Bisa Diakses Semua Orang):</span>
-                    <a href="https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/" target="_blank" class="text-emerald-200 hover:text-white underline font-mono text-[10px] truncate block">
+                    <span class="font-bold text-white block text-[10px] leading-tight truncate">Tautan Web Publik (Bisa
+                      Diakses Semua Orang):</span>
+                    <a href="https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/" target="_blank"
+                      class="text-[#a7f3d0] hover:text-white underline font-mono text-[10px] truncate block">
                       https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/
                     </a>
                   </div>
                 </div>
-                <button id="btn-copy-hero-icon" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 text-white text-xs shrink-0 transition-all" title="Salin Tautan">
-                  📋
+                <button id="btn-copy-hero-icon" type="button"
+                  class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-white shrink-0 flex items-center justify-center transition-colors"
+                  title="Salin Tautan">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
                 </button>
               </div>
 
-              <button id="btn-copy-hero-link" type="button" class="px-5 py-2.5 rounded-full bg-white hover:bg-emerald-50 active:scale-95 text-slate-900 font-extrabold text-[11.5px] shadow-lg flex items-center justify-center gap-1.5 shrink-0 min-h-[42px]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+              <button id="btn-copy-hero-link" type="button"
+                class="px-5 py-2.5 rounded-full bg-white hover:bg-emerald-50 active:scale-95 text-slate-900 font-extrabold text-[11.5px] shadow-lg flex items-center justify-center gap-1.5 shrink-0 min-h-[42px]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                  stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" x2="21" y1="14" y2="3"></line>
+                </svg>
                 <span>Buka Link untuk Pelanggan</span>
               </button>
-            </div>
-          </div>
-
-          <!-- Right Brand Card (Original Logo Kept Intact) -->
-          <div class="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col items-center justify-center bg-white rounded-[24px] p-4 shadow-2xl border border-white shrink-0 w-[230px] text-center">
-            <div class="w-28 h-28 rounded-2xl bg-white p-1 flex items-center justify-center overflow-hidden">
-              <img src="assets/logo_bintang_sayur.jpg" alt="Logo Resmi Bintang Sayur" class="w-full h-full object-contain">
-            </div>
-            <div class="w-full border-t border-slate-100 mt-2 pt-2">
-              <span class="text-xs font-extrabold text-[#075C38] tracking-wider block">BINTANG SAYUR</span>
-              <span class="text-[10px] font-medium italic text-[#08783F] block">"Segar untuk Semua"</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- CUSTOMER SEGMENT MODE SWITCHER -->
-      <div id="catalog-controls" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div id="catalog-controls"
+        class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Pilih Tipe Pelanggan & Skema Harga:</span>
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Pilih Tipe Pelanggan & Skema
+            Harga:</span>
           <span class="text-xs text-slate-600">Pilih mitra untuk mendapatkan harga grosir khusus volume besar.</span>
         </div>
         <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl self-start sm:self-auto text-xs font-semibold">
           <label class="cursor-pointer">
             <input type="radio" name="clientTypeToggle" value="eceran" checked class="hidden peer">
-            <span class="px-3 py-2 rounded-lg inline-flex items-center gap-1.5 peer-checked:bg-white peer-checked:text-brand-700 peer-checked:shadow-sm transition-all text-slate-600 touch-target">
+            <span
+              class="px-3 py-2 rounded-lg inline-flex items-center gap-1.5 peer-checked:bg-white peer-checked:text-brand-700 peer-checked:shadow-sm transition-all text-slate-600 touch-target">
               🛒 Eceran Pasar
             </span>
           </label>
           <label class="cursor-pointer">
             <input type="radio" name="clientTypeToggle" value="sales" class="hidden peer">
-            <span class="px-3 py-2 rounded-lg inline-flex items-center gap-1.5 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:shadow-sm transition-all text-slate-600 touch-target">
+            <span
+              class="px-3 py-2 rounded-lg inline-flex items-center gap-1.5 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:shadow-sm transition-all text-slate-600 touch-target">
               🚛 Mitra Sales Keliling
             </span>
           </label>
           <label class="cursor-pointer">
             <input type="radio" name="clientTypeToggle" value="mbg" class="hidden peer">
-            <span class="px-3 py-2 rounded-lg inline-flex items-center gap-1.5 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:shadow-sm transition-all text-slate-600 touch-target">
+            <span
+              class="px-3 py-2 rounded-lg inline-flex items-center gap-1.5 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:shadow-sm transition-all text-slate-600 touch-target">
               🥣 Dapur MBG
             </span>
           </label>
@@ -340,39 +539,43 @@
             <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
               🔍
             </span>
-            <input 
-              type="text" 
-              id="search-input"
-              placeholder="Cari kentang, wortel, cabai rawit, seledri..." 
-              class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 shadow-sm"
-            />
-            <button id="reset-search-btn" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-xs">
+            <input type="text" id="search-input" placeholder="Cari kentang, wortel, cabai rawit, seledri..."
+              class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 shadow-sm" />
+            <button id="reset-search-btn"
+              class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-xs">
               ✕
             </button>
           </div>
 
           <!-- Stock Availability Filter -->
-          <select id="stock-filter-select" class="px-3 py-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <select id="stock-filter-select"
+            class="px-3 py-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
             <option value="all">Semua Ketersediaan</option>
             <option value="ready_only">Hanya Stok Tersedia</option>
           </select>
         </div>
 
         <!-- Category Pills (Horizontal Scroll) -->
-        <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-2 pt-1 no-scrollbar w-full scroll-smooth">
-          <button type="button" data-category="all" class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all duration-200 bg-emerald-600 text-white shadow-md">
+        <div id="category-pills-container"
+          class="flex items-center gap-2 overflow-x-auto pb-2 pt-1 no-scrollbar w-full scroll-smooth">
+          <button type="button" data-category="all"
+            class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all duration-200 bg-emerald-600 text-white shadow-md">
             <span>Semua Sayur</span>
           </button>
-          <button type="button" data-category="daun" class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
+          <button type="button" data-category="daun"
+            class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
             <span>Sayur Daun</span>
           </button>
-          <button type="button" data-category="umbi-buah" class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
+          <button type="button" data-category="umbi-buah"
+            class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
             <span>Umbi & Buah</span>
           </button>
-          <button type="button" data-category="bumbu" class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
+          <button type="button" data-category="bumbu"
+            class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
             <span>Bumbu Dapur</span>
           </button>
-          <button type="button" data-category="paket-mbg" class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
+          <button type="button" data-category="paket-mbg"
+            class="category-pill-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-sm">
             <span>Paket MBG & Grosir</span>
           </button>
         </div>
@@ -382,7 +585,8 @@
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium">
         <span id="catalog-product-count">Memuat sayuran...</span>
         <div class="flex items-center gap-2">
-          <span id="catalog-sync-badge" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+          <span id="catalog-sync-badge"
+            class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
             🟢 Harga Sinkron Live
           </span>
           <span>Harga diperbarui setiap subuh</span>
@@ -395,7 +599,8 @@
       </div>
 
       <!-- Empty state -->
-      <div id="catalog-empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-200">
+      <div id="catalog-empty-state"
+        class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-200">
         <div class="text-4xl mb-2">🥬</div>
         <h3 class="font-bold text-slate-700 text-base">Sayuran Tidak Ditemukan</h3>
         <p class="text-xs text-slate-500 mt-1">Coba gunakan kata kunci lain atau pilih kategori "Semua Sayuran".</p>
@@ -407,15 +612,18 @@
     <!-- VIEW 2: ANTREAN PEKERJA LAPAK & PACKING -->
     <!-- ======================================================== -->
     <section id="view-orders" class="hidden space-y-6">
-      
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+
+      <div
+        class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Logistik & Penimbangan</span>
           <h2 class="text-xl font-extrabold text-slate-800">Antrean Pesanan Masuk (Meja Packing)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Daftar pesanan WhatsApp pelanggan untuk ditimbang, dikemas, dan disiapkan struknya.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Daftar pesanan WhatsApp pelanggan untuk ditimbang, dikemas, dan
+            disiapkan struknya.</p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="window.bintangSayurApp.renderOrdersUI()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 touch-target">
+          <button onclick="window.bintangSayurApp.renderOrdersUI()"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 touch-target">
             🔄 Refresh Antrean
           </button>
         </div>
@@ -423,14 +631,15 @@
 
       <!-- Kanban Pipeline Columns -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
-        
+
         <!-- Column 1: Menunggu Packing -->
         <div class="bg-slate-100/80 rounded-2xl p-3 border border-slate-200 flex flex-col gap-3">
           <div class="flex items-center justify-between pb-2 border-b border-slate-200">
             <span class="font-bold text-xs text-slate-700 flex items-center gap-1.5">
               <span>⏳</span> Menunggu Packing
             </span>
-            <span id="count-pending" class="bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+            <span id="count-pending"
+              class="bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
           </div>
           <div id="orders-column-pending" class="space-y-3">
             <!-- Dynamic order cards -->
@@ -443,7 +652,8 @@
             <span class="font-bold text-xs text-slate-700 flex items-center gap-1.5">
               <span>📦</span> Sedang Dikemas
             </span>
-            <span id="count-packing" class="bg-blue-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+            <span id="count-packing"
+              class="bg-blue-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
           </div>
           <div id="orders-column-packing" class="space-y-3">
             <!-- Dynamic order cards -->
@@ -456,7 +666,8 @@
             <span class="font-bold text-xs text-slate-700 flex items-center gap-1.5">
               <span>🥕</span> Siap di Fast Lane
             </span>
-            <span id="count-ready" class="bg-emerald-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+            <span id="count-ready"
+              class="bg-emerald-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
           </div>
           <div id="orders-column-ready" class="space-y-3">
             <!-- Dynamic order cards -->
@@ -469,7 +680,8 @@
             <span class="font-bold text-xs text-slate-700 flex items-center gap-1.5">
               <span>✅</span> Selesai & Lunas
             </span>
-            <span id="count-completed" class="bg-slate-700 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+            <span id="count-completed"
+              class="bg-slate-700 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
           </div>
           <div id="orders-column-completed" class="space-y-3">
             <!-- Dynamic order cards -->
@@ -484,25 +696,32 @@
     <!-- VIEW 3: PANEL ADMIN & OWNER CMS -->
     <!-- ======================================================== -->
     <section id="view-admin" class="hidden space-y-6">
-      
+
       <!-- Admin Top Card -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div
+        class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Owner Portal</span>
           <h2 class="text-xl font-extrabold text-slate-800">Manajemen Harga Subuh & Ketersediaan Stok</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Edit harga eceran dan grosir langsung di tabel bawah ini sebelum lapak ramai.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Edit harga eceran dan grosir langsung di tabel bawah ini sebelum
+            lapak ramai.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-add-product" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm touch-target">
+          <button id="btn-add-product"
+            class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm touch-target">
             <span>+ Tambah Sayuran Baru</span>
           </button>
-          <button id="btn-export-products-js" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm touch-target" title="Unduh file products-data.js berisi seluruh harga terbaru untuk diunggah ke GitHub agar semua pelanggan melihat harga yang sama">
+          <button id="btn-export-products-js"
+            class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm touch-target"
+            title="Unduh file products-data.js berisi seluruh harga terbaru untuk diunggah ke GitHub agar semua pelanggan melihat harga yang sama">
             <span>🚀 Unduh products-data.js</span>
           </button>
-          <button id="btn-export-json" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 touch-target">
+          <button id="btn-export-json"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 touch-target">
             <span>💾 Ekspor Backup</span>
           </button>
-          <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer touch-target">
+          <label
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer touch-target">
             <span>📂 Impor Backup</span>
             <input type="file" id="import-json-input" accept=".json" class="hidden">
           </label>
@@ -515,7 +734,8 @@
           <span class="text-[11px] font-semibold text-slate-500 block">Total Komoditas</span>
           <div class="flex items-baseline justify-between mt-1">
             <span id="kpi-total-products" class="text-2xl font-extrabold text-brand-900 tabular-nums">0</span>
-            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Sayuran</span>
+            <span
+              class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Sayuran</span>
           </div>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
@@ -541,18 +761,23 @@
       </div>
 
       <!-- Multi-Device Publish Info Banner -->
-      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+      <div
+        class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
         <div class="space-y-1 text-amber-950">
           <div class="font-extrabold flex items-center gap-1.5 text-sm">
             <span>🌐</span>
             <span>Cara Agar Perubahan Harga Dilihat Semua Pelanggan (HP Lain)</span>
           </div>
           <p class="text-amber-900 leading-relaxed">
-            Perubahan di tabel langsung tersimpan di perangkat ini. Agar semua pelanggan di HP lain otomatis melihat harga terbaru:
-            <strong>(1)</strong> Klik <strong>🚀 Unduh products-data.js</strong> lalu unggah ke repositori GitHub Anda, <strong>atau (2)</strong> isi <strong>URL Google Sheets CSV</strong> di bawah (otomatis disinkronkan setiap pelanggan membuka katalog).
+            Perubahan di tabel langsung tersimpan di perangkat ini. Agar semua pelanggan di HP lain otomatis melihat
+            harga terbaru:
+            <strong>(1)</strong> Klik <strong>🚀 Unduh products-data.js</strong> lalu unggah ke repositori GitHub Anda,
+            <strong>atau (2)</strong> isi <strong>URL Google Sheets CSV</strong> di bawah (otomatis disinkronkan setiap
+            pelanggan membuka katalog).
           </p>
         </div>
-        <button id="btn-banner-export-js" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs shrink-0 touch-target shadow-sm">
+        <button id="btn-banner-export-js" type="button"
+          class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs shrink-0 touch-target shadow-sm">
           ⬇️ Unduh Master Harga (.js)
         </button>
       </div>
@@ -562,14 +787,17 @@
         <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="font-bold text-slate-800 text-sm">Tabel Master Sayuran Lapak</h3>
-            <span class="text-xs text-slate-500">Ketik angka baru lalu tekan Enter / klik di luar kotak untuk menyimpan</span>
+            <span class="text-xs text-slate-500">Ketik angka baru lalu tekan Enter / klik di luar kotak untuk
+              menyimpan</span>
           </div>
           <div class="relative w-full sm:w-64">
-            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400 text-xs">🔍</span>
-            <input type="text" id="admin-search-input" placeholder="Cari sayur di tabel admin..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <span
+              class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400 text-xs">🔍</span>
+            <input type="text" id="admin-search-input" placeholder="Cari sayur di tabel admin..."
+              class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
           </div>
         </div>
-        
+
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider">
@@ -591,37 +819,44 @@
 
       <!-- Settings & Google Sheets Form -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        
+
         <!-- Lapak Info Setting -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Informasi & Kontak Lapak</h3>
           <form id="settings-form" class="space-y-3 text-xs">
             <div>
               <label class="font-semibold text-slate-700 block mb-1">Nama Lapak:</label>
-              <input type="text" id="setting-store-name" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+              <input type="text" id="setting-store-name"
+                class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
             </div>
             <div>
               <label class="font-semibold text-slate-700 block mb-1">Nama Pemilik (Owner):</label>
-              <input type="text" id="setting-owner-name" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+              <input type="text" id="setting-owner-name"
+                class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
             </div>
             <div>
               <label class="font-semibold text-slate-700 block mb-1">Nomor WhatsApp Lapak (Format: 628...):</label>
-              <input type="text" id="setting-wa-number" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
-              <span class="text-[10px] text-slate-500">Nomor ini menjadi tujuan penerima pesanan WhatsApp dari web katalog.</span>
+              <input type="text" id="setting-wa-number"
+                class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+              <span class="text-[10px] text-slate-500">Nomor ini menjadi tujuan penerima pesanan WhatsApp dari web
+                katalog.</span>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="font-semibold text-slate-700 block mb-1">Nama Pasar:</label>
-                <input type="text" id="setting-market-name" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+                <input type="text" id="setting-market-name"
+                  class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
               </div>
               <div>
                 <label class="font-semibold text-slate-700 block mb-1">Jam Operasional:</label>
-                <input type="text" id="setting-hours" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+                <input type="text" id="setting-hours"
+                  class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
               </div>
             </div>
             <div>
               <label class="font-semibold text-slate-700 block mb-1">Desa & Kecamatan:</label>
-              <input type="text" id="setting-village" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+              <input type="text" id="setting-village"
+                class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -633,10 +868,12 @@
               </div>
               <div>
                 <label class="font-semibold text-slate-700 block mb-1">PIN Owner:</label>
-                <input type="password" id="setting-admin-pin" placeholder="Default: 1234" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono font-bold">
+                <input type="password" id="setting-admin-pin" placeholder="Default: 1234"
+                  class="w-full p-2.5 rounded-lg border border-slate-200 font-mono font-bold">
               </div>
             </div>
-            <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs touch-target">
+            <button type="submit"
+              class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs touch-target">
               Simpan Perubahan Kontak & Lapak
             </button>
           </form>
@@ -648,36 +885,47 @@
             <div class="space-y-2 pb-3 border-b border-slate-100">
               <h3 class="font-bold text-slate-800 text-sm">Sinkronisasi Cloud Real-Time (Firebase)</h3>
               <p class="text-slate-500 text-xs leading-relaxed">
-                Hubungkan URL Firebase Realtime Database agar setiap perubahan harga, stok, produk baru, dan pesanan masuk otomatis tersinkron ke semua HP pelanggan.
+                Hubungkan URL Firebase Realtime Database agar setiap perubahan harga, stok, produk baru, dan pesanan
+                masuk otomatis tersinkron ke semua HP pelanggan.
               </p>
               <div>
                 <label class="font-semibold text-slate-700 block mb-1">URL Firebase Realtime Database:</label>
-                <input type="url" id="setting-firebase-url" placeholder="https://nama-project-default-rtdb.firebaseio.com" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono text-[11px]">
+                <input type="url" id="setting-firebase-url"
+                  placeholder="https://nama-project-default-rtdb.firebaseio.com"
+                  class="w-full p-2.5 rounded-lg border border-slate-200 font-mono text-[11px]">
               </div>
-              <button type="button" id="btn-sync-firebase" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs touch-target">
+              <button type="button" id="btn-sync-firebase"
+                class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs touch-target">
                 🔥 Hubungkan & Sinkronkan Firebase Sekarang
               </button>
             </div>
 
-            <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Integrasi Google Sheets CSV (CMS Headless)</h3>
+            <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Integrasi Google Sheets CSV (CMS
+              Headless)</h3>
             <p class="text-slate-500 text-xs leading-relaxed">
-              Anda dapat mengedit data di Google Spreadsheet ponsel Anda, publikasikan ke Web sebagai CSV, lalu tempel URL-nya di bawah ini untuk sinkronisasi otomatis.
+              Anda dapat mengedit data di Google Spreadsheet ponsel Anda, publikasikan ke Web sebagai CSV, lalu tempel
+              URL-nya di bawah ini untuk sinkronisasi otomatis.
             </p>
             <div>
               <label class="font-semibold text-slate-700 block mb-1">URL Publik Google Sheets CSV:</label>
-              <input type="url" id="setting-sheets-url" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono text-[11px]">
+              <input type="url" id="setting-sheets-url"
+                placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
+                class="w-full p-2.5 rounded-lg border border-slate-200 font-mono text-[11px]">
             </div>
-            <button type="button" id="btn-sync-sheets" class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl text-xs touch-target">
+            <button type="button" id="btn-sync-sheets"
+              class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl text-xs touch-target">
               ⚡ Sinkronkan Sekarang dari Google Sheets
             </button>
-            <button type="button" id="btn-download-current-csv" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all text-center touch-target">
+            <button type="button" id="btn-download-current-csv"
+              class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all text-center touch-target">
               <span>📥</span>
               <span>Unduh CSV Terbaru (Sesuai Tabel Saat Ini)</span>
             </button>
           </div>
 
           <div class="pt-4 border-t border-slate-100">
-            <button type="button" id="btn-reset-data" class="w-full py-2 rounded-xl text-rose-600 bg-rose-50 hover:bg-rose-100 font-semibold text-xs border border-rose-200 touch-target">
+            <button type="button" id="btn-reset-data"
+              class="w-full py-2 rounded-xl text-rose-600 bg-rose-50 hover:bg-rose-100 font-semibold text-xs border border-rose-200 touch-target">
               ⚠️ Kembalikan ke Master Data Awal (Reset)
             </button>
           </div>
@@ -692,7 +940,8 @@
   <!-- ======================================================== -->
   <!-- FLOATING CART BOTTOM BAR -->
   <!-- ======================================================== -->
-  <div id="floating-cart-bar" class="hidden fixed bottom-4 inset-x-4 max-w-xl mx-auto z-40 bg-brand-800 text-white rounded-2xl p-3 shadow-2xl flex items-center justify-between cursor-pointer border border-brand-600/70">
+  <div id="floating-cart-bar"
+    class="hidden fixed bottom-4 inset-x-4 max-w-xl mx-auto z-40 bg-brand-800 text-white rounded-2xl p-3 shadow-2xl flex items-center justify-between cursor-pointer border border-brand-600/70">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-lg font-bold">
         🛒
@@ -707,7 +956,8 @@
         </div>
       </div>
     </div>
-    <div class="bg-white text-brand-800 font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm hover:bg-emerald-50 transition-colors flex items-center gap-1 touch-target">
+    <div
+      class="bg-white text-brand-800 font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm hover:bg-emerald-50 transition-colors flex items-center gap-1 touch-target">
       <span>Lihat Pesanan</span>
       <span>→</span>
     </div>
@@ -717,8 +967,9 @@
   <!-- CART & CHECKOUT DRAWER -->
   <!-- ======================================================== -->
   <div id="cart-backdrop" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 transition-opacity"></div>
-  
-  <div id="cart-drawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-slate-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+
+  <div id="cart-drawer"
+    class="fixed inset-y-0 right-0 max-w-md w-full bg-slate-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     <!-- Drawer Header -->
     <div class="bg-white px-5 py-4 border-b border-slate-200 flex items-center justify-between">
       <div>
@@ -727,13 +978,14 @@
       </div>
       <div class="flex items-center gap-2">
         <button id="clear-cart-btn" class="text-xs text-rose-600 hover:underline font-semibold p-1">Kosongkan</button>
-        <button id="close-cart-btn" class="p-2 text-slate-400 hover:text-slate-600 rounded-lg text-lg leading-none">✕</button>
+        <button id="close-cart-btn"
+          class="p-2 text-slate-400 hover:text-slate-600 rounded-lg text-lg leading-none">✕</button>
       </div>
     </div>
 
     <!-- Drawer Body -->
     <div class="flex-1 overflow-y-auto p-4 space-y-4">
-      
+
       <!-- Empty state inside drawer -->
       <div id="cart-drawer-empty" class="text-center py-16">
         <div class="text-4xl mb-2">🛒</div>
@@ -749,29 +1001,34 @@
       <!-- Checkout Form -->
       <form id="checkout-form" class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
         <h4 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Informasi Pemesan & Jam Ambil</h4>
-        
+
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Nama Lengkap / Instansi: *</label>
-          <input type="text" id="checkout-name" required placeholder="Contoh: Ibu Nurul / Dapur MBG SDN 1" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+          <input type="text" id="checkout-name" required placeholder="Contoh: Ibu Nurul / Dapur MBG SDN 1"
+            class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
         </div>
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Nomor WhatsApp Anda: *</label>
-          <input type="tel" id="checkout-phone" required placeholder="Contoh: 081234567890" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+          <input type="tel" id="checkout-phone" required placeholder="Contoh: 081234567890"
+            class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
         </div>
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Kategori Pelanggan:</label>
           <div class="grid grid-cols-3 gap-1.5 font-semibold text-[11px]">
-            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+            <label
+              class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
               <input type="radio" name="checkoutClientType" value="eceran" checked class="hidden">
               <span>Eceran</span>
             </label>
-            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+            <label
+              class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
               <input type="radio" name="checkoutClientType" value="sales" class="hidden">
               <span>Sales</span>
             </label>
-            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+            <label
+              class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
               <input type="radio" name="checkoutClientType" value="mbg" class="hidden">
               <span>MBG</span>
             </label>
@@ -780,7 +1037,8 @@
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Estimasi Jam Ambil di Pasar: *</label>
-          <select id="checkout-pickup-time" class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold text-slate-800">
+          <select id="checkout-pickup-time"
+            class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold text-slate-800">
             <option value="05:00 WIB">Subuh 05:00 WIB (Siap Sebelum Keliling)</option>
             <option value="06:00 WIB" selected>Pagi 06:00 WIB</option>
             <option value="07:00 WIB">Pagi 07:00 WIB</option>
@@ -792,7 +1050,8 @@
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Catatan Tambahan untuk Pekerja Lapak:</label>
-          <textarea id="checkout-notes" rows="2" placeholder="Contoh: Tolong bungkus terpisah cabai dan bawang" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium"></textarea>
+          <textarea id="checkout-notes" rows="2" placeholder="Contoh: Tolong bungkus terpisah cabai dan bawang"
+            class="w-full p-2.5 rounded-lg border border-slate-200 font-medium"></textarea>
         </div>
       </form>
 
@@ -805,21 +1064,20 @@
           <span>Subtotal Sayuran:</span>
           <span id="cart-summary-subtotal" class="font-bold tabular-nums">Rp 0</span>
         </div>
-        <div id="cart-summary-discount-row" class="hidden flex items-center justify-between text-emerald-700 font-semibold">
+        <div id="cart-summary-discount-row"
+          class="hidden flex items-center justify-between text-emerald-700 font-semibold">
           <span>Potongan Mitra (>20kg):</span>
           <span id="cart-summary-discount" class="tabular-nums">-Rp 0</span>
         </div>
-        <div class="flex items-center justify-between text-slate-900 font-extrabold text-base pt-1.5 border-t border-slate-100">
+        <div
+          class="flex items-center justify-between text-slate-900 font-extrabold text-base pt-1.5 border-t border-slate-100">
           <span>Total Pembayaran:</span>
           <span id="cart-summary-grandtotal" class="text-brand-700 tabular-nums">Rp 0</span>
         </div>
       </div>
 
-      <button 
-        type="submit" 
-        form="checkout-form"
-        class="w-full py-3.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-brand-600/25 transition-all touch-target"
-      >
+      <button type="submit" form="checkout-form"
+        class="w-full py-3.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-brand-600/25 transition-all touch-target">
         <span>📲</span>
         <span>Kirim Pesanan via WhatsApp Lapak</span>
       </button>
@@ -829,11 +1087,13 @@
   <!-- ======================================================== -->
   <!-- WHATSAPP DISPATCHER MODAL -->
   <!-- ======================================================== -->
-  <div id="whatsapp-dispatcher-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div id="whatsapp-dispatcher-modal"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 p-0.5 shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
+          <div
+            class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 p-0.5 shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
             <img src="assets/logo_bintang_sayur.jpg" alt="Logo Bintang Sayur" class="w-full h-full object-contain">
           </div>
           <div>
@@ -845,17 +1105,21 @@
       </div>
 
       <p class="text-xs text-slate-600">
-        Pesanan Anda telah disimpan di sistem antrean lapak. Klik tombol di bawah untuk langsung membuka chat WhatsApp UMKM Bintang Sayur:
+        Pesanan Anda telah disimpan di sistem antrean lapak. Klik tombol di bawah untuk langsung membuka chat WhatsApp
+        UMKM Bintang Sayur:
       </p>
 
       <!-- Preformatted text preview -->
-      <pre id="wa-message-preview" class="flex-1 bg-slate-900 text-emerald-400 p-4 rounded-2xl font-mono text-[11px] leading-relaxed overflow-y-auto whitespace-pre-wrap select-all border border-slate-700"></pre>
+      <pre id="wa-message-preview"
+        class="flex-1 bg-slate-900 text-emerald-400 p-4 rounded-2xl font-mono text-[11px] leading-relaxed overflow-y-auto whitespace-pre-wrap select-all border border-slate-700"></pre>
 
       <div class="space-y-2 pt-2">
-        <button id="btn-open-wa" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md touch-target">
+        <button id="btn-open-wa"
+          class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md touch-target">
           <span>📲 Buka Aplikasi WhatsApp Sekarang</span>
         </button>
-        <button id="btn-copy-wa" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 touch-target">
+        <button id="btn-copy-wa"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 touch-target">
           <span>📋 Salin Teks Pesanan Manual</span>
         </button>
       </div>
@@ -865,7 +1129,8 @@
   <!-- ======================================================== -->
   <!-- QR BANNER MODAL (STAND BANNER LAPAK & WA MITRA) -->
   <!-- ======================================================== -->
-  <div id="qr-banner-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div id="qr-banner-modal"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto text-center">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
         <div class="flex items-center gap-2">
@@ -880,18 +1145,23 @@
       <div class="space-y-4 text-left">
         <!-- 1. QR Web Katalog Online -->
         <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-200 text-center">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold mb-2">
+          <div
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold mb-2">
             <span>🌐</span> Link Akses Web Online Publik
           </div>
           <p class="text-xs font-bold text-slate-800 mb-2">Pindai dengan Kamera HP untuk Buka Katalog Langsung:</p>
           <div class="p-2 bg-white rounded-xl shadow-sm inline-block border border-emerald-300">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fsafarafina26-spec.github.io%2FKatalog-Bintang-Sayur-Digital%2F" alt="QR Web Katalog Bintang Sayur" class="w-48 h-48 mx-auto">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fsafarafina26-spec.github.io%2FKatalog-Bintang-Sayur-Digital%2F"
+              alt="QR Web Katalog Bintang Sayur" class="w-48 h-48 mx-auto">
           </div>
           <div class="mt-2.5 space-y-1">
-            <a href="https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/" target="_blank" class="text-emerald-700 hover:underline font-mono text-[11px] font-bold block break-all">
+            <a href="https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/" target="_blank"
+              class="text-emerald-700 hover:underline font-mono text-[11px] font-bold block break-all">
               https://safarafina26-spec.github.io/Katalog-Bintang-Sayur-Digital/
             </a>
-            <button id="btn-copy-modal-web-link" type="button" class="w-full py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-sm touch-target">
+            <button id="btn-copy-modal-web-link" type="button"
+              class="w-full py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-sm touch-target">
               <span>📋</span> Salin Link Web Online
             </button>
           </div>
@@ -899,19 +1169,22 @@
 
         <!-- 2. QR WhatsApp Lapak -->
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-center">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold mb-2">
+          <div
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold mb-2">
             <span>📲</span> WhatsApp Kontak Lapak
           </div>
           <p class="text-xs font-bold text-slate-800 mb-2">Barcode WhatsApp Bintang Sayur:</p>
           <div class="p-2 bg-white rounded-xl shadow-sm inline-block border border-slate-200">
-            <img src="assets/wa_qr_bintang_sayur.png" alt="Barcode WhatsApp Bintang Sayur" class="w-48 h-48 object-contain mx-auto">
+            <img src="assets/wa_qr_bintang_sayur.png" alt="Barcode WhatsApp Bintang Sayur"
+              class="w-48 h-48 object-contain mx-auto">
           </div>
           <span class="text-xs font-bold text-slate-700 block mt-2">Bintang Sayur — Pasar Aengnyonok</span>
         </div>
       </div>
 
       <div class="flex items-center gap-2 pt-2">
-        <button id="btn-print-banner" class="flex-1 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs touch-target">
+        <button id="btn-print-banner"
+          class="flex-1 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs touch-target">
           🖨️ Cetak Standing Banner Lapak
         </button>
       </div>
@@ -921,7 +1194,8 @@
   <!-- ======================================================== -->
   <!-- PRODUCT FORM MODAL (ADD / EDIT PRODUK) -->
   <!-- ======================================================== -->
-  <div id="product-form-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div id="product-form-modal"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
         <h3 id="product-modal-title" class="font-bold text-slate-800 text-base">Tambah Sayuran Baru</h3>
@@ -933,7 +1207,8 @@
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Nama Sayuran: *</label>
-          <input type="text" id="form-product-name" required placeholder="Contoh: Buncis Segar" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+          <input type="text" id="form-product-name" required placeholder="Contoh: Buncis Segar"
+            class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
         </div>
 
         <div class="grid grid-cols-2 gap-2">
@@ -948,25 +1223,29 @@
           </div>
           <div>
             <label class="font-semibold text-slate-700 block mb-1">Satuan Ukur:</label>
-            <input type="text" id="form-product-unit" placeholder="kg / ikat / paket" value="kg" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+            <input type="text" id="form-product-unit" placeholder="kg / ikat / paket" value="kg"
+              class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="font-semibold text-slate-700 block mb-1">Harga Eceran (Rp): *</label>
-            <input type="number" id="form-product-price-retail" required class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold">
+            <input type="number" id="form-product-price-retail" required
+              class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold">
           </div>
           <div>
             <label class="font-semibold text-slate-700 block mb-1">Harga Partai/Mitra (Rp):</label>
-            <input type="number" id="form-product-price-wholesale" class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold text-emerald-700">
+            <input type="number" id="form-product-price-wholesale"
+              class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold text-emerald-700">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="font-semibold text-slate-700 block mb-1">Status Stok:</label>
-            <select id="form-product-stock-status" class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold">
+            <select id="form-product-stock-status"
+              class="w-full p-2.5 rounded-lg border border-slate-200 font-semibold">
               <option value="ready">Tersedia (Ready)</option>
               <option value="low">Sisa Sedikit (Menipis)</option>
               <option value="out">Habis Hari Ini (Out)</option>
@@ -974,7 +1253,8 @@
           </div>
           <div>
             <label class="font-semibold text-slate-700 block mb-1">Asal Komoditas:</label>
-            <input type="text" id="form-product-origin" placeholder="Contoh: Petani Banyupelle" class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
+            <input type="text" id="form-product-origin" placeholder="Contoh: Petani Banyupelle"
+              class="w-full p-2.5 rounded-lg border border-slate-200 font-medium">
           </div>
         </div>
 
@@ -983,69 +1263,90 @@
           <label class="font-bold text-slate-800 block text-xs">
             📸 Foto Sayuran (Pilih Cepat / Upload / Link):
           </label>
-          
+
           <!-- Preset Chips -->
           <div class="text-[11px] text-slate-500 mb-1">Klik salah satu untuk memilih gambar asli yang pas:</div>
-          <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1 bg-white rounded-xl border border-slate-200" id="photo-preset-container">
-            <button type="button" data-preset-img="assets/vegetables/daun_bawang.jpg" data-preset-name="Daun Bawang" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg text-xs font-semibold border border-emerald-200 transition-all flex items-center gap-1">
+          <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1 bg-white rounded-xl border border-slate-200"
+            id="photo-preset-container">
+            <button type="button" data-preset-img="assets/vegetables/daun_bawang.jpg" data-preset-name="Daun Bawang"
+              class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg text-xs font-semibold border border-emerald-200 transition-all flex items-center gap-1">
               <span>🟢</span> Daun Bawang
             </button>
-            <button type="button" data-preset-img="assets/vegetables/seledri.jpg" data-preset-name="Seledri" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/seledri.jpg" data-preset-name="Seledri"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🌿</span> Seledri
             </button>
-            <button type="button" data-preset-img="assets/vegetables/kentang.jpg" data-preset-name="Kentang" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/kentang.jpg" data-preset-name="Kentang"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🥔</span> Kentang
             </button>
-            <button type="button" data-preset-img="assets/vegetables/wortel.jpg" data-preset-name="Wortel" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/wortel.jpg" data-preset-name="Wortel"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🥕</span> Wortel
             </button>
-            <button type="button" data-preset-img="assets/vegetables/cabai_rawit.jpg" data-preset-name="Cabai Rawit" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/cabai_rawit.jpg" data-preset-name="Cabai Rawit"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🌶️</span> Cabai Rawit
             </button>
-            <button type="button" data-preset-img="assets/vegetables/cabai_merah.jpg" data-preset-name="Cabai Merah" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/cabai_merah.jpg" data-preset-name="Cabai Merah"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🌶️</span> Cabai Merah
             </button>
-            <button type="button" data-preset-img="assets/vegetables/bawang_merah.jpg" data-preset-name="Bawang Merah" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/bawang_merah.jpg" data-preset-name="Bawang Merah"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🧅</span> Bawang Merah
             </button>
-            <button type="button" data-preset-img="assets/vegetables/bawang_putih.jpg" data-preset-name="Bawang Putih" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/bawang_putih.jpg" data-preset-name="Bawang Putih"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🧄</span> Bawang Putih
             </button>
-            <button type="button" data-preset-img="assets/vegetables/tomat.jpg" data-preset-name="Tomat" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/tomat.jpg" data-preset-name="Tomat"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🍅</span> Tomat
             </button>
-            <button type="button" data-preset-img="assets/vegetables/terong.jpg" data-preset-name="Terong" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/terong.jpg" data-preset-name="Terong"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🍆</span> Terong
             </button>
-            <button type="button" data-preset-img="assets/vegetables/sawi.jpg" data-preset-name="Sawi" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/sawi.jpg" data-preset-name="Sawi"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🥬</span> Sawi Hijau
             </button>
-            <button type="button" data-preset-img="assets/vegetables/kangkung.jpg" data-preset-name="Kangkung" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/kangkung.jpg" data-preset-name="Kangkung"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🌿</span> Kangkung
             </button>
-            <button type="button" data-preset-img="assets/vegetables/bayam.jpg" data-preset-name="Bayam" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/bayam.jpg" data-preset-name="Bayam"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🥗</span> Bayam
             </button>
-            <button type="button" data-preset-img="assets/vegetables/kol.jpg" data-preset-name="Kol" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/kol.jpg" data-preset-name="Kol"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🥬</span> Kol / Kubis
             </button>
-            <button type="button" data-preset-img="assets/vegetables/jahe.jpg" data-preset-name="Jahe" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/jahe.jpg" data-preset-name="Jahe"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🫚</span> Jahe
             </button>
-            <button type="button" data-preset-img="assets/vegetables/labu_siam.jpg" data-preset-name="Labu Siam" class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
+            <button type="button" data-preset-img="assets/vegetables/labu_siam.jpg" data-preset-name="Labu Siam"
+              class="px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition-all flex items-center gap-1">
               <span>🎃</span> Labu Siam
             </button>
           </div>
 
           <!-- Preview & Input -->
           <div class="flex items-center gap-3 pt-1">
-            <div class="w-16 h-16 rounded-xl bg-white border border-slate-300 overflow-hidden flex-shrink-0 flex items-center justify-center shadow-inner">
-              <img id="form-image-preview" src="assets/vegetables/daun_bawang.jpg" alt="Preview Foto Sayur" class="w-full h-full object-cover">
+            <div
+              class="w-16 h-16 rounded-xl bg-white border border-slate-300 overflow-hidden flex-shrink-0 flex items-center justify-center shadow-inner">
+              <img id="form-image-preview" src="assets/vegetables/daun_bawang.jpg" alt="Preview Foto Sayur"
+                class="w-full h-full object-cover">
             </div>
             <div class="flex-1 space-y-1.5">
-              <input type="url" id="form-product-image" placeholder="Tautan URL gambar..." class="w-full p-2 text-xs rounded-lg border border-slate-200 font-mono">
+              <input type="url" id="form-product-image" placeholder="Tautan URL gambar..."
+                class="w-full p-2 text-xs rounded-lg border border-slate-200 font-mono">
               <div class="flex items-center gap-2">
-                <label class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 rounded border border-slate-200 text-[11px] font-semibold cursor-pointer shadow-sm">
+                <label
+                  class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 rounded border border-slate-200 text-[11px] font-semibold cursor-pointer shadow-sm">
                   📁 Unggah dari HP / PC
                   <input type="file" id="form-product-file" accept="image/*" class="hidden">
                 </label>
@@ -1057,11 +1358,13 @@
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Deskripsi Singkat:</label>
-          <textarea id="form-product-description" rows="2" placeholder="Kualitas sayur, rasa, dan kecocokan menu..." class="w-full p-2.5 rounded-lg border border-slate-200 font-medium"></textarea>
+          <textarea id="form-product-description" rows="2" placeholder="Kualitas sayur, rasa, dan kecocokan menu..."
+            class="w-full p-2.5 rounded-lg border border-slate-200 font-medium"></textarea>
         </div>
 
         <div class="pt-2">
-          <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs touch-target">
+          <button type="submit"
+            class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs touch-target">
             Simpan Sayuran ke Katalog
           </button>
         </div>
@@ -1072,13 +1375,15 @@
   <!-- ======================================================== -->
   <!-- AUTHENTICATION MODAL (LOGIN CUSTOMER & PEMILIK) -->
   <!-- ======================================================== -->
-  <div id="auth-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div id="auth-modal"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-      
+
       <!-- Modal Header with Logo -->
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
         <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 p-1 flex items-center justify-center shrink-0">
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 p-1 flex items-center justify-center shrink-0">
             <img src="assets/logo_bintang_sayur.jpg" alt="Logo Bintang Sayur" class="w-full h-full object-contain">
           </div>
           <div>
@@ -1091,11 +1396,13 @@
 
       <!-- Role Switcher Tabs -->
       <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1 text-xs font-bold">
-        <button id="tab-auth-customer" class="py-2.5 rounded-lg bg-white text-emerald-700 shadow-sm transition-all flex items-center justify-center gap-1.5 touch-target">
+        <button id="tab-auth-customer"
+          class="py-2.5 rounded-lg bg-white text-emerald-700 shadow-sm transition-all flex items-center justify-center gap-1.5 touch-target">
           <span>👤</span>
           <span>Pelanggan</span>
         </button>
-        <button id="tab-auth-owner" class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 touch-target">
+        <button id="tab-auth-owner"
+          class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 touch-target">
           <span>👑</span>
           <span>Pemilik Lapak</span>
         </button>
@@ -1104,31 +1411,37 @@
       <!-- Form 1: Customer Login / Auto-fill Profile -->
       <form id="form-auth-customer" class="space-y-3.5 text-xs">
         <div class="bg-emerald-50 text-emerald-800 p-3 rounded-xl text-xs border border-emerald-200">
-          💡 <strong>Pelanggan (Customer):</strong> Masuk sekali agar data nama, nomor WA, dan tipe langganan tersimpan otomatis saat checkout.
+          💡 <strong>Pelanggan (Customer):</strong> Masuk sekali agar data nama, nomor WA, dan tipe langganan tersimpan
+          otomatis saat checkout.
         </div>
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Nama Lengkap / Nama Warung / Dapur: *</label>
-          <input type="text" id="auth-cust-name" required placeholder="Contoh: Ibu Hj. Aminah / Bu Siti" class="w-full p-2.5 rounded-xl border border-slate-200 font-medium">
+          <input type="text" id="auth-cust-name" required placeholder="Contoh: Ibu Hj. Aminah / Bu Siti"
+            class="w-full p-2.5 rounded-xl border border-slate-200 font-medium">
         </div>
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Nomor WhatsApp Aktif: *</label>
-          <input type="tel" id="auth-cust-phone" required placeholder="Contoh: 081234567890" class="w-full p-2.5 rounded-xl border border-slate-200 font-medium">
+          <input type="tel" id="auth-cust-phone" required placeholder="Contoh: 081234567890"
+            class="w-full p-2.5 rounded-xl border border-slate-200 font-medium">
         </div>
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Kategori Pelanggan:</label>
           <div class="grid grid-cols-3 gap-1.5 font-semibold text-[11px]">
-            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+            <label
+              class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
               <input type="radio" name="authCustType" value="eceran" checked class="hidden">
               <span>🛒 Eceran</span>
             </label>
-            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+            <label
+              class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
               <input type="radio" name="authCustType" value="sales" class="hidden">
               <span>🚛 Sales</span>
             </label>
-            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
+            <label
+              class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:border-brand-500 has-[:checked]:text-brand-700">
               <input type="radio" name="authCustType" value="mbg" class="hidden">
               <span>🥣 MBG</span>
             </label>
@@ -1137,10 +1450,12 @@
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">Alamat / Desa (Opsional):</label>
-          <input type="text" id="auth-cust-address" placeholder="Contoh: Banyupelle / Palengaan Dajah" class="w-full p-2.5 rounded-xl border border-slate-200 font-medium">
+          <input type="text" id="auth-cust-address" placeholder="Contoh: Banyupelle / Palengaan Dajah"
+            class="w-full p-2.5 rounded-xl border border-slate-200 font-medium">
         </div>
 
-        <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-extrabold rounded-xl text-xs touch-target shadow-md">
+        <button type="submit"
+          class="w-full py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-extrabold rounded-xl text-xs touch-target shadow-md">
           Masuk sebagai Pelanggan
         </button>
       </form>
@@ -1148,21 +1463,26 @@
       <!-- Form 2: Owner / Admin Login -->
       <form id="form-auth-owner" class="hidden space-y-3.5 text-xs">
         <div class="bg-amber-50 text-amber-900 p-3 rounded-xl text-xs border border-amber-200">
-          🔒 <strong>Pemilik Lapak Bintang Sayur:</strong> Masukkan PIN keamanan untuk mengelola harga subuh, stok, dan kasir.
+          🔒 <strong>Pemilik Lapak Bintang Sayur:</strong> Masukkan PIN keamanan untuk mengelola harga subuh, stok, dan
+          kasir.
         </div>
 
         <div>
           <label class="font-semibold text-slate-700 block mb-1">PIN Keamanan Owner:</label>
           <div class="relative">
-            <input type="password" id="auth-owner-pin" required placeholder="Masukkan 4-6 digit PIN" class="w-full p-2.5 pr-10 rounded-xl border border-slate-200 font-mono tracking-widest text-center text-lg font-bold">
-            <button type="button" id="toggle-owner-pin-btn" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-sm">
+            <input type="password" id="auth-owner-pin" required placeholder="Masukkan 4-6 digit PIN"
+              class="w-full p-2.5 pr-10 rounded-xl border border-slate-200 font-mono tracking-widest text-center text-lg font-bold">
+            <button type="button" id="toggle-owner-pin-btn"
+              class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-sm">
               👁️
             </button>
           </div>
-          <span class="text-[10px] text-slate-500 block mt-1">PIN bawaan awal: <code class="bg-slate-100 px-1 py-0.5 rounded font-mono font-bold text-slate-700">1234</code></span>
+          <span class="text-[10px] text-slate-500 block mt-1">PIN bawaan awal: <code
+              class="bg-slate-100 px-1 py-0.5 rounded font-mono font-bold text-slate-700">1234</code></span>
         </div>
 
-        <button type="submit" class="w-full py-3 bg-slate-900 hover:bg-black active:scale-[0.99] text-white font-extrabold rounded-xl text-xs touch-target shadow-md">
+        <button type="submit"
+          class="w-full py-3 bg-slate-900 hover:bg-black active:scale-[0.99] text-white font-extrabold rounded-xl text-xs touch-target shadow-md">
           Buka Akses Pemilik Lapak
         </button>
       </form>
@@ -1173,7 +1493,8 @@
   <!-- ======================================================== -->
   <!-- CUSTOMER ORDER HISTORY MODAL -->
   <!-- ======================================================== -->
-  <div id="customer-orders-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div id="customer-orders-modal"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
         <div>
@@ -1193,7 +1514,8 @@
   <!-- ======================================================== -->
   <!-- TOAST NOTIFICATION -->
   <!-- ======================================================== -->
-  <div id="app-toast" class="opacity-0 pointer-events-none translate-y-4 fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full shadow-lg text-sm font-semibold transition-all duration-300 max-w-[90vw] text-center border">
+  <div id="app-toast"
+    class="opacity-0 pointer-events-none translate-y-4 fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full shadow-lg text-sm font-semibold transition-all duration-300 max-w-[90vw] text-center border">
     <span id="toast-icon">✓</span>
     <span id="toast-message">Pesan notifikasi</span>
   </div>
@@ -1202,7 +1524,8 @@
   <footer class="mt-auto border-t border-slate-200 bg-white py-6 text-slate-500 text-xs">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 p-1 shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
+        <div
+          class="w-10 h-10 rounded-xl bg-white border border-slate-200 p-1 shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
           <img src="assets/logo_bintang_sayur.jpg" alt="Logo Bintang Sayur" class="w-full h-full object-contain">
         </div>
         <div>
@@ -1227,4 +1550,5 @@
   <script src="products-data.js?v=20261215"></script>
   <script src="app.js?v=20261215"></script>
 </body>
+
 </html>
