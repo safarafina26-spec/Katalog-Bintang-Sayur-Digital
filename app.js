@@ -74,6 +74,10 @@ class BintangSayurApp {
         this.settings.firebaseDatabaseUrl = defaultSettings.firebaseDatabaseUrl;
         this.saveSettings();
       }
+      if (!this.settings.adminPin || this.settings.adminPin === '1234' || this.settings.adminPin === '12345') {
+        this.settings.adminPin = 'BINTANG18';
+        this.saveSettings();
+      }
 
       const defaultProducts = (typeof INITIAL_PRODUCTS !== 'undefined' && Array.isArray(INITIAL_PRODUCTS)) ? INITIAL_PRODUCTS : [];
       const expectedVersion = (typeof CATALOG_DATA_VERSION !== 'undefined') ? CATALOG_DATA_VERSION : '1.0';
@@ -763,7 +767,7 @@ class BintangSayurApp {
 
   handleOwnerLoginSubmit() {
     const pin = document.getElementById('auth-owner-pin')?.value.trim();
-    const expectedPin = this.settings.adminPin || '1234';
+    const expectedPin = this.settings.adminPin || 'BINTANG18';
 
     if (pin === expectedPin) {
       this.currentUser = {
@@ -777,7 +781,7 @@ class BintangSayurApp {
       this.showToast('Login Berhasil! Selamat bertugas, Pemilik Bintang Sayur.', 'success');
       this.switchView('admin');
     } else {
-      this.showToast('PIN Pemilik salah! Coba lagi (default: 1234).', 'warning');
+      this.showToast('Sandi / PIN Pemilik salah! Silakan periksa kembali.', 'warning');
       const input = document.getElementById('auth-owner-pin');
       if (input) {
         input.value = '';

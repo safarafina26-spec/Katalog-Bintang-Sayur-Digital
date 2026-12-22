@@ -277,7 +277,7 @@ const INITIAL_SETTINGS = {
   storeStatus: 'open',
   wholesaleDiscountThresholdKg: 20,
   wholesaleDiscountPerKg: 500,
-  adminPin: '1234',
+  adminPin: 'BINTANG18',
   googleSheetsCsvUrl: '',
   firebaseDatabaseUrl: 'https://bintang-sayur-apk-default-rtdb.asia-southeast1.firebasedatabase.app',
   logoUrl: 'assets/logo_bintang_sayur.jpg'

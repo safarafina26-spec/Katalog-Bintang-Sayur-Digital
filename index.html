@@ -867,8 +867,8 @@
                 </select>
               </div>
               <div>
-                <label class="font-semibold text-slate-700 block mb-1">PIN Owner:</label>
-                <input type="password" id="setting-admin-pin" placeholder="Default: 1234"
+                <label class="font-semibold text-slate-700 block mb-1">Sandi / PIN Owner:</label>
+                <input type="password" id="setting-admin-pin" placeholder="Ubah sandi (min. 4 karakter)"
                   class="w-full p-2.5 rounded-lg border border-slate-200 font-mono font-bold">
               </div>
             </div>
@@ -1463,22 +1463,21 @@
       <!-- Form 2: Owner / Admin Login -->
       <form id="form-auth-owner" class="hidden space-y-3.5 text-xs">
         <div class="bg-amber-50 text-amber-900 p-3 rounded-xl text-xs border border-amber-200">
-          🔒 <strong>Pemilik Lapak Bintang Sayur:</strong> Masukkan PIN keamanan untuk mengelola harga subuh, stok, dan
+          🔒 <strong>Pemilik Lapak Bintang Sayur:</strong> Masukkan sandi keamanan untuk mengelola harga subuh, stok, dan
           kasir.
         </div>
 
         <div>
-          <label class="font-semibold text-slate-700 block mb-1">PIN Keamanan Owner:</label>
+          <label class="font-semibold text-slate-700 block mb-1">Sandi Keamanan Owner:</label>
           <div class="relative">
-            <input type="password" id="auth-owner-pin" required placeholder="Masukkan 4-6 digit PIN"
+            <input type="password" id="auth-owner-pin" required placeholder="Masukkan sandi pemilik"
               class="w-full p-2.5 pr-10 rounded-xl border border-slate-200 font-mono tracking-widest text-center text-lg font-bold">
             <button type="button" id="toggle-owner-pin-btn"
               class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-sm">
               👁️
             </button>
           </div>
-          <span class="text-[10px] text-slate-500 block mt-1">PIN bawaan awal: <code
-              class="bg-slate-100 px-1 py-0.5 rounded font-mono font-bold text-slate-700">1234</code></span>
+          <span class="text-[10px] text-slate-500 block mt-1">Gunakan sandi pemilik lapak yang terdaftar.</span>
         </div>
 
         <button type="submit"
@@ -1547,8 +1546,8 @@
   <div id="printable-banner-container"></div>
 
   <!-- SCRIPTS -->
-  <script src="products-data.js?v=20261215"></script>
-  <script src="app.js?v=20261215"></script>
+  <script src="products-data.js?v=20261222"></script>
+  <script src="app.js?v=20261222"></script>
 </body>
 
 </html>
