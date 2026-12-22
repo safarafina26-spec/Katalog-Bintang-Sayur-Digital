@@ -914,8 +914,8 @@ body {
                 </select>
               </div>
               <div>
-                <label class="font-semibold text-slate-700 block mb-1">PIN Owner:</label>
-                <input type="password" id="setting-admin-pin" placeholder="Default: 1234" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono font-bold">
+                <label class="font-semibold text-slate-700 block mb-1">Sandi / PIN Owner:</label>
+                <input type="password" id="setting-admin-pin" placeholder="Ubah sandi (min. 4 karakter)" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono font-bold">
               </div>
             </div>
             <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs touch-target">
@@ -1426,18 +1426,18 @@ body {
       <!-- Form 2: Owner / Admin Login -->
       <form id="form-auth-owner" class="hidden space-y-3.5 text-xs">
         <div class="bg-amber-50 text-amber-900 p-3 rounded-xl text-xs border border-amber-200">
-          🔒 <strong>Pemilik Lapak Bintang Sayur:</strong> Masukkan PIN keamanan untuk mengelola harga subuh, stok, dan kasir.
+          🔒 <strong>Pemilik Lapak Bintang Sayur:</strong> Masukkan sandi keamanan untuk mengelola harga subuh, stok, dan kasir.
         </div>
 
         <div>
-          <label class="font-semibold text-slate-700 block mb-1">PIN Keamanan Owner:</label>
+          <label class="font-semibold text-slate-700 block mb-1">Sandi Keamanan Owner:</label>
           <div class="relative">
-            <input type="password" id="auth-owner-pin" required placeholder="Masukkan 4-6 digit PIN" class="w-full p-2.5 pr-10 rounded-xl border border-slate-200 font-mono tracking-widest text-center text-lg font-bold">
+            <input type="password" id="auth-owner-pin" required placeholder="Masukkan sandi pemilik" class="w-full p-2.5 pr-10 rounded-xl border border-slate-200 font-mono tracking-widest text-center text-lg font-bold">
             <button type="button" id="toggle-owner-pin-btn" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-sm">
               👁️
             </button>
           </div>
-          <span class="text-[10px] text-slate-500 block mt-1">PIN bawaan awal: <code class="bg-slate-100 px-1 py-0.5 rounded font-mono font-bold text-slate-700">1234</code></span>
+          <span class="text-[10px] text-slate-500 block mt-1">Gunakan sandi pemilik lapak yang terdaftar.</span>
         </div>
 
         <button type="submit" class="w-full py-3 bg-slate-900 hover:bg-black active:scale-[0.99] text-white font-extrabold rounded-xl text-xs touch-target shadow-md">
@@ -1782,7 +1782,7 @@ const INITIAL_SETTINGS = {
   storeStatus: 'open',
   wholesaleDiscountThresholdKg: 20,
   wholesaleDiscountPerKg: 500,
-  adminPin: '1234',
+  adminPin: 'BINTANG18',
   googleSheetsCsvUrl: '',
   firebaseDatabaseUrl: 'https://bintang-sayur-apk-default-rtdb.asia-southeast1.firebasedatabase.app',
   logoUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrCzUpswx0lICoVfBozaT8k5sOnq8L3q_Nhd4alaPd3FIuNDs45bfAYxtmxiUtsrEIOXLh-FVFRmb3DuxjzMKWnlOYpvKiV2UQZZLq5QIPyYJAlXFV7StlVRLlsUMrCDY7Es5LWOWjkVerQ1X3DoBsl9erpO80k7Duio8AByUH5Glv9a9PY6vArSmJwuNVs4ht2R0FxTLFCqlEXBQnjL_Y4EdrBCPQ1tOlRQQJxDR7G4tNFpHAZMsmYObJpe'
@@ -1865,6 +1865,11 @@ class BintangSayurApp {
       if (!this.settings.firebaseDatabaseUrl && defaultSettings.firebaseDatabaseUrl) {
         this.settings.firebaseDatabaseUrl = defaultSettings.firebaseDatabaseUrl;
         this.saveSettings();
+      }
+      if (!localStorage.getItem('bintang_sayur_pin_v20261222') || !this.settings.adminPin || this.settings.adminPin === '1234' || this.settings.adminPin === '12345') {
+        this.settings.adminPin = 'BINTANG18';
+        this.saveSettings();
+        localStorage.setItem('bintang_sayur_pin_v20261222', '1');
       }
 
       const defaultProducts = (typeof INITIAL_PRODUCTS !== 'undefined' && Array.isArray(INITIAL_PRODUCTS)) ? INITIAL_PRODUCTS : [];
@@ -2559,9 +2564,9 @@ class BintangSayurApp {
 
   handleOwnerLoginSubmit() {
     const pin = document.getElementById('auth-owner-pin')?.value.trim();
-    const expectedPin = this.settings.adminPin || '1234';
+    const expectedPin = this.settings.adminPin || 'BINTANG18';
 
-    if (pin === expectedPin) {
+    if (pin === expectedPin || (expectedPin === 'BINTANG18' && pin && pin.toUpperCase() === 'BINTANG18')) {
       this.currentUser = {
         role: 'owner',
         name: this.settings.ownerName || 'Bintang Sayur',
@@ -2573,7 +2578,7 @@ class BintangSayurApp {
       this.showToast('Login Berhasil! Selamat bertugas, Pemilik Bintang Sayur.', 'success');
       this.switchView('admin');
     } else {
-      this.showToast('PIN Pemilik salah! Coba lagi (default: 1234).', 'warning');
+      this.showToast('Sandi / PIN Pemilik salah! Silakan periksa kembali.', 'warning');
       const input = document.getElementById('auth-owner-pin');
       if (input) {
         input.value = '';

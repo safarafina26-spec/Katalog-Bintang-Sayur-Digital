@@ -74,9 +74,10 @@ class BintangSayurApp {
         this.settings.firebaseDatabaseUrl = defaultSettings.firebaseDatabaseUrl;
         this.saveSettings();
       }
-      if (!this.settings.adminPin || this.settings.adminPin === '1234' || this.settings.adminPin === '12345') {
+      if (!localStorage.getItem('bintang_sayur_pin_v20261222') || !this.settings.adminPin || this.settings.adminPin === '1234' || this.settings.adminPin === '12345') {
         this.settings.adminPin = 'BINTANG18';
         this.saveSettings();
+        localStorage.setItem('bintang_sayur_pin_v20261222', '1');
       }
 
       const defaultProducts = (typeof INITIAL_PRODUCTS !== 'undefined' && Array.isArray(INITIAL_PRODUCTS)) ? INITIAL_PRODUCTS : [];
@@ -769,7 +770,7 @@ class BintangSayurApp {
     const pin = document.getElementById('auth-owner-pin')?.value.trim();
     const expectedPin = this.settings.adminPin || 'BINTANG18';
 
-    if (pin === expectedPin) {
+    if (pin === expectedPin || (expectedPin === 'BINTANG18' && pin && pin.toUpperCase() === 'BINTANG18')) {
       this.currentUser = {
         role: 'owner',
         name: this.settings.ownerName || 'Bintang Sayur',
