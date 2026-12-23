@@ -1511,6 +1511,48 @@
   </div>
 
   <!-- ======================================================== -->
+  <!-- PRODUCT DETAIL MODAL (DETAIL & ISI PAKET) -->
+  <!-- ======================================================== -->
+  <div id="product-detail-modal"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="relative w-full h-52 bg-slate-100 shrink-0">
+        <img id="detail-modal-image" src="" alt="" class="w-full h-full object-cover">
+        <div id="detail-modal-badge" class="absolute top-3 left-3"></div>
+        <button id="close-product-detail-modal" type="button"
+          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slate-700 shadow-md flex items-center justify-center text-base font-bold">✕</button>
+        <div id="detail-modal-origin"
+          class="hidden absolute bottom-2.5 left-3 bg-black/65 backdrop-blur-sm text-white text-[11px] font-medium px-2.5 py-0.5 rounded-md">
+        </div>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-3.5 flex-1">
+        <div>
+          <h3 id="detail-modal-name" class="font-extrabold text-slate-900 text-lg leading-snug"></h3>
+          <div class="mt-1.5 flex items-baseline gap-1.5">
+            <span id="detail-modal-price" class="text-xl font-extrabold text-emerald-700 tabular-nums"></span>
+            <span id="detail-modal-unit" class="text-xs text-slate-500 font-medium"></span>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block mb-1.5">
+            📦 Keterangan &amp; Isi Paket:
+          </span>
+          <div id="detail-modal-desc" class="text-xs text-slate-700 leading-relaxed space-y-1"></div>
+        </div>
+      </div>
+
+      <div class="p-4 pt-2 border-t border-slate-100 bg-white shrink-0">
+        <button id="detail-modal-add-btn" type="button"
+          class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm touch-target">
+          + Tambah ke Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
   <!-- TOAST NOTIFICATION -->
   <!-- ======================================================== -->
   <div id="app-toast"
@@ -1546,8 +1588,8 @@
   <div id="printable-banner-container"></div>
 
   <!-- SCRIPTS -->
-  <script src="products-data.js?v=20261222"></script>
-  <script src="app.js?v=20261222"></script>
+  <script src="products-data.js?v=20261223"></script>
+  <script src="app.js?v=20261223"></script>
 </body>
 
 </html>

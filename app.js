@@ -323,6 +323,10 @@ class BintangSayurApp {
 
     document.getElementById('btn-view-my-orders')?.addEventListener('click', () => this.openCustomerOrdersModal());
     document.getElementById('close-cust-orders-modal')?.addEventListener('click', () => this.closeCustomerOrdersModal());
+    document.getElementById('close-product-detail-modal')?.addEventListener('click', () => this.closeProductDetailModal());
+    document.getElementById('product-detail-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'product-detail-modal') this.closeProductDetailModal();
+    });
     document.getElementById('btn-user-logout')?.addEventListener('click', () => this.logout());
 
     // Tab switching
@@ -1118,7 +1122,7 @@ class BintangSayurApp {
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-emerald-300 bs-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
             <!-- Image & Badge Container -->
-            <div class="relative w-full h-44 bg-slate-100 overflow-hidden">
+            <div class="relative w-full h-44 bg-slate-100 overflow-hidden cursor-pointer" data-detail-id="${prod.id}">
               <img 
                 src="${safeImage}" 
                 alt="${safeName}" 
@@ -1147,12 +1151,18 @@ class BintangSayurApp {
 
             <!-- Product Details -->
             <div class="p-4">
-              <h3 class="font-bold text-slate-800 text-base line-clamp-1 group-hover:text-emerald-700 transition-colors">
-                ${safeName}
-              </h3>
-              <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
-                ${safeDesc}
-              </p>
+              <div class="cursor-pointer" data-detail-id="${prod.id}" title="Klik untuk lihat keterangan lengkap & isi paket">
+                <h3 class="font-bold text-slate-800 text-base line-clamp-1 group-hover:text-emerald-700 transition-colors">
+                  ${safeName}
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                  ${safeDesc}
+                </p>
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 mt-1">
+                  <span>Lihat detail &amp; isi paket</span>
+                  <span aria-hidden="true">→</span>
+                </span>
+              </div>
 
               <!-- Pricing Section -->
               <div class="mt-3 pt-3 border-t border-slate-100 flex items-baseline justify-between">
@@ -1248,6 +1258,14 @@ class BintangSayurApp {
       });
     });
 
+    // Open product detail modal when clicking image, title, or description
+    grid.querySelectorAll('[data-detail-id]').forEach(el => {
+      el.addEventListener('click', () => {
+        const id = el.getAttribute('data-detail-id');
+        if (id) this.openProductDetailModal(id);
+      });
+    });
+
     // Share link for each vegetable (selalu gunakan public URL agar dapat dibuka orang lain)
     grid.querySelectorAll('[data-share-prod-id]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -1265,6 +1283,97 @@ class BintangSayurApp {
         }
       });
     });
+  }
+
+  openProductDetailModal(productId) {
+    const prod = this.catalog.find(p => p.id === productId);
+    const modal = document.getElementById('product-detail-modal');
+    if (!prod || !modal) return;
+
+    const isWholesale = this.clientType === 'sales' || this.clientType === 'mbg';
+    const displayPrice = isWholesale ? prod.priceWholesale : prod.priceRetail;
+    const isOutOfStock = prod.stockStatus === 'out';
+    const fallbackImg = this.getVegetableImageByName(prod.name, prod.categoryId);
+    const safeImage = (prod.image && (prod.image.startsWith('http') || prod.image.startsWith('data:') || prod.image.startsWith('assets/'))) ? prod.image : fallbackImg;
+
+    const imgEl = document.getElementById('detail-modal-image');
+    const badgeEl = document.getElementById('detail-modal-badge');
+    const originEl = document.getElementById('detail-modal-origin');
+    const nameEl = document.getElementById('detail-modal-name');
+    const priceEl = document.getElementById('detail-modal-price');
+    const unitEl = document.getElementById('detail-modal-unit');
+    const descEl = document.getElementById('detail-modal-desc');
+    const addBtn = document.getElementById('detail-modal-add-btn');
+
+    if (imgEl) {
+      imgEl.src = safeImage;
+      imgEl.alt = prod.name || '';
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = fallbackImg;
+      };
+    }
+
+    if (badgeEl) {
+      if (prod.stockStatus === 'ready') {
+        badgeEl.innerHTML = `<span class="bg-emerald-600/90 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow-sm">READY PAGI INI</span>`;
+      } else if (prod.stockStatus === 'low') {
+        badgeEl.innerHTML = `<span class="bg-amber-500/90 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow-sm">SISA SEDIKIT</span>`;
+      } else {
+        badgeEl.innerHTML = `<span class="bg-rose-500/90 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow-sm">HABIS</span>`;
+      }
+    }
+
+    if (originEl) {
+      if (prod.origin) {
+        originEl.textContent = `📍 ${prod.origin}`;
+        originEl.classList.remove('hidden');
+      } else {
+        originEl.classList.add('hidden');
+      }
+    }
+
+    if (nameEl) nameEl.textContent = prod.name || '';
+    if (priceEl) priceEl.textContent = `Rp ${Number(displayPrice || 0).toLocaleString('id-ID')}`;
+    if (unitEl) unitEl.textContent = `/ ${prod.unit || 'unit'}`;
+
+    if (descEl) {
+      const rawDesc = (prod.description || 'Sayuran segar harian Pasar Aengnyonok.').trim();
+      const parts = rawDesc
+        .split(/\r?\n|\s+-\s+|^\s*-\s*/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (parts.length > 1) {
+        descEl.innerHTML = parts
+          .map(item => `<div class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span>${this.escapeHtml(item)}</span></div>`)
+          .join('');
+      } else {
+        descEl.innerHTML = `<p class="whitespace-pre-line">${this.escapeHtml(rawDesc)}</p>`;
+      }
+    }
+
+    if (addBtn) {
+      addBtn.disabled = isOutOfStock;
+      addBtn.textContent = isOutOfStock ? 'Stok Habis Hari Ini' : '+ Tambah ke Keranjang';
+      addBtn.className = isOutOfStock
+        ? 'w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-400 font-medium text-sm cursor-not-allowed text-center touch-target'
+        : 'w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm touch-target';
+      addBtn.onclick = () => {
+        if (isOutOfStock) return;
+        this.addToCart(prod.id, 1);
+        this.closeProductDetailModal();
+        this.showToast(`${prod.name} ditambahkan ke keranjang!`, 'success');
+      };
+    }
+
+    modal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+  }
+
+  closeProductDetailModal() {
+    document.getElementById('product-detail-modal')?.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
   }
 
   // Cart operations
